@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesezauber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, ermutigend, kindgerecht – eine Werkstatt, in der Kinder ihre eigenen Geschichten bestellen
+   IDEA: ein Zauber-Bilderbuch: jede Themenreise ist ein Kapitel, jede gelesene Geschichte ein Buch im Regal
+   PICTURE: großes, aufgeschlagenes Buch mit aufsteigenden Sternen; je Thema eine eigene Illustration
+   COLOUR and TYPE: Papiercreme, Tinte Aubergine, Korallrot als Aktion, Himmelblau und Sonnengelb; Andika (für Leseanfänger gestaltet) + Fredoka
+   LAYOUT: iPad zuerst, große Kacheln, eine Spalte zum Lesen, Lehrkraftbereich mit Reitern */
+:root{color-scheme:light dark;--bg:light-dark(#fff7e8,#1b1530);--ink:light-dark(#2a2140,#f6efe2);--card:light-dark(#fff,#2a2246);--mute:light-dark(#6d6480,#b9b0cc);--line:light-dark(#eadfca,#3d3463);--coral:#ff6b4a;--sky:#2f8fd8;--sun:#ffc43d;--ok:#2e9e5b;--bad:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Andika,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:22px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 60px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:52px;padding:10px 22px;border-radius:16px;border:0;background:var(--coral);color:#fff;font-family:Fredoka,sans-serif;font-size:20px;cursor:pointer;box-shadow:0 4px 0 #c94a2e}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c94a2e}
+.btn.sun{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #c9951f}.btn.sky{background:var(--sky);box-shadow:0 4px 0 #1f6aa6}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
+.btn.sm{min-height:44px;font-size:17px;padding:6px 14px}
+.btn:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sp{flex:1}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px)}
+.mute{color:var(--mute)}.small{font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:24px}
+.hero svg{width:100%;height:auto;max-height:340px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-height:220px}}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kid{min-height:88px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-family:Fredoka,sans-serif;font-size:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.kid i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px}
+input[type=text],input[type=password],select,textarea{width:100%;min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:19px}
+textarea{min-height:120px;font-size:15px;font-family:ui-monospace,monospace}
+label.q{display:block;font-family:Fredoka,sans-serif;font-size:21px;margin:18px 0 8px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-size:16px}
+.star{color:#e0a400}
+.mission{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(135deg,#2f8fd8,#5b4bc4);color:#fff;border:0}
+.mission svg{width:110px;height:110px}
+@media(max-width:600px){.mission{grid-template-columns:70px minmax(0,1fr)}.mission svg{width:70px;height:70px}.mission .btn{grid-column:1/-1}}
+.thema{margin-top:22px;padding-top:16px;border-top:2px solid var(--line)}
+.thema h3{display:flex;gap:12px;align-items:center}
+.thema h3 span.ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center}
+.thema h3 span.ic svg{width:34px;height:34px}
+.shelf{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity}
+.tile{flex:none;width:150px;height:150px;border-radius:18px;border:3px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 8px;scroll-snap-align:start;text-align:center;font-size:15px;line-height:1.2}
+.tile svg{width:74px;height:74px}
+.tile.new{border-color:var(--sun)}.tile.done{border-color:var(--ok)}
+.pic{border-radius:24px;overflow:hidden;aspect-ratio:16/9;margin:6px auto 18px;max-width:46em;box-shadow:0 8px 0 var(--line)}.pic svg,.th svg{width:100%;height:100%;display:block}.tile .th{width:130px;height:73px;border-radius:10px;overflow:hidden;flex:none}.tile.done{width:170px}
+.locked{opacity:.5}.locked .shelf{display:none}
+.band{border-radius:26px;padding:clamp(18px,3vw,32px);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center;margin-bottom:18px}
+.band svg{width:150px;height:150px}.band p{margin:0;font-size:19px}
+@media(max-width:600px){.band{grid-template-columns:1fr}.band svg{width:96px;height:96px;order:-1}}
+.gender{display:flex;gap:8px;margin-top:8px}
+.gender label{flex:1;min-height:48px;border:2px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:var(--card)}
+.gender input{width:22px;height:22px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--line);margin-bottom:18px}
+.text{max-width:46em;margin:0 auto}
+.text p{margin:0 0 1em;line-height:var(--lh,1.75);font-size:var(--fs,24px);transition:opacity .2s;padding:4px 10px;border-radius:12px}
+.text.fokus p{opacity:.22}.text.fokus p.on{opacity:1;background:light-dark(#fff1c9,#3a3160)}
+.wort{font:inherit;background:none;border:0;border-bottom:3px dotted var(--sky);padding:0;cursor:pointer;color:inherit}
+.sheet{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,92vw);z-index:20;box-shadow:0 10px 40px #0004}
+.opts{display:grid;gap:12px;margin:16px 0}
+.opt{min-height:64px;text-align:left;padding:12px 18px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-size:21px;cursor:pointer}
+.opt.r{border-color:var(--ok);background:light-dark(#e5f6ea,#1f3d2c)}.opt.f{border-color:var(--bad);background:light-dark(#fde8e8,#45232a)}
+.dots{display:flex;gap:6px}.dots b{width:16px;height:16px;border-radius:50%;background:var(--line)}.dots b.on{background:var(--sun)}
+.lesetext{font-size:23px;line-height:1.7;background:light-dark(#fffdf6,#241d3d);border-left:6px solid var(--sun)}
+.center{text-align:center}
+.big svg{width:min(260px,70vw);height:auto}
+.load svg{width:160px;height:160px;animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-8deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.load svg{animation:none}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:14px 0 18px}
+.tabs button{border:0;background:none;padding:12px 16px;font-family:Fredoka,sans-serif;font-size:19px;color:var(--sky);cursor:pointer;border-bottom:4px solid transparent;min-height:48px}
+.tabs button.on{color:var(--ink);border-color:var(--coral)}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.note{background:light-dark(#eef6fd,#22304a);border-radius:14px;padding:12px 16px;font-size:16px}
+.err{background:light-dark(#fff0e6,#40281c);border-radius:14px;padding:12px 16px;font-size:16px;margin-top:12px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const KEY='lesezauber.v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.kinder))S={pin:'1234',bis:3,kinder:[],aktiv:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const kid=()=>S.kinder.find(k=>k.id===S.aktiv);
+const FARBEN=['#ff6b4a','#2f8fd8','#2e9e5b','#8e44ad','#f08c2e','#d64545','#5b4bc4','#b07a2a'];
+
+/* ---------- Illustrationen ---------- */
+const IC={
+detektiv:c=>`<svg viewBox="0 0 100 100"><circle cx="42" cy="42" r="25" fill="#fff" stroke="${c}" stroke-width="9"/><circle cx="35" cy="35" r="7" fill="${c}" opacity=".25"/><path d="M60 60 86 86" stroke="${c}" stroke-width="13" stroke-linecap="round"/></svg>`,
+natur:c=>`<svg viewBox="0 0 100 100"><rect x="44" y="58" width="12" height="34" rx="4" fill="#8a5a2b"/><circle cx="50" cy="38" r="26" fill="${c}"/><circle cx="32" cy="54" r="16" fill="${c}"/><circle cx="68" cy="54" r="16" fill="${c}"/><circle cx="42" cy="30" r="8" fill="#fff" opacity=".35"/></svg>`,
+freundschaft:c=>`<svg viewBox="0 0 100 100"><path d="M50 86C20 64 10 48 10 34a19 19 0 0 1 40-6 19 19 0 0 1 40 6c0 14-10 30-40 52Z" fill="${c}"/><path d="M27 30a9 9 0 0 1 12-6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/></svg>`,
+haustier:c=>`<svg viewBox="0 0 100 100" fill="${c}"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="24" cy="44" rx="9" ry="12"/><ellipse cx="40" cy="28" rx="9" ry="12"/><ellipse cx="60" cy="28" rx="9" ry="12"/><ellipse cx="76" cy="44" rx="9" ry="12"/></svg>`,
+helden:c=>`<svg viewBox="0 0 100 100"><path d="M50 8 86 20v28c0 22-16 36-36 44C30 84 14 70 14 48V20Z" fill="${c}"/><path d="m50 28 6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1Z" fill="#fff"/></svg>`,
+weltraum:c=>`<svg viewBox="0 0 100 100"><path d="M50 6c16 12 20 34 16 58H34C30 40 34 18 50 6Z" fill="${c}"/><circle cx="50" cy="36" r="9" fill="#fff"/><path d="M34 50 20 70l16-4ZM66 50l14 20-16-4Z" fill="${c}"/><path d="M40 68h20l-10 24Z" fill="#ffc43d"/></svg>`,
+zauber:c=>`<svg viewBox="0 0 100 100"><path d="M22 90 58 46" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="m64 10 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#ffc43d" stroke="${c}" stroke-width="3"/><circle cx="26" cy="30" r="4" fill="${c}"/><circle cx="86" cy="64" r="5" fill="${c}"/></svg>`,
+zeitreise:c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="36" fill="#fff" stroke="${c}" stroke-width="9"/><path d="M50 54V32M50 54l15 10" stroke="${c}" stroke-width="7" stroke-linecap="round"/><rect x="42" y="4" width="16" height="12" rx="3" fill="${c}"/></svg>`,
+buch:(c='#2e9e5b')=>`<svg viewBox="0 0 100 100"><path d="M8 30q21-8 42 4v54q-21-12-42-4Z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M92 30q-21-8-42 4v54q21-12 42-4Z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M18 46q12-3 24 2M18 58q12-3 24 2M58 48q12-5 24-2M58 60q12-5 24-2" stroke="${c}" stroke-width="3" opacity=".6"/><path d="m50 4 3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffc43d"/></svg>`,
+stab:()=>IC.zauber('#2a2140'),
+mission:()=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" opacity=".18"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="50" r="14" fill="#ffc43d"/><path d="M50 50 84 16" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="m84 16 2-12 8 8Z" fill="#fff"/></svg>`
+};
+const HERO=`<svg viewBox="0 0 420 300" role="img" aria-label="Aufgeschlagenes Zauberbuch mit Sternen">
+<ellipse cx="210" cy="272" rx="170" ry="16" fill="#000" opacity=".08"/>
+<path d="M30 110q90-40 180 10v150q-90-44-180-10Z" fill="#fff" stroke="#2a2140" stroke-width="6" stroke-linejoin="round"/>
+<path d="M390 110q-90-40-180 10v150q90-44 180-10Z" fill="#fffaf0" stroke="#2a2140" stroke-width="6" stroke-linejoin="round"/>
+<path d="M60 150q55-14 120 6M60 178q55-14 120 6M60 206q55-14 120 6M240 156q65-20 120-6M240 184q65-20 120-6M240 212q65-20 120-6" stroke="#2f8fd8" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<g fill="#ffc43d" stroke="#2a2140" stroke-width="4" stroke-linejoin="round"><path d="m210 10 12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3Z"/><path d="m120 40 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z"/><path d="m306 50 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z"/></g>
+<circle cx="160" cy="96" r="6" fill="#ff6b4a"/><circle cx="262" cy="100" r="7" fill="#2e9e5b"/><circle cx="84" cy="80" r="5" fill="#8e44ad"/><circle cx="350" cy="96" r="5" fill="#2f8fd8"/></svg>`;
+
+/* ---------- Themen ---------- */
+const T=[
+{id:'detektiv',titel:'Detektivgeschichten',farbe:'#2f8fd8',intro:'Diese Woche löst du einen kniffligen Fall! Bestimme, wer ermittelt, wo es passiert und was verschwunden ist.',
+ f:[{l:'Wo findet das Abenteuer statt?',o:['in der Schule','im Zirkus','im Museum','auf dem Bauernhof','am Bahnhof','im Schwimmbad']},{l:'Was ist verschwunden?',o:['eine goldene Uhr','der Klassenhamster','ein alter Schatzplan','der Fußballpokal','das Lieblingsbuch der Lehrerin']}],
+ s:[['{H} und {B} sind {X}.','Heute wollen sie einfach einen schönen Tag haben.','Da hören sie plötzlich einen lauten Ruf.'],['„Hilfe! {Y} ist weg!“, ruft jemand.','Alle suchen, aber niemand findet etwas.','{H} holt eine Lupe aus der Tasche.'],['{B} entdeckt kleine Spuren auf dem Boden.','Die Spuren führen zu einer alten Kiste.','Neben der Kiste liegen ein paar Hundehaare.'],['{H} öffnet vorsichtig den Deckel.','In der Kiste liegt {Y}.','Ein kleiner Hund hat alles dort versteckt, weil er spielen wollte.'],['Alle lachen und klatschen.','{H} und {B} sind sehr stolz.','Ab heute nennen alle die beiden nur noch die Spürnasen.']],
+ q:[{f:'Was holt {H} aus der Tasche?',r:'eine Lupe',x:['eine Taschenlampe','ein Fernglas']},{f:'Woran kann man erkennen, wer den Gegenstand versteckt hat?',r:'an den Hundehaaren',x:['an einem Brief','an einem Foto']}],
+ w:[{wort:'Spuren',e:'Abdrücke, die jemand beim Gehen hinterlässt.'},{wort:'Lupe',e:'Ein Glas, durch das kleine Dinge groß aussehen.'}]},
+{id:'natur',titel:'Abenteuer in der Natur',farbe:'#2e9e5b',intro:'Diese Woche geht es hinaus in die Natur! Bestimme, wer unterwegs ist, wohin die Reise geht und welches Tier ihr trefft.',
+ f:[{l:'Wo findet das Abenteuer statt?',o:['im Wald','am Bergsee','auf einer Blumenwiese','im Wattenmeer','in einer Höhle']},{l:'Welches Tier treffen sie?',o:['ein Fuchs','ein Igel','eine Eule','ein Biber','ein Reh']}],
+ s:[['{H} und {B} machen einen Ausflug.','Sie sind heute {X}.','Die Sonne scheint und die Vögel singen.'],['Plötzlich raschelt es hinter einem Busch.','Dort sitzt {Y} und schaut ganz traurig.','Das Tier hat sich in einem alten Netz verfangen.'],['{B} holt vorsichtig eine Schere aus dem Rucksack.','{H} spricht leise mit dem Tier.','So bekommt das Tier keine Angst.'],['Schnipp, schnapp, das Netz ist offen.','Das Tier ist frei und läuft davon.','Am Rand bleibt es kurz stehen und schaut zurück, als wolle es Danke sagen.'],['{H} und {B} sammeln das Netz und anderen Müll ein.','Sie werfen alles in den Mülleimer.','Auf dem Heimweg sind die beiden glücklich, weil sie der Natur geholfen haben.']],
+ q:[{f:'Womit befreien die Kinder das Tier?',r:'mit einer Schere',x:['mit einem Stock','mit den Zähnen']},{f:'Warum spricht {H} leise mit dem Tier?',r:'damit es keine Angst bekommt',x:['weil es schläft','weil {H} heiser ist']}],
+ w:[{wort:'verfangen',e:'Irgendwo festhängen und nicht mehr loskommen.'},{wort:'raschelt',e:'Ein leises Geräusch, wie wenn sich Blätter bewegen.'}]},
+{id:'freundschaft',titel:'Freundschaft',farbe:'#e85d75',intro:'Diese Woche dreht sich alles um echte Freunde. Bestimme, wer befreundet ist, wo sie sich treffen und was schiefgeht.',
+ f:[{l:'Wo treffen sich die beiden?',o:['auf dem Spielplatz','im Ferienlager','im Baumhaus','in der neuen Klasse']},{l:'Was ist das Problem?',o:['ein Streit um ein Spiel','ein verratenes Geheimnis','ein verlorener Wettlauf','ein kaputtes Geschenk']}],
+ s:[['{H} und {B} sind beste Freunde.','Heute treffen sie sich {X}.','Eigentlich freuen sich beide sehr.'],['Doch dann passiert etwas: {Y}.','{B} ist wütend und geht weg.','{H} sitzt allein da und fühlt sich ganz leer.'],['{H} denkt lange nach.','Dann malt {H} ein Bild für {B}.','Auf dem Bild sind die beiden Freunde zusammen zu sehen.'],['{H} bringt {B} das Bild.','„Es tut mir leid“, sagen beide gleichzeitig.','Da müssen sie lachen, denn sie hatten genau dieselbe Idee.'],['Die beiden umarmen sich.','Danach spielen sie zusammen weiter.','Sie wissen jetzt: Ein Streit ist nicht das Ende einer Freundschaft.']],
+ q:[{f:'Was macht {H} für {B}?',r:'ein Bild',x:['einen Kuchen','ein Lied']},{f:'Warum müssen die beiden lachen?',r:'weil sie sich gleichzeitig entschuldigen',x:['weil das Bild lustig aussieht','weil ein Clown vorbeikommt']}],
+ w:[{wort:'wütend',e:'Sehr ärgerlich sein.'},{wort:'gleichzeitig',e:'Genau im selben Moment.'}]},
+{id:'haustier',titel:'Die Tierschule',farbe:'#f08c2e',bl:'Wie heißt das Haustier, das deine Hauptfigur begleitet?',intro:'Diese Woche dreht sich alles um eine Schule für Tiere! Bestimme, wie die Hauptfigur und ihr Haustier heißen und was das Tier lernen soll.',
+ f:[{l:'Was ist das Haustier für ein Tier?',o:['ein Hund','eine Katze','ein Kaninchen','ein Meerschweinchen','eine Schildkröte','ein Wellensittich']},{l:'Was soll das Tier in der Tierschule lernen?',o:['mutig sein','ein Kunststück','aufräumen','teilen']}],
+ s:[['{H} hat ein Haustier mit dem Namen {B}.','{B} ist {X}.','Heute kommt {B} zum ersten Mal in die Tierschule.'],['Das Ziel heute heißt: {Y}.','Die Lehrerin ist eine kluge alte Eule.','{B} ist am Anfang sehr aufgeregt und versteckt sich.'],['{H} bleibt ganz nah bei {B}.','„Du schaffst das“, flüstert {H}.','Die Eule erklärt alles ganz langsam und geduldig.'],['Dann probiert {B} es aus.','Es klappt beim dritten Versuch!','Die anderen Tiere jubeln, und die Eule klappert stolz mit dem Schnabel.'],['{B} bekommt einen goldenen Stern.','{H} ist sehr stolz.','Auf dem Heimweg denkt {H}: Mit einem guten Freund an der Seite ist alles leichter.']],
+ q:[{f:'Wer ist die Lehrerin in der Tierschule?',r:'eine Eule',x:['ein Fuchs','eine Katze']},{f:'Warum klappt es am Ende?',r:'weil {H} Mut macht und die Eule geduldig erklärt',x:['weil es Futter gibt','weil die Eule schimpft']}],
+ w:[{wort:'aufgeregt',e:'Ganz unruhig und gespannt sein.'},{wort:'geduldig',e:'Ruhig bleiben und warten können.'}]},
+{id:'helden',titel:'Helden des Alltags',farbe:'#d64545',intro:'Diese Woche geht es um Menschen, die anderen helfen. Bestimme, wer hilft, wo gearbeitet wird und was passiert.',
+ f:[{l:'Wo arbeitet deine Hauptfigur?',o:['bei der Feuerwehr','in einer Tierarztpraxis','am Flughafen','in einer Bäckerei','im Krankenhaus']},{l:'Was passiert?',o:['ein Gewitter zieht auf','der Strom fällt aus','ein Kätzchen sitzt auf einem Baum fest','ein Kind hat sich verlaufen']}],
+ s:[['{H} arbeitet {X}.','{B} hilft {H} jeden Tag.','Die beiden sind ein starkes Team.'],['Heute ist es sehr hektisch, denn {Y}.','Viele Menschen machen sich Sorgen.','Jetzt brauchen alle schnell Hilfe.'],['{H} bleibt ganz ruhig.','{B} holt die wichtigsten Sachen.','Zusammen machen sie einen klugen Plan.'],['Schritt für Schritt setzen sie den Plan um.','Bald ist alles wieder in Ordnung.','Die Menschen sind erleichtert, weil die beiden so schnell und mutig waren.'],['Am Abend sind {H} und {B} müde.','Aber sie sind auch glücklich.','Echte Helden brauchen keinen Umhang, sondern ein gutes Herz.']],
+ q:[{f:'Wie verhält sich {H}, als es hektisch wird?',r:'ganz ruhig',x:['ängstlich','wütend']},{f:'Was will der letzte Satz der Geschichte sagen?',r:'Helfen ist wichtiger als Superkräfte.',x:['Helden tragen immer einen Umhang.','Helden werden nie müde.']}],
+ w:[{wort:'hektisch',e:'Wenn alles sehr schnell und unruhig ist.'},{wort:'erleichtert',e:'Froh, weil eine Sorge vorbei ist.'}]},
+{id:'weltraum',titel:'Reise ins Weltall',farbe:'#5b4bc4',intro:'Diese Woche fliegst du zu den Sternen! Bestimme, wer mitfliegt, wo ihr landet und was ihr dort entdeckt.',
+ f:[{l:'Wo landen sie?',o:['auf dem Mond','auf dem Mars','auf einer Raumstation','auf einem unbekannten Planeten']},{l:'Was finden sie dort?',o:['einen glitzernden Stein','ein kleines Alien','eine geheime Höhle','ein altes Raumschiff']}],
+ s:[['{H} und {B} fliegen mit einer Rakete ins All.','Nach einer langen Reise landen sie {X}.','Durch das Fenster sehen sie unzählige Sterne.'],['Die beiden ziehen ihre Raumanzüge an und steigen aus.','Dort finden sie {Y}.','Doch plötzlich piept das Funkgerät: Der Sauerstoff wird knapp!'],['{B} schaut auf die Anzeige.','„Wir haben noch zehn Minuten“, sagt {B}.','{H} hat sich den Weg zurück zur Rakete genau gemerkt.'],['Schnell laufen die beiden zurück.','Sie schaffen es gerade noch rechtzeitig.','In der Rakete atmen sie tief durch und lachen, weil alles gut gegangen ist.'],['Dann fliegen sie zurück zur Erde.','Zu Hause erzählen sie allen von ihrem Abenteuer.','Nachts schauen sie oft zum Himmel und träumen von der nächsten Reise.']],
+ q:[{f:'Womit fliegen die beiden ins All?',r:'mit einer Rakete',x:['mit einem Flugzeug','mit einem Ballon']},{f:'Warum finden die beiden so schnell zurück?',r:'weil {H} sich den Weg gemerkt hat',x:['weil ein Alien hilft','weil sie eine Karte haben']}],
+ w:[{wort:'Sauerstoff',e:'Ein Teil der Luft, den wir zum Atmen brauchen.'},{wort:'unzählige',e:'So viele, dass man sie nicht zählen kann.'}]},
+{id:'zauber',titel:'Die Zauberschule',farbe:'#8e44ad',intro:'Diese Woche lernst du zaubern! Bestimme, wer die Zauberschule besucht, wo der Unterricht stattfindet und welcher Zauber geübt wird.',
+ f:[{l:'Wo findet der Unterricht statt?',o:['im Wolkenschloss','im verwunschenen Garten','in der alten Zauberbibliothek']},{l:'Welchen Zauber lernen sie?',o:['Unsichtbarkeit','mit Tieren sprechen','fliegen','Dinge schrumpfen lassen']}],
+ s:[['{H} und {B} gehen auf eine Zauberschule.','Heute ist der Unterricht {X}.','Ihre Lehrerin hat einen langen, funkelnden Zauberstab.'],['Heute lernen sie einen neuen Zauber: {Y}.','{H} schwingt den Zauberstab, aber nichts passiert.','Auch beim zweiten Mal klappt es nicht, und {H} wird ganz traurig.'],['{B} hat eine Idee.','„Wir üben einfach zusammen“, sagt {B}.','Die beiden lesen den Zauberspruch langsam und deutlich vor.'],['Plötzlich funkelt es hell.','Der Zauber hat geklappt!','Weil sie den Spruch genau gelesen haben, wirkt der Zauber sogar besonders stark.'],['Die Lehrerin klatscht in die Hände.','{H} und {B} strahlen über das ganze Gesicht.','Sie haben gelernt: Gutes Lesen ist der beste Zauber.']],
+ q:[{f:'Wer hat die Idee, zusammen zu üben?',r:'{B}',x:['die Lehrerin','eine Eule']},{f:'Warum wirkt der Zauber besonders stark?',r:'weil sie den Spruch genau gelesen haben',x:['weil der Zauberstab neu ist','weil die Sonne scheint']}],
+ w:[{wort:'funkelnden',e:'Glitzernd und hell leuchtend.'},{wort:'deutlich',e:'So klar, dass man es gut versteht.'}]},
+{id:'zeitreise',titel:'Die Zeitreise',farbe:'#b07a2a',intro:'Diese Woche reist du durch die Zeit! Bestimme, wer reist, in welche Zeit es geht und was ihr mitnehmt.',
+ f:[{l:'In welche Zeit reisen sie?',o:['in die Steinzeit','in die Ritterzeit','ins alte Ägypten','in die Zeit der Dinosaurier']},{l:'Was haben sie dabei?',o:['eine Taschenlampe','ein Fernglas','einen Kompass','ein Notizbuch']}],
+ s:[['{H} und {B} finden auf dem Dachboden eine seltsame Uhr.','Als {H} auf den Knopf drückt, dreht sich alles.','Plötzlich reisen sie {X}.'],['Alles sieht hier ganz anders aus.','Zum Glück haben sie {Y} dabei.','Doch die Zeituhr ist beim Landen kaputtgegangen.'],['Die beiden suchen nach Hilfe.','Ein freundliches Kind aus dieser Zeit zeigt ihnen alles.','Es kennt einen klugen Handwerker, der viele Dinge reparieren kann.'],['Der Handwerker schaut sich die Uhr genau an.','Mit einem kleinen Stück Draht repariert er sie.','Zum Dank schenken {H} und {B} dem neuen Freund {Y}.'],['Dann drücken sie wieder auf den Knopf.','Im nächsten Moment sind sie zurück auf dem Dachboden.','Niemand glaubt ihnen die Geschichte, aber die beiden wissen, dass sie wahr ist.']],
+ q:[{f:'Wo finden die beiden die Uhr?',r:'auf dem Dachboden',x:['im Keller','im Garten']},{f:'Warum kann der Handwerker helfen?',r:'weil er viele Dinge reparieren kann',x:['weil er zaubern kann','weil er eine neue Uhr hat']}],
+ w:[{wort:'seltsame',e:'Komisch und ungewöhnlich.'},{wort:'Handwerker',e:'Jemand, der mit den Händen Dinge baut oder repariert.'}]}
+];
+T.push(
+{id:'dazugehoeren',titel:'Dazugehören',farbe:'#0f9d9a',tt:'Ein Hallo verändert alles',intro:'Diese Woche geht es darum, wie es sich anfühlt, neu zu sein und dazuzugehören. Bestimme, wer neu ist, wer hilft und was die neue Figur besonders gut kann.',
+ f:[{l:'Wo ist die Hauptfigur neu?',o:['in der neuen Klasse','im Sportverein','in der Theater-AG','im Chor']},{l:'Was kann die Hauptfigur besonders gut?',o:['zeichnen','Witze erzählen','Fußball spielen','Tiere versorgen','singen']}],
+ s:[['{H} ist neu {X}.','Am ersten Tag kennt {H} noch niemanden.','Alle anderen lachen und reden miteinander, nur {H} steht allein am Rand.'],['In der Pause setzt sich {H} still auf eine Bank.','Da kommt {B} vorbei und fragt: „Willst du mitmachen?“','{H} ist überrascht, denn damit hat {H} nicht gerechnet.'],['Beim Spielen merkt {B} etwas.','{H} kann richtig gut {Y}.','Auch die anderen Kinder schauen neugierig zu und wollen es lernen.'],['Bald sitzen viele Kinder um {H} herum.','{H} zeigt ihnen alles ganz geduldig.','Weil {H} so freundlich erklärt, wollen alle am nächsten Tag weitermachen.'],['Am Abend erzählt {H} zu Hause von dem Tag.','„Ich habe einen Freund gefunden“, sagt {H} glücklich.','Manchmal reicht ein einziges Hallo, damit sich jemand dazugehörig fühlt.']],
+ q:[{f:'Was fragt {B} in der Pause?',r:'ob {H} mitmachen will',x:['ob {H} Hunger hat','wie spät es ist']},{f:'Warum wollen alle am nächsten Tag weitermachen?',r:'weil {H} so freundlich erklärt',x:['weil es Geschenke gibt','weil die Lehrerin es so will']}],
+ w:[{wort:'niemanden',e:'Keinen einzigen Menschen.'},{wort:'überrascht',e:'Wenn etwas passiert, womit man nicht gerechnet hat.'},{wort:'neugierig',e:'Wenn man etwas unbedingt wissen oder sehen möchte.'}]},
+{id:'mut',titel:'Mutgeschichten',farbe:'#3d6fb6',tt:'{H} und der mutige Schritt',intro:'Diese Woche geht es um Ängste – und darum, wie man mutig wird. Bestimme, wer Angst hat, wer hilft und welcher Trick dabei hilft.',
+ f:[{l:'Wovor hat die Hauptfigur Angst?',o:['vor der Dunkelheit','vor dem Sprung ins Wasser','vor einem Gewitter','vor einem großen Hund','vor einem Auftritt auf der Bühne']},{l:'Was hilft dabei, mutig zu sein?',o:['ein Glücksstein','ein Mutmach-Lied','tief durchatmen','eine Taschenlampe']}],
+ s:[['{H} hat ein Geheimnis.','{H} hat Angst {X}.','Bisher hat {H} das noch niemandem erzählt.'],['Heute ist es so weit: Die Angst ist plötzlich ganz nah.','{H} bekommt weiche Knie und ein Kribbeln im Bauch.','Am liebsten würde {H} einfach weglaufen.'],['Da nimmt {B} die Hand von {H}.','„Jeder hat manchmal Angst“, sagt {B} leise.','Dann verrät {B} einen Trick, der immer hilft: {Y}.'],['{H} probiert den Trick aus.','Langsam wird das Kribbeln im Bauch kleiner.','Obwohl die Angst nicht ganz weg ist, macht {H} einen mutigen Schritt nach vorn.'],['Am Ende ist {H} unglaublich stolz.','{B} jubelt laut.','{H} weiß jetzt: Mutig sein heißt nicht, keine Angst zu haben, sondern es trotzdem zu versuchen.']],
+ q:[{f:'Was sagt {B} zu {H}?',r:'Jeder hat manchmal Angst.',x:['Stell dich nicht so an!','Lauf schnell weg!']},{f:'Was bedeutet „mutig sein“ in dieser Geschichte?',r:'es trotz Angst versuchen',x:['nie Angst haben','schnell weglaufen']}],
+ w:[{wort:'Geheimnis',e:'Etwas, das man anderen nicht erzählt.'},{wort:'Kribbeln',e:'Ein Gefühl, als ob Ameisen im Bauch krabbeln.'}]},
+{id:'zirkus',titel:'Abenteuer im Zirkus',farbe:'#e2483d',tt:'Manege frei für {H}',intro:'Diese Woche öffnet sich der Vorhang im Zirkus! Bestimme, wer mitmacht, welche Nummer geübt wird und welches Tier dabei ist.',
+ f:[{l:'Welche Nummer übt die Hauptfigur?',o:['Jonglieren','Seiltanz','Zaubertricks','eine Clownsnummer','Trapez']},{l:'Welches Zirkustier ist dabei?',o:['ein Pony','ein Pudel','ein Papagei','ein Esel']}],
+ s:[['Ein Zirkus kommt in die Stadt.','{H} und {B} dürfen eine Woche lang mitmachen.','Das bunte Zelt ist riesig, und es riecht nach Popcorn.'],['{H} übt jeden Tag eine Nummer: {X}.','Dabei hilft {Y} aus dem Zirkus.','Doch am Anfang geht fast alles schief.'],['{B} lacht nicht, sondern macht {H} Mut.','„Üben ist wie Zaubern“, sagt die Zirkusdirektorin.','Also probiert {H} es wieder und wieder.'],['Am Abend ist die große Vorstellung.','Die Musik spielt, und alle Lichter gehen an.','Diesmal klappt die Nummer, weil {H} so fleißig geübt hat.'],['Das Publikum klatscht begeistert.','{H} und {B} verbeugen sich tief.','Sie werden diese Woche im Zirkus nie vergessen.']],
+ q:[{f:'Wer macht {H} Mut?',r:'{B}',x:['ein Clown','der Papagei']},{f:'Warum klappt die Nummer am Abend?',r:'weil {H} so fleißig geübt hat',x:['weil das Licht ausgeht','weil das Tier sie vorführt']}],
+ w:[{wort:'Vorstellung',e:'Eine Aufführung, bei der Zuschauer zusehen.'},{wort:'Publikum',e:'Alle Menschen, die bei einer Vorstellung zuschauen.'}]},
+{id:'zuhause',titel:'Sich zuhause fühlen',farbe:'#c06c84',tt:'Ein neues Zuhause',intro:'Diese Woche zieht eine Familie um. Bestimme, wer umzieht, wohin es geht und welche Erinnerung mitkommt.',
+ f:[{l:'Wohin zieht die Familie?',o:['in eine große Stadt','in ein kleines Dorf','in ein Haus am Meer','in ein anderes Land']},{l:'Was nimmt die Hauptfigur als Erinnerung mit?',o:['ein Kuscheltier','ein Foto','einen Stein aus dem alten Garten','ein selbst gemaltes Bild']}],
+ s:[['Die Familie von {H} zieht um.','Sie ziehen {X}.','Alle Kisten sind gepackt, und das alte Zimmer ist leer.'],['In der neuen Wohnung ist alles fremd.','{H} vermisst die alten Freunde sehr.','Zum Glück hat {H} {Y} mitgenommen.'],['Am nächsten Tag klingelt es an der Tür.','Draußen steht {B} aus der Nachbarschaft.','{B} hat selbst gebackene Kekse dabei und lächelt freundlich.'],['{B} zeigt {H} die Gegend.','Es gibt einen Park, eine Bücherei und einen tollen Spielplatz.','Langsam merkt {H}, dass ein neuer Ort auch neue Freunde bringen kann.'],['Am Abend hängt {H} ein neues Bild an die Wand.','Darauf sind die alten und die neuen Freunde.','Zuhause ist dort, wo Menschen sind, die man gernhat.']],
+ q:[{f:'Was vermisst {H}?',r:'die alten Freunde',x:['das alte Fahrrad','den alten Garten']},{f:'Warum fühlt sich {H} am Ende wohler?',r:'weil {H} neue Freunde gefunden hat',x:['weil die Familie zurückzieht','weil es Kekse gibt']}],
+ w:[{wort:'fremd',e:'Unbekannt und ungewohnt.'},{wort:'vermisst',e:'Man ist traurig, weil jemand oder etwas fehlt.'}]},
+{id:'fabel',titel:'Fabeln',farbe:'#7a8b2e',tt:'{H} und {B}',hl:'Wie heißt das erste Tier?',bl:'Wie heißt das zweite Tier?',intro:'Diese Woche schreibst du eine Fabel: Tiere sprechen und am Ende steht eine Lehre. Bestimme die beiden Tiere und ihre Namen.',
+ f:[{l:'Was für ein Tier ist das erste Tier?',o:['ein Fuchs','ein Hase','eine Maus','ein Rabe','ein Bär']},{l:'Was für ein Tier ist das zweite Tier?',o:['eine Schildkröte','ein Igel','ein Löwe','eine Ameise','eine Eule']}],
+ s:[['Im Wald lebt {X} mit dem Namen {H}.','{H} hält sich für das klügste Tier von allen.','Jeden Tag prahlt {H} vor den anderen Tieren.'],['Eines Tages kommt {B} vorbei, {Y}.','„Wer zuerst über den Fluss kommt, hat gewonnen“, ruft {H}.','{H} ist sicher, dass das ganz leicht wird.'],['{H} rennt los und springt auf einen großen Stein.','Doch der Stein ist rutschig, und {H} fällt ins Wasser.','{B} hat die ganze Zeit ruhig überlegt und nimmt den Weg über die Brücke.'],['{B} kommt zuerst auf der anderen Seite an.','Dann hilft {B} {H} aus dem Wasser.','Nass und müde sitzt {H} am Ufer und denkt lange nach.'],['„Danke“, sagt {H} leise.','Von diesem Tag an prahlt {H} nicht mehr.','Die Lehre der Fabel: Wer nachdenkt, kommt oft weiter als jemand, der angibt.']],
+ q:[{f:'Wohin fällt {H}?',r:'ins Wasser',x:['in ein Loch','in einen Busch']},{f:'Was ist die Lehre der Fabel?',r:'Nachdenken bringt mehr als Angeben.',x:['Schnelle Tiere gewinnen immer.','Man soll nie über Flüsse gehen.']}],
+ w:[{wort:'prahlt',e:'Angeben und sich selbst toll finden.'},{wort:'rutschig',e:'So glatt, dass man leicht ausrutscht.'}]},
+{id:'piraten',titel:'Schatzsuche auf hoher See',farbe:'#1f7a8c',tt:'Die Flaschenpost',intro:'Diese Woche geht es auf Schatzsuche übers Meer! Bestimme, wer an Bord ist, wohin ihr segelt und was die Schatzkarte zeigt.',
+ f:[{l:'Wohin segelt das Boot?',o:['zu einer Palmeninsel','zu einer Nebelinsel','zu einem alten Leuchtturm','zu einer Vulkaninsel']},{l:'Was zeigt die Schatzkarte?',o:['ein rotes Kreuz','eine große Palme','einen alten Brunnen','einen Felsen in Herzform']}],
+ s:[['{H} und {B} finden am Strand eine Flasche mit einer alten Karte.','Die Karte zeigt {Y}.','Sofort leihen sie sich das kleine Segelboot von Onkel Jan.'],['Sie segeln {X}.','Unterwegs wird der Wind immer stärker.','Hohe Wellen schaukeln das Boot hin und her.'],['{H} hält das Steuer ganz fest.','{B} liest laut die Hinweise auf der Karte vor.','„Zehn Schritte nach Norden, dann drei nach links!“, ruft {B}.'],['An Land graben die beiden ein tiefes Loch.','Plötzlich stößt die Schaufel auf eine Holzkiste.','Darin liegt kein Gold, sondern ein Brief von Kindern, die vor fünfzig Jahren hier waren.'],['Die beiden lesen den Brief mit großen Augen.','Dann legen sie einen eigenen Brief in die Kiste.','Vielleicht finden ihn in vielen Jahren andere Kinder, und das Abenteuer geht weiter.']],
+ q:[{f:'Wo steckt die Karte?',r:'in einer Flasche',x:['in einem Buch','unter einem Stein']},{f:'Warum ist der Schatz etwas Besonderes?',r:'weil er eine Nachricht von Kindern von früher ist',x:['weil er aus Gold ist','weil er sehr groß ist']}],
+ w:[{wort:'Steuer',e:'Damit lenkt man ein Boot oder ein Schiff.'},{wort:'Hinweise',e:'Kleine Tipps, die beim Finden helfen.'}]}
+);
+Object.assign(IC,{
+dazugehoeren:c=>`<svg viewBox="0 0 100 100" fill="${c}"><circle cx="50" cy="28" r="12"/><path d="M32 78a18 18 0 0 1 36 0Z"/><circle cx="20" cy="40" r="9" opacity=".7"/><path d="M6 82a14 14 0 0 1 28 0Z" opacity=".7"/><circle cx="80" cy="40" r="9" opacity=".7"/><path d="M66 82a14 14 0 0 1 28 0Z" opacity=".7"/></svg>`,
+mut:c=>`<svg viewBox="0 0 100 100"><path d="M8 88 40 30l14 22 12-16 26 52Z" fill="${c}"/><path d="M40 30 32 46h16Z" fill="#fff" opacity=".7"/><path d="M66 36V8" stroke="${c}" stroke-width="5"/><path d="M66 8h22l-6 7 6 7H66Z" fill="#ffc43d"/></svg>`,
+zirkus:c=>`<svg viewBox="0 0 100 100"><path d="M50 8 10 50h80Z" fill="${c}"/><path d="M50 8 36 50h28Z" fill="#fff"/><rect x="14" y="50" width="72" height="40" fill="${c}"/><path d="M38 90V62q12-12 24 0v28Z" fill="#ffc43d"/><path d="M50 8V2" stroke="${c}" stroke-width="4"/></svg>`,
+zuhause:c=>`<svg viewBox="0 0 100 100"><path d="M10 48 50 12l40 36" fill="none" stroke="${c}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 44v44h56V44L50 20Z" fill="${c}"/><path d="M50 78C36 68 34 62 34 56a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 6-2 12-16 22Z" fill="#fff"/></svg>`,
+fabel:c=>`<svg viewBox="0 0 100 100"><path d="M14 14 34 40 50 34 66 40 86 14 80 56 50 90 20 56Z" fill="${c}"/><path d="M34 62 50 90 66 62 50 70Z" fill="#fff"/><circle cx="38" cy="52" r="4" fill="#fff"/><circle cx="62" cy="52" r="4" fill="#fff"/></svg>`,
+piraten:c=>`<svg viewBox="0 0 100 100"><path d="M50 8v60" stroke="${c}" stroke-width="5"/><path d="M54 12q30 22 2 50Z" fill="${c}"/><path d="M46 20q-24 18-2 42Z" fill="${c}" opacity=".6"/><path d="M12 70h76l-12 18H24Z" fill="${c}"/><path d="M4 94q12-6 24 0t24 0 24 0 24 0" stroke="${c}" stroke-width="4" fill="none"/></svg>`
+});
+
+const TT={detektiv:'Der Fall der Spürnasen',natur:'Rettung {X}',freundschaft:'Zwei Freunde, ein Bild',haustier:'{B} in der Tierschule',helden:'Ein Tag voller Mut',weltraum:'Abenteuer im All',zauber:'Der beste Zauber',zeitreise:'Die seltsame Uhr'};T.forEach(t=>{if(!t.tt)t.tt=TT[t.id]});
+const NAMEN=['Mia','Ben','Lina','Noah','Emma','Paul','Lea','Finn','Ida','Leo','Sofia','Jonas','Ayla','Emil','Nele','Elias'];
+const STUFE={1:{n:'Lesestufe 1',d:'kurze Sätze, bekannte Wörter',p:'Etwa 150 Wörter in 5–6 kurzen Absätzen. Sätze mit höchstens 8 Wörtern, nur bekannte Alltagswörter, keine Nebensätze, wenig wörtliche Rede.',nf:4,mix:'3× finden, 1× verstehen',nw:2},
+2:{n:'Lesestufe 2',d:'mittellange Sätze, einige neue Wörter',p:'Etwa 250 Wörter in 6–7 Absätzen. Sätze meist bis 12 Wörter, einfache Nebensätze mit weil, als oder dass sind erlaubt, 2–3 neue Wörter.',nf:5,mix:'2× finden, 2× verstehen, 1× schlussfolgern',nw:3},
+3:{n:'Lesestufe 3',d:'längere Sätze, Schlüsse ziehen',p:'Etwa 380 Wörter in 7–8 Absätzen. Abwechslungsreiche Sätze mit Nebensätzen, bildhafte Sprache, 4–5 anspruchsvollere Wörter und Hinweise im Text, aus denen man Schlüsse ziehen muss.',nf:6,mix:'2× finden, 2× verstehen, 2× schlussfolgern',nw:5}};
+
+/* ---------- Lese-Mission (adaptive Einstufung) ---------- */
+const M={
+a1:{t:'Mia hat einen kleinen Hund. Er heißt Bello. Bello spielt gern mit einem roten Ball.',f:'Welche Farbe hat der Ball?',o:['rot','blau','gelb']},
+a2:{t:'Tom geht in den Garten. Es regnet. Er nimmt seinen Schirm mit.',f:'Warum nimmt Tom den Schirm mit?',o:['weil es regnet','weil die Sonne scheint','weil er spielen will']},
+b1:{t:'Lena wollte unbedingt den Kuchen probieren. Doch der Kuchen war noch heiß. Also musste sie geduldig warten.',f:'Was bedeutet „geduldig“ hier?',o:['ruhig abwarten können','schnell weglaufen','laut schimpfen']},
+b2:{t:'Am Morgen lag dicker Schnee vor der Tür. Paul zog Stiefel, Mütze und dicke Handschuhe an, bevor er nach draußen ging.',f:'Welche Jahreszeit ist es wahrscheinlich?',o:['Winter','Sommer','Frühling']},
+b3:{t:'Die Klasse 3b pflanzte im Frühling Sonnenblumen. Jeden Tag goss Ali die Pflanzen. Im Sommer waren sie größer als die Kinder.',f:'Wann waren die Sonnenblumen größer als die Kinder?',o:['im Sommer','im Frühling','im Winter']},
+c1:{t:'Als Jana die Tür öffnete, roch es nach verbranntem Toast. Ihr kleiner Bruder stand mit rotem Kopf in der Küche und versteckte schnell etwas hinter seinem Rücken.',f:'Was ist wahrscheinlich passiert?',o:['Der Bruder wollte Frühstück machen und der Toast ist verbrannt.','Der Bruder hat ein Geschenk gekauft.','Jana hat den Toast verbrannt.']},
+c2:{t:'Obwohl die Mannschaft das Spiel verloren hatte, jubelten die Fans laut. Zum ersten Mal seit vielen Jahren stand das kleine Dorfteam überhaupt im Finale.',f:'Warum jubelten die Fans trotzdem?',o:['Schon das Finale zu erreichen, war ein großer Erfolg.','Die Mannschaft hatte gewonnen.','Das Spiel war ausgefallen.']}};
+
+/* ---------- Claude-Fähigkeiten ---------- */
+let SAMPLE=null,TTS=null;
+if(window.claude&&claude.use){claude.use('sample').then(s=>{SAMPLE=s;if(V.v==='thema')render()}).catch(()=>{});claude.use('tts').then(t=>TTS=t).catch(()=>{})}
+function speak(text){stopSpeak();if(TTS){TTS.speak(text.slice(0,2000),{rate:.9}).catch(()=>webSpeak(text));return}webSpeak(text)}
+function webSpeak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- Bildzeichner: malt zu jeder Geschichte eine eigene Szene ---------- */
+const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const SKIN=['#f8d9bd','#eebd94','#d39a6a','#a8704a','#7a4d33'],HAIR=['#3b2a1e','#7a4a24','#e3b450','#1c1c1c','#b5532a','#d9c7a1'],SHIRT=['#ff6b4a','#2f8fd8','#2e9e5b','#8e44ad','#ffc43d','#e85d75','#0f9d9a','#f08c2e'],PANTS=['#2f3e66','#5a4636','#3c6e71','#6b4c8a'];
+function bild(id,themaId,d){
+  const r=rng(hash(id)),u='b'+hash(id).toString(36),P=a=>a[Math.floor(r()*a.length)];
+  const txt=[d.X,d.Y,d.W].join(' ').toLowerCase(),has=re=>re.test(txt);
+  const W=800,GY=372;
+  const grad=(t,b)=>`<defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${u}g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#${u}s)"/>`;
+  const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="80" fill="url(#${u}g)" opacity=".7"/><circle cx="${x}" cy="${y}" r="38" fill="#ffd34d"/>`;
+  const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="46" ry="22"/><circle cx="-22" cy="-12" r="22"/><circle cx="14" cy="-20" r="28"/></g>`;
+  const hill=(c,y,a=60)=>`<path d="M0 ${y}Q200 ${y-a} 400 ${y}T800 ${y}V450H0Z" fill="${c}"/>`;
+  const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-60" width="16" height="60" rx="4" fill="#8a5a2b"/><circle cx="0" cy="-92" r="40" fill="${c}"/><circle cx="-28" cy="-66" r="26" fill="${c}"/><circle cx="28" cy="-66" r="26" fill="${c}"/><circle cx="-12" cy="-104" r="12" fill="#fff" opacity=".18"/></g>`;
+  const flowers=n=>Array.from({length:n},()=>{const x=r()*800,y=GY+10+r()*60,c=P(['#ff6b4a','#ffc43d','#fff','#e85d75','#8e44ad']);return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path d="M0 0v-14" stroke="#3f8f3a" stroke-width="3"/><circle cx="0" cy="-16" r="6" fill="${c}"/><circle cx="0" cy="-16" r="2.4" fill="#ffd34d"/></g>`}).join('');
+  const stars=(n,y=300)=>Array.from({length:n},()=>`<circle cx="${(r()*800).toFixed(0)}" cy="${(r()*y).toFixed(0)}" r="${(1+r()*2.4).toFixed(1)}" fill="#fff" opacity="${(.5+r()*.5).toFixed(2)}"/>`).join('');
+  const sparkle=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-14 4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="#ffe27a"/>`;
+  const deko=()=>{
+   if(/bäckerei/.test(txt))return `<rect x="430" y="220" width="370" height="${GY-254}" fill="#a8743f"/><rect x="420" y="210" width="390" height="16" rx="4" fill="#8a5a2b"/>`+[470,540,610,680,750].map((x,i)=>i%2?`<path d="M${x-20} 206q20-30 40 0-8 6-20-6-12 12-20 6Z" fill="#c98f3a" stroke="#8a5a2b" stroke-width="3"/>`:`<ellipse cx="${x}" cy="196" rx="28" ry="15" fill="#d9a05a"/><path d="M${x-14} 190l6 8M${x} 188l6 8M${x+14} 190l6 8" stroke="#a8743f" stroke-width="3"/>`).join('');
+   if(/krankenhaus|praxis/.test(txt))return `<rect x="360" y="70" width="90" height="90" rx="14" fill="#fff"/><path d="M405 88v54M378 115h54" stroke="#d64545" stroke-width="18"/><path d="M720 ${GY-34}v-60" stroke="#3f8f3a" stroke-width="5"/><ellipse cx="720" cy="${GY-100}" rx="26" ry="34" fill="#4fa14a"/><rect x="700" y="${GY-60}" width="40" height="30" fill="#c9443a"/>`;
+   if(/schule|klasse/.test(txt))return `<rect x="330" y="70" width="170" height="110" rx="6" fill="#2f5e4a" stroke="#a8743f" stroke-width="8"/><text x="350" y="125" fill="#fff" font-family="Andika,sans-serif" font-size="30">A b C</text><path d="M350 150q30-10 60 0t60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`;
+   if(/museum/.test(txt))return `<rect x="330" y="80" width="140" height="100" fill="#ffc43d" stroke="#8a5a2b" stroke-width="10"/><path d="M340 170l40-50 30 30 20-20 30 40Z" fill="#2e9e5b"/><rect x="660" y="${GY-130}" width="70" height="100" fill="#e8e0d0"/><path d="M675 ${GY-130}q20-60 40 0Z" fill="#5b4bc4"/>`;
+   if(/bühne|theater/.test(txt))return `<path d="M0 0h150q-30 200 0 ${GY-34}H0Z" fill="#b8323a"/><path d="M800 0H650q30 200 0 ${GY-34}h150Z" fill="#b8323a"/><path d="M0 0h800v40H0Z" fill="#8f2028"/><path d="M400 0 250 ${GY-34}h300Z" fill="#fff59d" opacity=".25"/>`;
+   if(/chor/.test(txt))return [360,420,470].map((x,i)=>`<path d="M${x} ${150-i*14}v-46l22-6v44" stroke="#5b4bc4" stroke-width="5" fill="none"/><ellipse cx="${x-7}" cy="${150-i*14}" rx="9" ry="7" fill="#5b4bc4"/>`).join('');
+   if(themaId==='haustier')return `<rect x="330" y="70" width="170" height="110" rx="6" fill="#2f5e4a" stroke="#a8743f" stroke-width="8"/>`+[[370,110],[410,140],[450,105]].map(([x,y])=>`<g fill="#fff" opacity=".8"><ellipse cx="${x}" cy="${y}" rx="9" ry="7"/><circle cx="${x-9}" cy="${y-10}" r="3.5"/><circle cx="${x}" cy="${y-13}" r="3.5"/><circle cx="${x+9}" cy="${y-10}" r="3.5"/></g>`).join('');
+   return '';};
+  const BG={
+   wiese:()=>grad('#8fd3ff','#e2f5ff')+sun(660,92)+cloud(150,90)+cloud(430,64,.8)+hill('#a8db78',318,50)+`<rect y="${GY-22}" width="800" height="120" fill="#86c95c"/>`+flowers(16),
+   wald:()=>grad('#a9e0ff','#ecf8ff')+sun(120,80)+hill('#7dbb62',300,40)+[60,170,280,400,520,640,750].map(x=>tree(x,GY-26,.75+r()*.25,P(['#3f8f3a','#4fa14a','#2f7a3a']))).join('')+`<rect y="${GY-26}" width="800" height="120" fill="#5fa64a"/>`+tree(30,450,1.3,'#2f7a3a')+tree(780,450,1.25,'#3f8f3a'),
+   see:()=>grad('#9ad7ff','#eaf7ff')+cloud(600,80)+`<path d="M0 290 130 140 230 250 360 110 500 260 620 150 800 290Z" fill="#8ea0b8"/><path d="M130 140 104 170h52ZM360 110 330 146h60ZM620 150 596 178h48Z" fill="#fff"/><rect y="270" width="800" height="70" fill="#4fb0e0"/><path d="M60 300h80M300 318h90M560 296h70" stroke="#fff" stroke-width="4" opacity=".6"/><rect y="${GY-34}" width="800" height="140" fill="#7cc35a"/>`+flowers(8),
+   meer:()=>grad('#7fd0ff','#e8f7ff')+sun(150,86)+cloud(520,70,.9)+`<rect y="230" width="800" height="120" fill="#2f9fd4"/><ellipse cx="640" cy="238" rx="90" ry="16" fill="#f3d9a4"/>`+(/leuchtturm/.test(txt)?`<path d="M622 236l8-110h20l8 110Z" fill="#fff"/><path d="M626 200h28M629 160h22" stroke="#d64545" stroke-width="14"/><rect x="624" y="104" width="32" height="22" fill="#ffe27a"/><path d="M620 104h40l-20-18Z" fill="#d64545"/><path d="M656 112l120-30v50Z" fill="#fff59d" opacity=".45"/>`:/vulkan/.test(txt)?`<path d="M570 238l50-80h30l50 80Z" fill="#7a5a4a"/><path d="M620 158h30l-6 16-9-8-9 10Z" fill="#ff6b4a"/><circle cx="640" cy="130" r="16" fill="#b9aaa0" opacity=".7"/>`:`<path d="M640 236q-6-50 10-74" stroke="#8a5a2b" stroke-width="8" fill="none"/><path d="M650 162q-34-6-52 14M650 162q30-10 52 8M650 162q-8-28 14-40M650 162q-32-24-46-10" stroke="#3f8f3a" stroke-width="11" fill="none" stroke-linecap="round"/>`)+[260,300,330].map(y=>`<path d="M0 ${y}q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>`).join('')+`<rect y="${GY-30}" width="800" height="140" fill="#f3d9a4"/><circle cx="90" cy="420" r="9" fill="#ff8fa3"/><path d="M700 410l10-14 10 14Z" fill="#e8742c"/>`,
+   pool:()=>`<rect width="800" height="450" fill="#e6f6fb"/>`+Array.from({length:9},(_,i)=>`<path d="M${i*100} 0V230" stroke="#cbe9f4" stroke-width="3"/>`).join('')+`<rect y="200" width="800" height="${GY-230}" fill="#4cc3ee"/>`+[230,270,300].map(y=>`<path d="M0 ${y}q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>`).join('')+`<path d="M680 200V140M720 200V140M680 160h40M680 180h40" stroke="#b0bec5" stroke-width="6"/><rect y="${GY-30}" width="800" height="140" fill="#d7eef6"/>`,
+   hoehle:()=>`<rect width="800" height="450" fill="#3b2a24"/><path d="M80 450V230Q400 0 720 230V450Z" fill="#5a4136"/>`+[120,220,330,450,560,670].map(x=>`<path d="M${x} 0l18 ${40+r()*50|0} 18-${40+r()*50|0}Z" fill="#6b4f42"/>`).join('')+`<rect y="${GY-28}" width="800" height="140" fill="#4a362e"/><circle cx="640" cy="${GY-30}" r="120" fill="url(#${u}g)" opacity=".35"/><path d="M610 ${GY}l60-14M610 ${GY-14}l60 14" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/><path d="M640 ${GY-16}c-30-20-10-50 0-70 4 24 26 30 20 54-6 16-20 16-20 16Z" fill="#ff8a3d"/><path d="M640 ${GY-18}c-12-10-4-26 0-34 4 12 12 18 8 26Z" fill="#ffd34d"/>`,
+   innen:()=>{const wc=P(['#ffe8c7','#e3f1ff','#ffe3ea','#e7f5df']);return `<rect width="800" height="450" fill="${wc}"/><rect x="90" y="60" width="200" height="160" rx="10" fill="#9ad7ff" stroke="#fff" stroke-width="12"/><path d="M190 60v160M90 140h200" stroke="#fff" stroke-width="8"/>`+cloud(160,120,.5)+`<rect x="520" y="90" width="210" height="14" fill="#a8743f"/><rect x="520" y="160" width="210" height="14" fill="#a8743f"/>`+[0,1,2,3,4,5,6].map(i=>`<rect x="${530+i*26}" y="${44+(i%3)*4}" width="20" height="${46-(i%3)*4}" fill="${SHIRT[(i+3)%8]}"/>`).join('')+[0,1,2,3,4].map(i=>`<rect x="${536+i*36}" y="${116+(i%2)*6}" width="28" height="${44-(i%2)*6}" fill="${SHIRT[(i+5)%8]}"/>`).join('')+`<rect y="${GY-34}" width="800" height="140" fill="#c98f5a"/>`+[0,1,2,3].map(i=>`<path d="M0 ${GY-6+i*22}H800" stroke="#b07a48" stroke-width="2"/>`).join('')+deko()},
+   zirkus:()=>`<rect width="800" height="450" fill="#c8323a"/>`+Array.from({length:9},(_,i)=>`<path d="M400 -30 ${-100+i*125} 450h60Z" fill="#fff" opacity=".9"/>`).join('')+`<path d="M0 20q50 40 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#ffc43d" stroke-width="4"/>`+Array.from({length:16},(_,i)=>`<path d="M${i*50+10} ${22+(i%2?6:0)}l15 26 15-24Z" fill="${P(['#ffc43d','#2f8fd8','#2e9e5b'])}"/>`).join('')+`<path d="M400 -10 220 450h360Z" fill="#fff" opacity=".18"/><ellipse cx="400" cy="420" rx="420" ry="90" fill="#d9272e"/><ellipse cx="400" cy="424" rx="390" ry="76" fill="#f2c46d"/>`,
+   all:()=>grad('#0e0b2a','#3a2a74')+stars(70)+`<circle cx="650" cy="110" r="46" fill="#ff9e6b"/><ellipse cx="650" cy="110" rx="80" ry="16" fill="none" stroke="#ffd34d" stroke-width="6" transform="rotate(-18 650 110)"/><circle cx="150" cy="90" r="26" fill="#4fa3ff"/><path d="M136 80q10-6 16 4t14 2" stroke="#2e9e5b" stroke-width="7" fill="none"/><path d="M0 ${GY-20}Q200 ${GY-60} 400 ${GY-24}T800 ${GY-30}V450H0Z" fill="#a9a3b8"/><ellipse cx="160" cy="410" rx="40" ry="10" fill="#8d86a0"/><ellipse cx="620" cy="420" rx="56" ry="12" fill="#8d86a0"/><ellipse cx="420" cy="440" rx="24" ry="7" fill="#8d86a0"/>`,
+   schloss:()=>grad('#ffc7e0','#c8b8ff')+cloud(120,90)+cloud(680,120,1.1)+`<g fill="#a98be0"><rect x="320" y="150" width="160" height="${GY-150}"/><rect x="290" y="110" width="50" height="${GY-110}"/><rect x="460" y="110" width="50" height="${GY-110}"/></g><g fill="#7c5cc4"><path d="M285 112 315 50 345 112Z"/><path d="M455 112 485 50 515 112Z"/><path d="M360 152 400 90 440 152Z"/></g><rect x="378" y="250" width="44" height="70" rx="22" fill="#5b4bc4"/><circle cx="315" cy="150" r="9" fill="#ffe27a"/><circle cx="485" cy="150" r="9" fill="#ffe27a"/>`+[60,200,330,470,600,740].map(x=>`<ellipse cx="${x}" cy="${GY+10}" rx="110" ry="50" fill="#fff"/>`).join('')+`<rect y="${GY+10}" width="800" height="90" fill="#fff"/>`,
+   burg:()=>grad('#9ad7ff','#eaf7ff')+cloud(160,80)+hill('#8cc66a',300,40)+`<g fill="#b3aca3"><rect x="400" y="170" width="260" height="140"/><rect x="380" y="120" width="60" height="190"/><rect x="620" y="120" width="60" height="190"/>`+[0,1,2,3,4,5,6].map(i=>`<rect x="${440+i*30}" y="152" width="18" height="20"/>`).join('')+`</g><path d="M500 310v-60q30-30 60 0v60Z" fill="#6b4f42"/><path d="M410 120V80l30 10-30 10M650 120V80l30 10-30 10" stroke="#555" stroke-width="3" fill="#ff6b4a"/><rect y="${GY-30}" width="800" height="140" fill="#7cc35a"/>`+flowers(8),
+   wueste:()=>grad('#ffd89a','#fff1d6')+sun(140,90)+`<path d="M380 300 520 120 660 300Z" fill="#e0b35c"/><path d="M520 120 660 300H560Z" fill="#c99a43"/><path d="M620 300 710 190 800 300Z" fill="#e0b35c"/><path d="M710 190 800 300h-60Z" fill="#c99a43"/>`+hill('#f0c879',318,40)+`<rect y="${GY-26}" width="800" height="140" fill="#f5d48e"/>`,
+   dino:()=>grad('#ffb88a','#ffe8cf')+`<path d="M420 300 540 120h50l120 180Z" fill="#7a5a4a"/><path d="M540 120h50l-10 30-14-10-12 14Z" fill="#ff6b4a"/><circle cx="560" cy="90" r="22" fill="#b9aaa0" opacity=".8"/><circle cx="590" cy="60" r="28" fill="#b9aaa0" opacity=".6"/>`+[90,250,760].map(x=>`<path d="M${x} ${GY-20}q-10-80 10-150" stroke="#8a5a2b" stroke-width="10" fill="none"/><path d="M${x+10} ${GY-170}q-44-6-64 18M${x+10} ${GY-170}q40-12 66 10M${x+10} ${GY-170}q-8-34 18-50" stroke="#3f8f3a" stroke-width="13" fill="none" stroke-linecap="round"/>`).join('')+`<rect y="${GY-30}" width="800" height="140" fill="#8cbf5a"/>`+flowers(6),
+   stadt:()=>grad('#9ad7ff','#eef9ff')+sun(700,80)+cloud(260,70,.8)+[0,1,2,3,4,5,6,7].map(i=>{const h=120+r()*120|0,x=i*102-6,c=P(['#ffcf8a','#f7a8a0','#a8d0f0','#c7e3a8','#e8c3f0','#ffe08a']);return `<rect x="${x}" y="${GY-30-h}" width="96" height="${h}" fill="${c}"/><path d="M${x-4} ${GY-30-h}h104l-52-34Z" fill="#c9563f"/>`+[0,1].map(cx=>[0,1,2].filter(cy=>cy*44+30<h-20).map(cy=>`<rect x="${x+16+cx*40}" y="${GY-h+cy*44}" width="24" height="28" rx="3" fill="#fff8d6"/>`).join('')).join('')}).join('')+`<rect y="${GY-30}" width="800" height="24" fill="#d2d6db"/><rect y="${GY-6}" width="800" height="120" fill="#9aa0a6"/><path d="M0 ${GY+40}H800" stroke="#fff" stroke-width="5" stroke-dasharray="40 30"/>`,
+   hof:()=>grad('#9ad7ff','#eef9ff')+sun(120,90)+hill('#a8db78',300,40)+`<rect x="520" y="170" width="200" height="150" fill="#c9443a"/><path d="M505 175 620 100 735 175Z" fill="#8f2f28"/><rect x="580" y="230" width="80" height="90" fill="#fff"/><path d="M580 230l80 90M660 230l-80 90" stroke="#c9443a" stroke-width="6"/><rect y="${GY-30}" width="800" height="140" fill="#86c95c"/>`+Array.from({length:17},(_,i)=>`<rect x="${i*50}" y="${GY-70}" width="10" height="50" fill="#e8d3a8"/>`).join('')+`<path d="M0 ${GY-58}H800M0 ${GY-38}H800" stroke="#e8d3a8" stroke-width="7"/>`+flowers(6),
+   fluss:()=>grad('#9ad7ff','#eaf7ff')+sun(660,86)+cloud(200,80)+hill('#8cc66a',290,40)+tree(90,300,.7,'#3f8f3a')+tree(720,300,.75,'#2f7a3a')+`<rect y="${GY-40}" width="800" height="140" fill="#86c95c"/><path d="M0 312Q200 290 400 312T800 312V350Q600 330 400 352T0 350Z" fill="#4fb0e0"/><path d="M560 330q50-50 100 0" stroke="#8a5a2b" stroke-width="12" fill="none"/><ellipse cx="300" cy="330" rx="18" ry="8" fill="#9aa0a6"/><ellipse cx="350" cy="336" rx="14" ry="6" fill="#9aa0a6"/>`+flowers(8)
+  };
+  /* Ort bestimmen */
+  const ort=(()=>{const x=(d.X||'').toLowerCase(),t=themaId;
+   if(t==='weltraum')return'all';if(t==='zirkus')return'zirkus';if(t==='piraten')return'meer';if(t==='fabel')return'fluss';
+   if(t==='zeitreise')return/stein/.test(x)?'hoehle':/ritter/.test(x)?'burg':/ägypt/.test(x)?'wueste':'dino';
+   if(t==='zauber')return/wolken/.test(x)?'schloss':/garten/.test(x)?'wiese':'innen';
+   if(t==='haustier'||t==='mut'&&/bühne/.test(x))return'innen';
+   if(/wasser|schwimmbad/.test(x))return'pool';if(/wald/.test(x))return'wald';if(/bergsee/.test(x))return'see';if(/watt|meer/.test(x))return'meer';if(/höhle/.test(x))return'hoehle';
+   if(/bauernhof|dorf/.test(x))return'hof';if(/bahnhof|flughafen|stadt|feuerwehr|land|hund|sportverein/.test(x))return'stadt';
+   if(/schule|klasse|museum|praxis|krankenhaus|bäckerei|theater|chor/.test(x))return'innen';
+   return'wiese'})();
+  const nacht=themaId==='mut'&&/dunkel/.test(txt),sturm=/gewitter/.test(txt);
+  /* Figuren */
+  const kid=(g,acc)=>{const skin=P(SKIN),hair=P(HAIR),sh=P(SHIRT),pa=P(PANTS),cy=-148,girl=g==='Mädchen',style=Math.floor(r()*3);
+   let s=`<ellipse cx="0" cy="2" rx="40" ry="9" fill="#000" opacity=".15"/><rect x="-19" y="-52" width="15" height="50" rx="7" fill="${pa}"/><rect x="4" y="-52" width="15" height="50" rx="7" fill="${pa}"/><ellipse cx="-12" cy="-2" rx="13" ry="7" fill="#33283f"/><ellipse cx="12" cy="-2" rx="13" ry="7" fill="#33283f"/>`;
+   s+=`<path d="M-27-100-42-60M27-100 42-60" stroke="${sh}" stroke-width="15" stroke-linecap="round"/><circle cx="-43" cy="-56" r="8" fill="${skin}"/><circle cx="43" cy="-56" r="8" fill="${skin}"/><rect x="-31" y="-118" width="62" height="74" rx="24" fill="${sh}"/><path d="M-20-112q20 12 40 0" stroke="#fff" stroke-width="4" fill="none" opacity=".5"/>`;
+   if(girl&&style===0)s+=`<ellipse cx="-30" cy="${cy+18}" rx="13" ry="34" fill="${hair}"/><ellipse cx="30" cy="${cy+18}" rx="13" ry="34" fill="${hair}"/>`;
+   if(girl&&style===1)s+=`<circle cx="-40" cy="${cy-4}" r="13" fill="${hair}"/><circle cx="40" cy="${cy-4}" r="13" fill="${hair}"/>`;
+   if(girl&&style===2)s+=`<ellipse cx="34" cy="${cy-18}" rx="12" ry="22" fill="${hair}" transform="rotate(30 34 ${cy-18})"/>`;
+   s+=`<rect x="-7" y="${cy+26}" width="14" height="12" fill="${skin}"/><circle cx="0" cy="${cy}" r="33" fill="${skin}"/>`;
+   s+=girl?`<path d="M-35 ${cy+4}q-2-40 35-40 37 0 35 40q-8-22-35-24-27 2-35 24Z" fill="${hair}"/>`:style===2?`<path d="M-34 ${cy-2}q0-38 34-38 34 0 34 38l-8-14-8 8-10-12-8 10-10-10-8 12-8-8Z" fill="${hair}"/>`:`<path d="M-34 ${cy+2}q0-40 34-40 34 0 34 40q-10-20-34-18-24-2-34 18Z" fill="${hair}"/>`;
+   s+=`<circle cx="-11" cy="${cy+3}" r="4.5" fill="#2a2140"/><circle cx="11" cy="${cy+3}" r="4.5" fill="#2a2140"/><circle cx="-9.5" cy="${cy+1.5}" r="1.5" fill="#fff"/><circle cx="12.5" cy="${cy+1.5}" r="1.5" fill="#fff"/><circle cx="-19" cy="${cy+13}" r="5" fill="#ff8fa3" opacity=".55"/><circle cx="19" cy="${cy+13}" r="5" fill="#ff8fa3" opacity=".55"/><path d="M-9 ${cy+14}q9 9 18 0" stroke="#2a2140" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+   if(acc==='hut')s+=`<path d="M-40 ${cy-22}h80l-40-78Z" fill="#5b4bc4"/><path d="M-44 ${cy-22}h88" stroke="#3a2f8f" stroke-width="7" stroke-linecap="round"/>`+sparkle(4,cy-60,.7);
+   if(acc==='helm')s+=`<circle cx="0" cy="${cy}" r="46" fill="#cfe9ff" opacity=".35" stroke="#fff" stroke-width="5"/><path d="M-26 ${cy-26}q10-10 22-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+   if(acc==='tuch')s+=`<path d="M-35 ${cy-6}q2-34 35-34 33 0 35 34Z" fill="#e2483d"/><circle cx="-16" cy="${cy-20}" r="3" fill="#fff"/><circle cx="10" cy="${cy-26}" r="3" fill="#fff"/><path d="M33 ${cy-8}l16 12-4-18Z" fill="#e2483d"/>`;
+   if(acc==='helmrot')s+=`<path d="M-38 ${cy-8}q0-38 38-38 38 0 38 38Z" fill="#d64545"/><path d="M-46 ${cy-6}h92" stroke="#a32f2f" stroke-width="8" stroke-linecap="round"/>`;
+   return s};
+  const TIER={hund:{c:'#b7834f',e:'schlapp',t:'kurz'},pudel:{c:'#f4f1ec',e:'schlapp',t:'puschel'},katze:{c:'#f0a04b',e:'spitz',t:'lang'},fuchs:{c:'#e8742c',e:'spitz',t:'buschig',b:'#fff'},kaninchen:{c:'#c9b8a6',e:'lang',t:'puschel'},hase:{c:'#b99b7a',e:'lang',t:'puschel'},meerschweinchen:{c:'#d9a066',e:'rund',t:'keiner',k:1},hamster:{c:'#e7b980',e:'rund',t:'keiner',k:1},maus:{c:'#a3a3a8',e:'gross',t:'duenn',k:1},reh:{c:'#b8794a',e:'spitz',t:'kurz',l:1},pony:{c:'#8a6a4f',e:'spitz',t:'lang',l:1,m:'#4a3728'},esel:{c:'#9a9a9a',e:'lang',t:'duenn',l:1},biber:{c:'#7a5233',e:'rund',t:'platt'},bär:{c:'#7a5233',e:'rund',t:'keiner'},löwe:{c:'#e0a43a',e:'rund',t:'duenn',m:'#b06a1f'}};
+  const tier=(name)=>{const n=(name||'').toLowerCase();
+   const shadow=`<ellipse cx="0" cy="2" rx="52" ry="9" fill="#000" opacity=".15"/>`;
+   const eye=(x,y,rr=5)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="#2a2140"/><circle cx="${x+1.5}" cy="${y-1.5}" r="${rr/3}" fill="#fff"/>`;
+   if(/igel/.test(n))return shadow+`<path d="M-50 0q0-60 50-60 30 0 44 30l-4 30Z" fill="#6b4a2f"/>`+Array.from({length:9},(_,i)=>{const a=Math.PI*(1-i/8);return `<path d="M${(Math.cos(a)*46).toFixed(0)} ${(-30-Math.sin(a)*40).toFixed(0)}l${(Math.cos(a)*22).toFixed(0)} ${(-Math.sin(a)*22).toFixed(0)}" stroke="#4a3220" stroke-width="7" stroke-linecap="round"/>`}).join('')+`<path d="M30 -32 66 -14 30 0Z" fill="#e8c9a0"/><circle cx="66" cy="-14" r="5" fill="#2a2140"/>`+eye(40,-20,4);
+   if(/schildkröte/.test(n))return shadow+`<ellipse cx="-30" cy="-6" rx="12" ry="8" fill="#9bc46a"/><ellipse cx="30" cy="-6" rx="12" ry="8" fill="#9bc46a"/><circle cx="60" cy="-26" r="17" fill="#9bc46a"/>`+eye(66,-30,4)+`<path d="M-50-10q0-56 50-56 50 0 50 56Z" fill="#3f8f3a"/><path d="M-24-12-14-44H14L24-12M-14-44 0-62 14-44" stroke="#a8db78" stroke-width="4" fill="none"/>`;
+   if(/ameise/.test(n))return `<ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".15"/><g stroke="#2a2140" stroke-width="3"><path d="M-14-10-24 0M0-10 0 0M14-10 24 0M24-30l10-16M30-30l14-12"/></g><circle cx="-22" cy="-16" r="13" fill="#3b2a24"/><circle cx="0" cy="-16" r="9" fill="#3b2a24"/><circle cx="22" cy="-24" r="11" fill="#3b2a24"/>`+eye(26,-26,3);
+   if(/alien/.test(n))return shadow+`<path d="M-36 0q-6-80 36-80t36 80Z" fill="#7bd66b"/><path d="M-14-78l-12-26M14-78l12-26" stroke="#7bd66b" stroke-width="5"/><circle cx="-26" cy="-104" r="7" fill="#ffc43d"/><circle cx="26" cy="-104" r="7" fill="#ffc43d"/><circle cx="0" cy="-48" r="16" fill="#fff"/>`+eye(0,-48,8)+`<path d="M-10-22q10 8 20 0" stroke="#2a2140" stroke-width="3" fill="none"/>`;
+   const bird=/eule|wellensittich|papagei|rabe/.exec(n);
+   if(bird){const c={eule:'#8b6b4a',wellensittich:'#6ccf5d',papagei:'#e84a3d',rabe:'#3a3a44'}[bird[0]];
+    return `<ellipse cx="0" cy="2" rx="30" ry="7" fill="#000" opacity=".15"/><path d="M-10 0v-12M10 0v-12" stroke="#e0a400" stroke-width="5"/><ellipse cx="0" cy="-46" rx="30" ry="40" fill="${c}"/><ellipse cx="0" cy="-36" rx="18" ry="24" fill="#fff" opacity=".3"/><ellipse cx="-26" cy="-46" rx="10" ry="24" fill="${c}" stroke="#000" stroke-opacity=".15" stroke-width="3"/>`+(bird[0]==='eule'?`<path d="M-24-80l-6-18 16 10M24-80l6-18-16 10" fill="${c}"/><circle cx="-11" cy="-62" r="11" fill="#fff"/><circle cx="11" cy="-62" r="11" fill="#fff"/>`+eye(-11,-62,6)+eye(11,-62,6):eye(-9,-62)+eye(9,-62))+`<path d="M-6-54h12l-6 12Z" fill="#ffb02e"/>`+(bird[0]==='papagei'?`<path d="M20-30l26 30-30-12Z" fill="#2f8fd8"/>`:'')}
+   const k=Object.keys(TIER).find(x=>n.includes(x))||'hund',p=TIER[k],c=p.c,lg=p.l?34:18,by=-lg-24,hx=p.k?34:50,hy=by-(p.k?6:26);
+   let s=shadow;
+   if(p.t==='buschig')s+=`<ellipse cx="-58" cy="${by-14}" rx="16" ry="34" fill="${c}" transform="rotate(-40 -58 ${by-14})"/><ellipse cx="-74" cy="${by-38}" rx="8" ry="12" fill="#fff" transform="rotate(-40 -74 ${by-38})"/>`;
+   if(p.t==='lang')s+=`<path d="M-44 ${by}q-30-10-24-46" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+   if(p.t==='duenn')s+=`<path d="M-44 ${by}q-30 0-34-30" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+   if(p.t==='platt')s+=`<ellipse cx="-58" cy="-10" rx="26" ry="9" fill="#4a3220"/>`;
+   if(!p.k)s+=[-30,-14,14,30].map(x=>`<rect x="${x-6}" y="${-lg-4}" width="12" height="${lg+4}" rx="5" fill="${c}"/>`).join('');
+   s+=`<ellipse cx="0" cy="${by}" rx="${p.k?44:48}" ry="${p.k?30:26}" fill="${c}"/>`+(p.b?`<ellipse cx="10" cy="${by+10}" rx="26" ry="12" fill="${p.b}"/>`:'');
+   if(p.t==='kurz')s+=`<circle cx="-48" cy="${by-12}" r="8" fill="${c}"/>`;if(p.t==='puschel')s+=`<circle cx="-48" cy="${by-6}" r="11" fill="#fff"/>`;
+   if(p.m)s+=`<circle cx="${hx}" cy="${hy}" r="36" fill="${p.m}"/>`;
+   if(p.e==='spitz')s+=`<path d="M${hx-22} ${hy-10}l2-34 20 22ZM${hx+22} ${hy-10}l-2-34-20 22Z" fill="${c}"/>`;
+   if(p.e==='lang')s+=`<ellipse cx="${hx-10}" cy="${hy-44}" rx="8" ry="28" fill="${c}"/><ellipse cx="${hx+10}" cy="${hy-44}" rx="8" ry="28" fill="${c}"/><ellipse cx="${hx-10}" cy="${hy-44}" rx="4" ry="20" fill="#ffb3c1"/><ellipse cx="${hx+10}" cy="${hy-44}" rx="4" ry="20" fill="#ffb3c1"/>`;
+   if(p.e==='rund')s+=`<circle cx="${hx-18}" cy="${hy-20}" r="9" fill="${c}"/><circle cx="${hx+18}" cy="${hy-20}" r="9" fill="${c}"/>`;
+   if(p.e==='gross')s+=`<circle cx="${hx-18}" cy="${hy-22}" r="15" fill="${c}"/><circle cx="${hx+18}" cy="${hy-22}" r="15" fill="${c}"/><circle cx="${hx-18}" cy="${hy-22}" r="8" fill="#ffb3c1"/><circle cx="${hx+18}" cy="${hy-22}" r="8" fill="#ffb3c1"/>`;
+   s+=`<circle cx="${hx}" cy="${hy}" r="${p.k?22:25}" fill="${c}"/>`;
+   if(p.e==='schlapp')s+=`<ellipse cx="${hx-24}" cy="${hy+4}" rx="9" ry="20" fill="#7a5233" opacity=".8"/><ellipse cx="${hx+24}" cy="${hy+4}" rx="9" ry="20" fill="#7a5233" opacity=".8"/>`;
+   s+=eye(hx-9,hy-4)+eye(hx+9,hy-4)+`<ellipse cx="${hx}" cy="${hy+8}" rx="6" ry="4" fill="#2a2140"/><path d="M${hx-6} ${hy+14}q6 5 12 0" stroke="#2a2140" stroke-width="2.5" fill="none"/>`;
+   if(k==='biber')s+=`<rect x="${hx-5}" y="${hy+14}" width="10" height="8" fill="#fff"/>`;
+   return s};
+  /* Gegenstände */
+  const ding=(()=>{
+   if(/uhr/.test(txt))return`<path d="M0-62v-14" stroke="#c9951f" stroke-width="4"/><circle cx="0" cy="-36" r="26" fill="#ffc43d" stroke="#c9951f" stroke-width="5"/><circle cx="0" cy="-36" r="18" fill="#fff"/><path d="M0-36v-12M0-36l9 5" stroke="#2a2140" stroke-width="3" stroke-linecap="round"/>`;
+   if(/karte|schatzplan|kreuz|palme|brunnen|herzform/.test(txt))return`<rect x="-40" y="-60" width="80" height="56" rx="4" fill="#f3e2b8"/><rect x="-46" y="-64" width="10" height="64" rx="5" fill="#d9c08a"/><rect x="36" y="-64" width="10" height="64" rx="5" fill="#d9c08a"/><path d="M-26-20q14-24 30-10t20-16" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="5 5" fill="none"/><path d="M18-42l10 10M28-42l-10 10" stroke="#d64545" stroke-width="4"/>`;
+   if(/pokal/.test(txt))return`<path d="M-26-80h52q0 40-26 46-26-6-26-46Z" fill="#ffc43d"/><path d="M-26-72q-18 0-14 16t16 8M26-72q18 0 14 16t-16 8" stroke="#ffc43d" stroke-width="6" fill="none"/><rect x="-5" y="-36" width="10" height="20" fill="#e0a400"/><rect x="-20" y="-18" width="40" height="16" rx="3" fill="#8a5a2b"/>`;
+   if(/buch|notizbuch/.test(txt))return`<g transform="translate(-34 -70) scale(.7)">${IC.buch().replace(/<\/?svg[^>]*>/g,'')}</g>`;
+   if(/stein/.test(txt))return`<path d="M-24-4-30-30-10-56 18-52 30-24 20-4Z" fill="#7fd7e8"/><path d="M-10-56 0-30 18-52M-30-30H30M0-30-4-4" stroke="#fff" stroke-width="2" opacity=".7" fill="none"/>`+sparkle(30,-62,.8);
+   if(/raumschiff/.test(txt))return`<ellipse cx="0" cy="-24" rx="60" ry="18" fill="#a9a3b8"/><path d="M-30-30q30-40 60 0Z" fill="#8fd3ff"/><circle cx="-30" cy="-22" r="4" fill="#ffc43d"/><circle cx="0" cy="-18" r="4" fill="#ffc43d"/><circle cx="30" cy="-22" r="4" fill="#ffc43d"/>`;
+   if(/taschenlampe/.test(txt))return`<path d="M-10-30 60-80V20Z" fill="#fff59d" opacity=".55"/><rect x="-46" y="-38" width="44" height="18" rx="5" fill="#2f8fd8"/><rect x="-6" y="-42" width="12" height="26" rx="3" fill="#1f6aa6"/>`;
+   if(/kompass/.test(txt))return`<circle cx="0" cy="-30" r="26" fill="#c9951f"/><circle cx="0" cy="-30" r="20" fill="#fff"/><path d="M0-48 6-30 0-12-6-30Z" fill="#d64545"/>`;
+   if(/fernglas/.test(txt))return`<rect x="-30" y="-50" width="24" height="40" rx="8" fill="#2a2140"/><rect x="6" y="-50" width="24" height="40" rx="8" fill="#2a2140"/><rect x="-8" y="-40" width="16" height="12" fill="#4a3f63"/><circle cx="-18" cy="-12" r="8" fill="#8fd3ff"/><circle cx="18" cy="-12" r="8" fill="#8fd3ff"/>`;
+   if(/geschenk/.test(txt))return`<rect x="-30" y="-56" width="60" height="52" rx="4" fill="#e85d75"/><path d="M0-56v52M-30-32h60" stroke="#ffc43d" stroke-width="8"/><path d="M0-56q-20-24-26-6 4 8 26 6 22 2 26-6-6-18-26 6Z" fill="#ffc43d"/>`;
+   if(/kuscheltier/.test(txt))return`<circle cx="-18" cy="-70" r="10" fill="#b7834f"/><circle cx="18" cy="-70" r="10" fill="#b7834f"/><circle cx="0" cy="-56" r="22" fill="#b7834f"/><ellipse cx="0" cy="-20" rx="26" ry="22" fill="#b7834f"/><ellipse cx="0" cy="-48" rx="9" ry="6" fill="#e8c9a0"/>`+`<circle cx="-7" cy="-60" r="3" fill="#2a2140"/><circle cx="7" cy="-60" r="3" fill="#2a2140"/>`;
+   if(/foto|bild|zeichnen/.test(txt))return`<rect x="-34" y="-80" width="68" height="60" rx="4" fill="#fff" stroke="#c98f5a" stroke-width="6"/><path d="M-26-28l18-24 14 16 10-10 16 18Z" fill="#2e9e5b"/><circle cx="16" cy="-62" r="7" fill="#ffc43d"/><path d="M0-20v20" stroke="#c98f5a" stroke-width="5"/>`;
+   if(/lied|singen|chor/.test(txt))return`<path d="M-10-20V-70l34-10v50" stroke="#5b4bc4" stroke-width="6" fill="none"/><ellipse cx="-18" cy="-20" rx="11" ry="8" fill="#5b4bc4"/><ellipse cx="16" cy="-30" rx="11" ry="8" fill="#5b4bc4"/>`;
+   if(/fußball|ball/.test(txt))return`<circle cx="0" cy="-22" r="22" fill="#fff" stroke="#2a2140" stroke-width="3"/><path d="M0-32l9 7-3 10h-12l-3-10Z" fill="#2a2140"/>`;
+   return'';})();
+  /* Komposition */
+  const g=(x,s,inner,flip)=>{s*=1.22;return `<g transform="translate(${x} ${GY+8}) scale(${flip?-s:s} ${s})">${inner}</g>`};
+  const hut=themaId==='zauber'?'hut':themaId==='weltraum'?'helm':themaId==='piraten'?'tuch':(themaId==='helden'&&/feuerwehr/.test(txt))?'helmrot':'';
+  let fig='';
+  if(themaId==='fabel')fig=g(270,1.15,tier(d.X))+g(530,1.15,tier(d.Y),true);
+  else if(themaId==='haustier')fig=g(300,1,kid(d.hg))+g(490,.9,tier(d.X),true);
+  else if(themaId==='natur')fig=g(230,.95,kid(d.hg))+g(370,.9,kid(d.bg))+g(580,.95,tier(d.Y),true);
+  else if(themaId==='zirkus')fig=g(250,.95,kid(d.hg))+g(390,.9,kid(d.bg))+g(590,1,tier(d.Y),true)+(/jongl/.test(txt)?['#ff6b4a','#ffc43d','#2f8fd8'].map((c,i)=>`<circle cx="${220+i*30}" cy="${150-(i%2)*30}" r="11" fill="${c}"/>`).join(''):'');
+  else if(themaId==='weltraum'&&/alien/.test(txt))fig=g(250,1,kid(d.hg,hut))+g(400,.95,kid(d.bg,hut))+g(580,.9,tier('alien'));
+  else if(themaId==='mut'&&/hund/.test(txt))fig=g(250,1,kid(d.hg))+g(390,.95,kid(d.bg))+g(600,1.25,tier('hund'),true);
+  else fig=g(ding?270:330,1,kid(d.hg,hut))+g(ding?420:480,.95,kid(d.bg,hut))+(ding?g(600,1.2,ding):'');
+  if(themaId==='detektiv'&&/hamster/.test(txt))fig=g(270,1,kid(d.hg))+g(420,.95,kid(d.bg))+g(590,.75,tier('hamster'),true);
+  const spark=(themaId==='zauber'||themaId==='zeitreise'?Array.from({length:10},()=>sparkle((r()*800)|0,(40+r()*240)|0,.5+r()*.8)).join(''):'');
+  const over=(nacht?`<rect width="800" height="450" fill="#0b1033" opacity=".55"/><circle cx="660" cy="90" r="34" fill="#fff6c8"/><circle cx="676" cy="80" r="30" fill="#0b1033" opacity=".55"/>`+stars(30,220):'')
+   +(sturm&&ort==='innen'?`<rect x="90" y="60" width="200" height="160" fill="#30384a" opacity=".6"/><path d="M200 80 180 130h18l-14 50 40-66h-20l14-34Z" fill="#ffe27a"/>`:'')+(sturm&&ort!=='innen'?`<rect width="800" height="450" fill="#30384a" opacity=".35"/>`+cloud(200,70,1.4).replace('#fff','#7b8396')+cloud(560,60,1.6).replace('#fff','#6b7386')+`<path d="M540 100 510 170h26l-20 64 56-90h-28l20-44Z" fill="#ffe27a"/>`:'');
+  return `<svg viewBox="0 0 800 450" role="img" aria-label="Bild zur Geschichte" preserveAspectRatio="xMidYMid slice">${(BG[ort]||BG.wiese)()}${over}${fig}${spark}</svg>`;
+}
+
+/* ---------- Ansicht ---------- */
+let V={v:'start'};
+const go=(v,p={})=>{stopSpeak();V={v,...p};render();scrollTo(0,0)};
+const app=$('#app');
+function render(){app.innerHTML=(VIEWS[V.v]||VIEWS.start)()}
+
+const fill=(s,d)=>s.replace(/\{(\w)\}/g,(m,k)=>d[k]??m).replace(/^./,c=>c.toUpperCase()).replace(/([.!?]\s+|„)([a-zäöü])/g,(m,a,b)=>a+b.toUpperCase());
+
+function offlineStory(t,d,st){
+  const n=st===1?2:3,abs=t.s.map(g=>g.slice(0,n).map(x=>fill(x,d)).join(' '));
+  const others=NAMEN.filter(x=>x!==d.B&&x!==d.H);
+  const mk=(f,r,x,art)=>({frage:fill(f,d),optionen:[fill(r,d),...x.map(y=>fill(y,d))],richtig:0,art});
+  const fr=[mk('Wer erlebt das Abenteuer mit {H}?',d.B,shuffle(others).slice(0,2),'finden'),
+    mk(t.f[0].l,d.X,shuffle(t.f[0].o.filter(o=>o!==d.X)).slice(0,2),'finden'),
+    mk(t.q[0].f,t.q[0].r,t.q[0].x,'finden'),
+    mk('Wie fühlen sich die Figuren am Ende?','froh und stolz',['gelangweilt','wütend'],'verstehen')];
+  if(st>=2)fr.push(mk(t.q[1].f,t.q[1].r,t.q[1].x,'schlussfolgern'));
+  if(st>=3)fr.push(mk(t.f[1].l,d.Y,shuffle(t.f[1].o.filter(o=>o!==d.Y)).slice(0,2),'finden'));
+  const all=abs.join(' ');
+  return{titel:fill(t.tt,d),absaetze:abs,woerter:t.w.filter(w=>all.includes(w.wort)).map(w=>({wort:w.wort,erklaerung:w.e})),fragen:fr,quelle:'offline'};
+}
+function prompt(t,d,st){
+  const L=STUFE[st];
+  return `Du schreibst eine Lesegeschichte für ein Grundschulkind (3./4. Klasse) in Deutschland.
+Thema der Woche: ${t.titel}. ${t.intro}
+Hauptfigur: ${d.H} (${d.hg}). ${t.bl?'Haustier':'Begleitung'}: ${d.B} (${d.bg}).
+${t.f[0].l} ${d.X}
+${t.f[1].l} ${d.Y}
+Besonderer Wunsch des Kindes: ${d.W||'keiner'}
+Lesestufe ${st} von 3: ${L.p}
+Regeln: kindgerecht, warm und ermutigend, keine Gewalt, nichts Gruseliges, keine Markennamen, keine echten bekannten Personen. Alle Figuren werden freundlich und respektvoll dargestellt. Sind Namen oder Wünsche unpassend oder könnten sie jemanden verletzen, ersetze sie still durch neutrale Namen oder Ideen. Korrekte deutsche Rechtschreibung, einheitlich im Präteritum. Die Geschichte hat Anfang, Problem, Lösung und Ende und einen kurzen, neugierig machenden Titel.
+Erstelle ${L.nf} Verständnisfragen mit je 3 kurzen Antwortmöglichkeiten, genau eine ist richtig (Mischung: ${L.mix}). "finden" = steht wörtlich im Text, "verstehen" = Zusammenhang erkennen, "schlussfolgern" = aus Hinweisen erschließen.
+Wähle ${L.nw} schwierigere Wörter genau so, wie sie im Text stehen, und erkläre jedes in einem kurzen, kindgerechten Satz.
+Antworte NUR mit JSON in dieser Form: {"titel":"…","absaetze":["…"],"woerter":[{"wort":"…","erklaerung":"…"}],"fragen":[{"frage":"…","optionen":["…","…","…"],"richtig":0,"art":"finden"}]}`;
+}
+function valid(o){return o&&typeof o.titel==='string'&&Array.isArray(o.absaetze)&&o.absaetze.length>1&&Array.isArray(o.fragen)&&o.fragen.length&&o.fragen.every(q=>Array.isArray(q.optionen)&&q.optionen.length>=2&&q.optionen[q.richtig]!=null)}
+async function erzeugen(t,d,st){
+  if(SAMPLE){
+    try{
+      let o;const p=prompt(t,d,st);
+      if(typeof SAMPLE.json==='function')o=await SAMPLE.json(p,{modelTier:'default'});
+      else{const r=await SAMPLE(p,{modelTier:'default'});const s=r.text;o=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}
+      if(valid(o)){o.woerter=Array.isArray(o.woerter)?o.woerter.filter(w=>w&&w.wort):[];o.quelle='ki';return o}
+      throw{code:'format'};
+    }catch(e){const g=offlineStory(t,d,st);g.hinweis=e&&e.code==='rate_limited'?'Gerade sind zu viele Anfragen unterwegs. Diese Geschichte kommt aus dem Geschichtenbuch.':'Die KI hat diesmal nicht geantwortet. Diese Geschichte kommt aus dem Geschichtenbuch.';return g}
+  }
+  return offlineStory(t,d,st);
+}
+function mischen(story){story.fragen=story.fragen.map(q=>{const r=q.optionen[q.richtig];const o=shuffle(q.optionen.map(String));return{frage:String(q.frage),optionen:o,richtig:o.indexOf(String(r)),art:q.art||''}});return story}
+
+const VIEWS={
+start(){
+  const kids=S.kinder.map((k,i)=>`<button class="kid" data-act="wahl" data-id="${esc(k.id)}"><i style="background:${FARBEN[i%8]}">${esc(k.name[0]||'?')}</i>${esc(k.name)}</button>`).join('');
+  return `<div class="hero"><div><h1>Lesezauber</h1><p style="font-size:21px">Hier entstehen <b>deine eigenen Geschichten</b>. Du bestimmst, wer mitspielt und wo das Abenteuer passiert – der Text passt genau zu dir.</p></div>${HERO}</div>
+  <div class="card"><h2>Wer liest heute?</h2>${kids?`<div class="kids">${kids}</div>`:'<p class="mute">Noch keine Kinder angelegt. Schreib deinen Namen hier hinein oder bitte deine Lehrkraft.</p>'}
+  <form class="row" data-form="neu" style="margin-top:10px"><div class="sp" style="min-width:200px"><input type="text" id="neuname" maxlength="20" placeholder="Ich bin neu: mein Vorname" autocomplete="off"></div><button class="btn sun">Los geht’s</button></form></div>
+  <p class="center" style="margin-top:28px"><button class="btn ghost sm" data-act="lk">Bereich für Lehrkräfte</button></p>`;
+},
+home(){
+  const k=kid();if(!k)return VIEWS.start();
+  const cnt=id=>k.geschichten.filter(g=>g.themaId===id);
+  const mis=k.stufe?`<div><h3>${esc(STUFE[k.stufe].n)}</h3><p style="margin:0">Deine Texte haben ${esc(STUFE[k.stufe].d)}.</p></div><button class="btn sun sm" data-act="mission">Mission wiederholen</button>`
+    :`<div><h3>Starte deine Lese-Mission!</h3><p style="margin:0">Lies sieben kurze Texte. Danach wissen wir, welche Geschichten genau zu dir passen.</p></div><button class="btn sun" data-act="mission">Mission starten</button>`;
+  const th=T.map((t,i)=>{const lock=i>=S.bis,gs=cnt(t.id);
+    return `<section class="thema${lock?' locked':''}"><h3><span class="ic" style="background:${t.farbe}22">${IC[t.id](t.farbe)}</span>Thema ${i+1} – ${esc(t.titel)}${lock?' <span class="pill small">noch nicht freigeschaltet</span>':''}</h3>
+    <div class="shelf">${lock?'':`<button class="tile new" data-act="thema" data-t="${i}">${IC.stab()}<span>Eine neue Geschichte erstellen</span></button>`}${gs.slice().reverse().map(g=>`<button class="tile done" data-act="wieder" data-g="${esc(g.id)}"><span class="th">${bild(g.id,g.themaId,g.eingaben||{})}</span><span>${esc(g.titel)}</span></button>`).join('')}</div></section>`}).reverse().join('');
+  return `<div class="top"><h2 style="margin:0">Hallo ${esc(k.name)}!</h2><span class="pill"><span class="star">★</span> ${k.sterne||0} Sterne</span><span class="pill">${k.geschichten.length} Geschichten gelesen</span><span class="sp"></span><button class="btn ghost sm" data-act="start">Kind wechseln</button></div>
+  <div class="card mission">${IC.mission()}${mis}</div><h2 style="margin-top:28px">Deine Themenreisen</h2>${th}`;
+},
+mission(){
+  const m=V.m;
+  if(m.ende){const s=STUFE[m.ende];return `<div class="center big">${IC.buch('#2f8fd8')}<h1>Mission geschafft!</h1><p style="font-size:22px">Du hast <b>${esc(s.n)}</b> erreicht. Deine Geschichten haben jetzt ${esc(s.d)}.</p><button class="btn" data-act="home">Zu meinen Themenreisen</button></div>`}
+  if(!m.cur)return `<div class="band" style="background:linear-gradient(135deg,#2f8fd8,#5b4bc4)"><div><h1>Deine Lese-Mission</h1><p>Du liest gleich kurze Texte und beantwortest je eine Frage. Lies genau – du darfst den Text so oft lesen, wie du möchtest.</p></div>${IC.mission()}</div><button class="btn sun" data-act="mstart">Los geht’s</button>`;
+  const it=M[m.cur];
+  return `<div class="top"><h2 style="margin:0">Lese-Mission</h2><span class="sp"></span><span class="pill">Aufgabe ${m.nr}</span></div>
+  <div class="card lesetext">${esc(it.t)}</div><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="vorlesen-m">Vorlesen</button></div>
+  <h3 style="margin-top:20px">${esc(it.f)}</h3><div class="opts">${m.ops.map((o,i)=>`<button class="opt${m.gew!=null?(o===it.o[0]?' r':(i===m.gew?' f':'')):''}" data-act="mopt" data-i="${i}" ${m.gew!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${m.gew!=null?`<p style="font-size:20px">${m.ops[m.gew]===it.o[0]?'Richtig, super gelesen!':'Nicht ganz. Die richtige Antwort ist grün markiert.'}</p><button class="btn" data-act="mweiter">Weiter</button>`:''}`;
+},
+thema(){
+  const t=T[V.t],k=kid(),d=V.d||{};
+  const sel=(id,f)=>`<label class="q" for="${id}">${esc(f.l)}</label><select id="${id}"><option value="">Wähle eine Option</option>${f.o.map(o=>`<option ${d[id==='fx'?'X':'Y']===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  const gen=(n,v)=>`<div class="gender"><label><input type="radio" name="${n}" value="Junge" ${v==='Junge'?'checked':''}> männlich</label><label><input type="radio" name="${n}" value="Mädchen" ${v==='Mädchen'?'checked':''}> weiblich</label></div>`;
+  return `<div class="top"><h2 style="margin:0">Neue Geschichte erstellen</h2><span class="sp"></span><button class="btn sky sm" data-act="home">Zurück</button></div>
+  <div class="band" style="background:${t.farbe}"><div><h2>${esc(t.titel)}</h2><p>${esc(t.intro)}</p></div>${IC[t.id]('#fff').replace('fill="#fff"','fill="#ffffff55"')}</div>
+  <div class="card"><div class="row"><span class="sp mute small">${SAMPLE?'Die KI schreibt deine Geschichte passend zu '+esc(k.stufe?STUFE[k.stufe].n:'Lesestufe 2')+'.':'Ohne KI-Verbindung kommt die Geschichte aus dem eingebauten Geschichtenbuch.'}</span><button class="btn sun sm" data-act="zufall">Zufallswerte auswählen</button></div>
+  <form data-form="gen">
+  <label class="q" for="fh">${esc(t.hl||'Wie heißt die Hauptfigur?')}</label><input type="text" id="fh" maxlength="20" value="${esc(d.H||'')}" autocomplete="off">${gen('hg',d.hg)}
+  <label class="q" for="fb">${esc(t.bl||'Wer begleitet die Hauptfigur?')}</label><input type="text" id="fb" maxlength="20" value="${esc(d.B||'')}" autocomplete="off">${gen('bg',d.bg)}
+  ${sel('fx',t.f[0])}${sel('fy',t.f[1])}
+  <label class="q" for="fw">Was soll noch in deiner Geschichte vorkommen? <span class="mute small">(freiwillig)</span></label><input type="text" id="fw" maxlength="60" value="${esc(d.W||'')}" placeholder="z. B. ein Regenbogen" autocomplete="off">
+  ${V.fehler?`<div class="err">${esc(V.fehler)}</div>`:''}
+  <p style="margin-top:22px"><button class="btn">Jetzt Geschichte zaubern</button></p></form></div>`;
+},
+laden(){return `<div class="center load" style="padding-top:12vh">${IC.zauber(T[V.t].farbe)}<h2>Deine Geschichte wird gezaubert …</h2><p class="mute">Das dauert einen kleinen Moment.</p></div>`},
+lesen(){
+  const g=V.g,w=g.woerter||[];
+  const mark=p=>{let h=esc(p);w.forEach((x,i)=>{const e=esc(x.wort).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(!e)return;try{h=h.replace(new RegExp('(^|[^\\p{L}])('+e+')(?![\\p{L}])','u'),`$1<button class="wort" data-act="wort" data-i="${i}">$2</button>`)}catch(err){}});return h};
+  return `<div class="tools"><button class="btn ghost sm" data-act="home">Übersicht</button><span class="sp"></span><button class="btn ghost sm" data-act="fs" data-d="-2" aria-label="Schrift kleiner">A−</button><button class="btn ghost sm" data-act="fs" data-d="2" aria-label="Schrift größer">A+</button><button class="btn ghost sm" data-act="fokus">${V.fokus!=null?'Lesezeile aus':'Lesezeile'}</button><button class="btn sky sm" data-act="vorlesen">Vorlesen</button></div>
+  ${g.hinweis?`<div class="note">${esc(g.hinweis)}</div>`:''}
+  <div class="pic">${bild(g.id,g.themaId,g.eingaben||{})}</div><article class="text${V.fokus!=null?' fokus':''}" style="--fs:${V.fs||24}px"><h1 style="margin-top:14px">${esc(g.titel)}</h1>${g.absaetze.map((p,i)=>`<p class="${V.fokus===i?'on':''}" data-act="pz" data-i="${i}">${mark(p)}</p>`).join('')}</article>
+  ${V.fokus!=null?`<div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="fz" data-d="-1">Zeile zurück</button><button class="btn sun sm" data-act="fz" data-d="1">Nächster Absatz</button></div>`:''}
+  ${w.length?`<p class="mute small center">Tipp: Tippe auf die blau unterstrichenen Wörter, wenn du sie nicht kennst.</p>`:''}
+  <p class="center" style="margin-top:26px"><button class="btn" data-act="quiz">${V.back?'Zurück zur Frage':'Fertig gelesen – zu den Fragen'}</button></p>
+  ${V.wi!=null?`<div class="card sheet"><div class="row"><h3 class="sp" style="margin:0">${esc(w[V.wi].wort)}</h3><button class="btn ghost sm" data-act="wortlaut">Vorlesen</button><button class="btn sm" data-act="wortzu">Schließen</button></div><p style="font-size:21px;margin:10px 0 0">${esc(w[V.wi].erklaerung)}</p></div>`:''}`;
+},
+quiz(){
+  const g=V.g,i=V.qi,q=g.fragen[i],a=V.ans[i];
+  return `<div class="top"><h2 style="margin:0">Fragen zur Geschichte</h2><span class="sp"></span><div class="dots">${g.fragen.map((_,j)=>`<b class="${j<=i?'on':''}"></b>`).join('')}</div></div>
+  <div class="card"><p class="mute small" style="margin:0">Frage ${i+1} von ${g.fragen.length}</p><h2 style="margin-top:6px">${esc(q.frage)}</h2>
+  <div class="opts">${q.optionen.map((o,j)=>`<button class="opt${a!=null?(j===q.richtig?' r':(j===a?' f':'')):''}" data-act="qopt" data-i="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${a!=null?`<p style="font-size:20px">${a===q.richtig?'Richtig!':'Nicht ganz – die richtige Antwort ist grün markiert.'}</p><div class="row"><button class="btn ghost sm" data-act="nachlesen">Im Text nachlesen</button><span class="sp"></span><button class="btn" data-act="qweiter">${i+1<g.fragen.length?'Nächste Frage':'Fertig'}</button></div>`:`<button class="btn ghost sm" data-act="vorlesen-q">Frage vorlesen</button>`}</div>`;
+},
+fertig(){
+  const g=V.g,r=g.ergebnis;
+  return `<div class="center" style="padding-top:2vh"><div class="pic" style="max-width:620px">${bild(g.id,g.themaId,g.eingaben||{})}</div><h1>Super! Geschichte zu Ende gelesen!</h1><p style="font-size:24px"><span class="star">${'★'.repeat(r.richtig)}</span><span class="mute">${'☆'.repeat(r.gesamt-r.richtig)}</span><br>${r.richtig} von ${r.gesamt} Fragen richtig</p>
+  <div class="row" style="justify-content:center"><button class="btn sun" data-act="thema" data-t="${T.findIndex(t=>t.id===g.themaId)}">Noch eine Geschichte</button><button class="btn ghost" data-act="home">Zur Übersicht</button></div></div>`;
+},
+lk(){
+  if(!V.ok)return `<div class="card" style="max-width:480px;margin:8vh auto"><h2>Bereich für Lehrkräfte</h2><form data-form="pin"><label class="q" for="pin">PIN eingeben</label><input type="password" id="pin" inputmode="numeric" autocomplete="off">${V.fehler?`<div class="err">${esc(V.fehler)}</div>`:''}<p class="row" style="margin-top:16px"><button class="btn">Öffnen</button><button type="button" class="btn ghost" data-act="start">Zurück</button></p></form><p class="mute small">Beim ersten Start lautet die PIN 1234. Bitte danach unter „Daten“ ändern.</p></div>`;
+  const tab=V.tab||'kinder',tb=['kinder','themen','leistungen','daten'],tn={kinder:'Lernende',themen:'Themen',leistungen:'Leistungen',daten:'Daten'};
+  let body='';
+  if(tab==='kinder')body=`<form class="row" data-form="lkneu"><div class="sp" style="min-width:200px"><input type="text" id="lkname" maxlength="20" placeholder="Vorname eintragen" autocomplete="off"></div><button class="btn sun">Hinzufügen</button></form>
+   <p class="mute small">Mehrere Namen auf einmal: mit Komma trennen.</p>
+   <table class="stack"><thead><tr><th>Name</th><th>Lesestufe</th><th class="n">Geschichten</th><th></th></tr></thead><tbody>${S.kinder.map(k=>`<tr><td>${esc(k.name)}</td><td><select data-ch="stufe" data-id="${esc(k.id)}" style="min-height:44px;max-width:220px"><option value="">noch nicht eingestuft</option>${[1,2,3].map(s=>`<option value="${s}" ${k.stufe===s?'selected':''}>${STUFE[s].n}</option>`).join('')}</select></td><td class="n">${k.geschichten.length}</td><td class="n"><button class="btn ghost sm" data-act="del" data-id="${esc(k.id)}">${V.del===k.id?'Wirklich löschen?':'Löschen'}</button></td></tr>`).join('')||'<tr><td colspan="4" class="mute">Noch keine Lernenden.</td></tr>'}</tbody></table>`;
+  if(tab==='themen')body=`<p>Freigegeben sind aktuell <b>Thema 1 bis ${S.bis}</b>. Die Kinder sehen spätere Themen ausgegraut.</p><label class="q" for="bis">Bis zu welchem Thema soll freigeschaltet werden?</label><select id="bis">${T.map((t,i)=>`<option value="${i+1}" ${S.bis===i+1?'selected':''}>Thema ${i+1}: ${esc(t.titel)}</option>`).join('')}</select><p><button class="btn sun" data-act="frei">Thema freischalten</button>${V.info?` <span class="pill">${esc(V.info)}</span>`:''}</p>`;
+  if(tab==='leistungen'){const rows=S.kinder.map(k=>{const e=k.geschichten.filter(g=>g.ergebnis),r=e.reduce((a,g)=>a+g.ergebnis.richtig,0),n=e.reduce((a,g)=>a+g.ergebnis.gesamt,0),last=k.geschichten.at(-1);
+     return `<tr><td>${esc(k.name)}</td><td>${k.stufe||'–'}</td><td class="n">${k.geschichten.length}</td><td class="n">${r} / ${n}</td><td class="n">${n?Math.round(r/n*100)+' %':'–'}</td><td>${last?esc(new Date(last.datum).toLocaleDateString('de-DE'))+' · '+esc(last.titel):'–'}</td></tr>`}).join('');
+   body=`<table class="stack"><thead><tr><th>Name</th><th>Stufe</th><th class="n">Geschichten</th><th class="n">Fragen richtig</th><th class="n">Quote</th><th>Zuletzt</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="mute">Noch keine Daten.</td></tr>'}</tbody></table>
+   <p class="note" style="margin-top:16px">Tipp: Liegt die Quote eines Kindes über längere Zeit über 85 %, lohnt sich eine höhere Lesestufe; unter 50 % eine niedrigere.</p>`}
+  if(tab==='daten')body=`<div class="note">Alle Daten liegen nur auf diesem Gerät (in diesem Browser). Damit nichts verloren geht oder um Daten auf ein anderes iPad zu bringen: Sicherung kopieren und dort einfügen.</div>
+   <label class="q" for="exp">Sicherung</label><textarea id="exp" readonly>${esc(JSON.stringify(S))}</textarea><p><button class="btn sky sm" data-act="copy">Sicherung kopieren</button>${V.info?` <span class="pill">${esc(V.info)}</span>`:''}</p>
+   <label class="q" for="imp">Sicherung einfügen (ersetzt die Daten auf diesem Gerät)</label><textarea id="imp"></textarea><p><button class="btn ghost sm" data-act="imp">Einfügen</button></p>
+   <form class="row" data-form="pinneu"><div class="sp" style="min-width:180px"><label class="q" for="np">Neue PIN</label><input type="password" id="np" inputmode="numeric" minlength="4" autocomplete="off"></div><button class="btn sm" style="align-self:flex-end">PIN ändern</button></form>`;
+  return `<div class="top"><h2 style="margin:0">Lehrkraft</h2><span class="sp"></span><button class="btn ghost sm" data-act="start">Abmelden</button></div>
+  <div class="tabs">${tb.map(x=>`<button data-act="tab" data-tab="${x}" class="${x===tab?'on':''}">${tn[x]}</button>`).join('')}</div>${body}`;
+}
+};
+
+/* ---------- Mission-Logik ---------- */
+function mNext(){const m=V.m,h=m.h;const sc=k=>h.filter(x=>x.k[0]===k&&x.ok).length,n=k=>h.filter(x=>x.k[0]===k).length;
+  const na=n('a'),nb=n('b'),nc=n('c');let next=null,end=null;
+  if(nb<2)next=['b1','b2'][nb];
+  else if(na===1)next='a2';
+  else if(na===2)end=1;
+  else if(nc===1)next='c2';
+  else if(nc===2)end=sc('c')>=1?3:2;
+  else if(nb===3){if(h.at(-1).ok)end=2;else next='a1'}
+  else{const s=sc('b');next=s===2?'c1':s===1?'b3':'a1'}
+  if(next){m.cur=next;m.nr=h.length+1;m.ops=shuffle(M[next].o);m.gew=null}
+  else{m.ende=end;const k=kid();if(k){k.stufe=end;save()}}
+  render();scrollTo(0,0)}
+
+/* ---------- Ereignisse ---------- */
+app.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,k=kid();
+  if(a==='start'){S.aktiv=null;save();go('start')}
+  else if(a==='wahl'){S.aktiv=b.dataset.id;save();go('home')}
+  else if(a==='home')go('home');
+  else if(a==='lk')go('lk',{ok:false});
+  else if(a==='mission')go('mission',{m:{h:[]}});
+  else if(a==='mstart')mNext();
+  else if(a==='mopt'){const m=V.m;m.gew=+b.dataset.i;m.h.push({k:m.cur,ok:m.ops[m.gew]===M[m.cur].o[0]});render()}
+  else if(a==='mweiter')mNext();
+  else if(a==='vorlesen-m')speak(M[V.m.cur].t+' '+M[V.m.cur].f);
+  else if(a==='thema'){const i=+b.dataset.t;if(i>=0)go('thema',{t:i,d:{}})}
+  else if(a==='zufall'){const t=T[V.t],H=pick(NAMEN),B=pick(NAMEN.filter(n=>n!==H));V.d={H,B,hg:pick(['Junge','Mädchen']),bg:pick(['Junge','Mädchen']),X:pick(t.f[0].o),Y:pick(t.f[1].o),W:$('#fw')?.value||''};V.fehler='';render()}
+  else if(a==='wieder'){const g=k.geschichten.find(x=>x.id===b.dataset.g);if(g)go('lesen',{g:{...g,wieder:true},fs:24})}
+  else if(a==='fs'){V.fs=Math.min(40,Math.max(18,(V.fs||24)+ +b.dataset.d));render()}
+  else if(a==='fokus'){V.fokus=V.fokus==null?0:null;render()}
+  else if(a==='fz'){V.fokus=Math.min(V.g.absaetze.length-1,Math.max(0,V.fokus+ +b.dataset.d));render();document.querySelector('.text p.on')?.scrollIntoView({block:'center',behavior:'smooth'})}
+  else if(a==='pz'&&!e.target.closest('.wort')){if(V.fokus!=null){V.fokus=+b.dataset.i;render()}}
+  else if(a==='vorlesen'){const g=V.g;speak(V.fokus!=null?g.absaetze[V.fokus]:g.titel+'. '+g.absaetze.join(' '))}
+  else if(a==='wort'){V.wi=+b.dataset.i;render()}
+  else if(a==='wortzu'){V.wi=null;render()}
+  else if(a==='wortlaut'){const w=V.g.woerter[V.wi];speak(w.wort+'. '+w.erklaerung)}
+  else if(a==='quiz'){if(!V.back){V.qi=0;V.ans=[]}V.v='quiz';V.back=false;V.wi=null;stopSpeak();render();scrollTo(0,0)}
+  else if(a==='qopt'){V.ans[V.qi]=+b.dataset.i;render()}
+  else if(a==='vorlesen-q'){const q=V.g.fragen[V.qi];speak(q.frage+' '+q.optionen.join('. '))}
+  else if(a==='nachlesen'){V.v='lesen';V.back=true;render();scrollTo(0,0)}
+  else if(a==='qweiter'){if(V.qi+1<V.g.fragen.length){V.qi++;render()}else{
+    const g=V.g,r=g.fragen.filter((q,j)=>V.ans[j]===q.richtig).length;g.ergebnis={richtig:r,gesamt:g.fragen.length};
+    if(!g.wieder){k.geschichten.push({...g,hinweis:undefined});k.sterne=(k.sterne||0)+r}else{const o=k.geschichten.find(x=>x.id===g.id);if(o)o.ergebnis=g.ergebnis}
+    save();go('fertig',{g})}}
+  else if(a==='tab'){V.tab=b.dataset.tab;V.info='';V.del=null;render()}
+  else if(a==='del'){const id=b.dataset.id;if(V.del===id){S.kinder=S.kinder.filter(x=>x.id!==id);V.del=null;save()}else V.del=id;render()}
+  else if(a==='frei'){S.bis=+$('#bis').value;save();V.info='Neue Themenfreischaltung ist erfolgt.';render()}
+  else if(a==='copy'){const t=$('#exp').value;try{await navigator.clipboard.writeText(t);V.info='Kopiert.'}catch(err){$('#exp').select();V.info='Bitte markierten Text kopieren.'}render()}
+  else if(a==='imp'){try{const o=JSON.parse($('#imp').value);if(!Array.isArray(o.kinder))throw 0;S=o;save();V.info='Sicherung eingespielt.';V.tab='kinder';render()}catch(err){V.info='Das war keine gültige Sicherung.';render()}}
+});
+app.addEventListener('change',e=>{const s=e.target.closest('[data-ch=stufe]');if(s){const k=S.kinder.find(x=>x.id===s.dataset.id);if(k){k.stufe=s.value?+s.value:null;save()}}});
+const addKid=n=>{n=n.trim().slice(0,20);if(!n)return null;const k={id:uid(),name:n,stufe:null,geschichten:[],sterne:0};S.kinder.push(k);return k};
+app.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target.dataset.form;
+  if(f==='neu'){const k=addKid($('#neuname').value);if(k){S.aktiv=k.id;save();go('home')}}
+  else if(f==='lkneu'){$('#lkname').value.split(',').forEach(addKid);save();render()}
+  else if(f==='pin'){if($('#pin').value===S.pin){V.ok=true;V.fehler=''}else V.fehler='Die PIN stimmt nicht.';render()}
+  else if(f==='pinneu'){const p=$('#np').value.trim();if(p.length>=4){S.pin=p;save();V.info='PIN geändert.'}else V.info='Die PIN braucht mindestens 4 Zeichen.';render()}
+  else if(f==='gen'){
+    const t=T[V.t],gv=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'';
+    const d={H:$('#fh').value.trim(),B:$('#fb').value.trim(),hg:gv('hg'),bg:gv('bg'),X:$('#fx').value,Y:$('#fy').value,W:$('#fw').value.trim()};
+    V.d=d;
+    if(!d.H||!d.B||!d.X||!d.Y){V.fehler='Bitte trage beide Namen ein und wähle bei beiden Fragen eine Option.';render();return}
+    if(!d.hg)d.hg='Mädchen';if(!d.bg)d.bg='Junge';
+    const k=kid(),st=k.stufe||2;go('laden',{t:V.t});
+    const g=mischen(await erzeugen(t,d,st));
+    Object.assign(g,{id:uid(),themaId:t.id,datum:Date.now(),stufe:st,eingaben:d});
+    go('lesen',{g,fs:st===1?28:24});
+  }
+});
+if(S.aktiv&&kid())V={v:'home'};
+render();
+}
+</script>
+</body>
+</html>
