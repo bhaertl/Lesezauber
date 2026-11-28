@@ -65,11 +65,13 @@ label.q{display:block;font-family:var(--display);font-weight:600;font-size:21px;
 .tile{flex:none;width:156px;height:156px;border:0;background:var(--card);box-shadow:var(--pxo),6px 8px 0 0 var(--drop);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 10px;scroll-snap-align:start;text-align:center;font-family:var(--display);font-size:15px;line-height:1.2}
 .tile svg{width:72px;height:72px}
 .tile.new{background:var(--sun);color:#2d2100}
+.tile.new svg{width:64px;height:64px;padding:6px;background:#fff;box-shadow:0 0 0 3px var(--edge)}
 .tile.done{width:220px;height:auto;padding:0;justify-content:flex-start;align-items:stretch;text-align:left}
 .tile .th{display:block;width:100%;height:124px;overflow:hidden;border-bottom:4px solid var(--edge)}.tile .th svg{width:100%;height:100%;display:block}
 .tile.done>span:last-child{padding:10px 12px 12px;font-size:16px}
 .pic{aspect-ratio:16/9;max-width:min(46em,100%);margin:12px auto 28px;background:var(--card);border:8px solid var(--card);box-shadow:var(--pxo),10px 12px 0 0 var(--drop)}
-.pic svg{width:100%;height:100%;display:block}.hero .pic{margin:4px}
+.pic svg{width:100%;height:100%;display:block}
+.pxl{width:100%;height:100%;display:block;background:var(--soft);image-rendering:crisp-edges;image-rendering:pixelated}.hero .pic{margin:4px}
 .locked{opacity:.5}.locked .shelf{display:none}
 .band{padding:clamp(20px,3vw,32px);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:20px;align-items:center;margin-bottom:26px;box-shadow:var(--pxo),8px 10px 0 0 var(--drop)}
 .band h1,.band h2{text-shadow:3px 3px 0 #00000059}.band p{margin:0;font-size:19px}
@@ -283,7 +285,7 @@ const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>
 const mix=(a,b,p)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*p).toString(16).padStart(2,'0')).join('')};
 const dk=c=>mix(c,'#1b1530',.25),lt=c=>mix(c,'#ffffff',.32);
 const SKIN=['#f8d9bd','#eebd94','#d39a6a','#a8704a','#7a4d33'],HAIR=['#3b2a1e','#7a4a24','#e3b450','#1c1c1c','#b5532a','#d9c7a1'],SHIRT=['#ff6b4a','#2f8fd8','#2e9e5b','#8e44ad','#ffc43d','#e85d75','#0f9d9a','#f08c2e'],PANTS=['#2f3e66','#5a4636','#3c6e71','#6b4c8a'];
-function bild(id,themaId,d){
+function bild(id,themaId,d,pix){
   const r=rng(hash(id)),u='b'+hash(id).toString(36),P=a=>a[Math.floor(r()*a.length)];
   const txt=[d.X,d.Y,d.W].join(' ').toLowerCase(),has=re=>re.test(txt);
   const W=800,GY=372;
@@ -417,18 +419,29 @@ function bild(id,themaId,d){
   const spark=(themaId==='zauber'||themaId==='zeitreise'?Array.from({length:10},()=>sparkle((r()*800)|0,(40+r()*240)|0,.5+r()*.8)).join(''):'');
   const over=(nacht?`<rect width="800" height="450" fill="#0b1033" opacity=".55"/><circle cx="660" cy="90" r="34" fill="#fff6c8"/><circle cx="676" cy="80" r="30" fill="#0b1033" opacity=".55"/>`+stars(30,220):'')
    +(sturm&&ort==='innen'?`<rect x="90" y="60" width="200" height="160" fill="#30384a" opacity=".6"/><path d="M200 80 180 130h18l-14 50 40-66h-20l14-34Z" fill="#ffe27a"/>`:'')+(sturm&&ort!=='innen'?`<rect width="800" height="450" fill="#30384a" opacity=".35"/>`+cloud(200,70,1.4).replace('#fff','#7b8396')+cloud(560,60,1.6).replace('#fff','#6b7386')+`<path d="M540 100 510 170h26l-20 64 56-90h-28l20-44Z" fill="#ffe27a"/>`:'');
-  const defs=`<defs><radialGradient id="${u}g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="${u}v" cx=".5" cy=".45" r=".78"><stop offset=".62" stop-color="#1b1530" stop-opacity="0"/><stop offset="1" stop-color="#1b1530" stop-opacity=".36"/></radialGradient><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".4"/><stop offset=".55" stop-color="#fff3c4" stop-opacity="0"/></linearGradient><filter id="${u}o" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#2a2140"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="4" dy="6" result="b"/><feFlood flood-color="#1b1530" flood-opacity=".25"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="${u}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .2 .3 0 0 0 -.06"/></filter></defs>`;
+  const defs=`<defs><radialGradient id="${u}g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="${u}v" cx=".5" cy=".45" r=".78"><stop offset=".62" stop-color="#1b1530" stop-opacity="0"/><stop offset="1" stop-color="#1b1530" stop-opacity=".36"/></radialGradient><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".4"/><stop offset=".55" stop-color="#fff3c4" stop-opacity="0"/></linearGradient><filter id="${u}o" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="${pix?5:2}" result="d"/><feFlood flood-color="#2a2140"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="4" dy="6" result="b"/><feFlood flood-color="#1b1530" flood-opacity=".25"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="${u}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .2 .3 0 0 0 -.06"/></filter></defs>`;
   const draussen=/wiese|wald|see|hof|fluss|burg|dino/.test(ort),tag=!nacht&&!sturm&&!/all|hoehle|innen|zirkus/.test(ort);
   const bfly=(x,y,c)=>`<g transform="translate(${x} ${y}) rotate(${(r()*40-20)|0}) scale(${(.8+r()*.5).toFixed(2)})"><ellipse cx="-9" cy="-6" rx="10" ry="8" fill="${c}"/><ellipse cx="9" cy="-6" rx="10" ry="8" fill="${c}"/><ellipse cx="-7" cy="6" rx="7" ry="6" fill="${lt(c)}"/><ellipse cx="7" cy="6" rx="7" ry="6" fill="${lt(c)}"/><circle cx="-10" cy="-7" r="3" fill="#fff" opacity=".7"/><circle cx="10" cy="-7" r="3" fill="#fff" opacity=".7"/><rect x="-2" y="-11" width="4" height="22" rx="2" fill="#2a2140"/></g>`;
   const vorne=draussen?Array.from({length:28},(_,i)=>{const x=(i*29+r()*18)|0,h=(12+r()*16)|0,c=P(['#3f8f3a','#4fa14a','#2f7a3a','#5fb34a']);return `<path d="M${x} 454q-4-${h} -11-${h+6}M${x} 454q2-${h+4} 9-${h+10}M${x} 454q-1-${h} 1-${h+14}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')+(nacht||sturm?'':bfly((90+r()*160)|0,(150+r()*80)|0,P(['#ff6b4a','#ffc43d','#e85d75']))+bfly((560+r()*160)|0,(140+r()*90)|0,P(['#2f8fd8','#8e44ad','#ffc43d']))):'';
-  return `<svg viewBox="0 0 800 450" role="img" aria-label="Bild zur Geschichte" preserveAspectRatio="xMidYMid slice">${defs}${(BG[ort]||BG.wiese)()}${tag?`<rect width="800" height="450" fill="url(#${u}w)"/>`:''}${over}${fig}${spark}${vorne}<rect width="800" height="450" fill="url(#${u}v)"/><rect width="800" height="450" filter="url(#${u}n)" opacity=".4"/></svg>`;
+  return `<svg viewBox="0 0 800 450" role="img" aria-label="Bild zur Geschichte" preserveAspectRatio="xMidYMid slice">${defs}${(BG[ort]||BG.wiese)()}${tag?`<rect width="800" height="450" fill="url(#${u}w)"/>`:''}${over}${fig}${spark}${vorne}${pix?'':`<rect width="800" height="450" fill="url(#${u}v)"/>`}${pix?'':`<rect width="800" height="450" filter="url(#${u}n)" opacity=".4"/>`}</svg>`;
 }
 
 /* ---------- Ansicht ---------- */
 let V={v:'start'};
 const go=(v,p={})=>{stopSpeak();V={v,...p};render();scrollTo(0,0)};
 const app=$('#app');
-function render(){app.innerHTML=(VIEWS[V.v]||VIEWS.start)()}
+/* ---------- Pixel-Bilder: Szene klein rastern, Farben auf Retro-Stufen runden, scharf vergrößern ---------- */
+const PXW=208,PXH=117,PIMG=new Map();
+function pbild(id,themaId,d){if(!PIMG.has(id))PIMG.set(id,{svg:bild(id,themaId,d,true)});return `<canvas class="pxl" width="${PXW}" height="${PXH}" data-pb="${esc(id)}" role="img" aria-label="Bild zur Geschichte"></canvas>`}
+function pfertig(e){const c=document.createElement('canvas');c.width=PXW;c.height=PXH;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(e.img,0,0,PXW,PXH);
+  try{const im=x.getImageData(0,0,PXW,PXH),a=im.data;const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],st=26;for(let i=0;i<a.length;i+=4){const q=i>>2,t=(B[(((q/PXW)|0)%4)*4+(q%PXW)%4]/16-.47)*st*.55;for(let j=0;j<3;j++)a[i+j]=Math.max(0,Math.min(255,Math.round((a[i+j]+t)/st)*st))}x.putImageData(im,0,0)}catch(err){}
+  e.c=c}
+function pmalen(){document.querySelectorAll('canvas[data-pb]').forEach(cv=>{const e=PIMG.get(cv.dataset.pb);if(!e)return;
+  const draw=()=>{if(!e.c)pfertig(e);const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(e.c,0,0)};
+  if(e.c)return draw();
+  if(!e.img){e.img=new Image();e.img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(e.svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" '))}
+  if(e.img.complete&&e.img.naturalWidth)draw();else e.img.addEventListener('load',draw,{once:true})})}
+function render(){app.innerHTML=(VIEWS[V.v]||VIEWS.start)();pmalen()}
 
 const fill=(s,d)=>s.replace(/\{(\w)\}/g,(m,k)=>d[k]??m).replace(/^./,c=>c.toUpperCase()).replace(/([.!?]\s+|„)([a-zäöü])/g,(m,a,b)=>a+b.toUpperCase());
 
@@ -477,7 +490,7 @@ function mischen(story){story.fragen=story.fragen.map(q=>{const r=q.optionen[q.r
 const VIEWS={
 start(){
   const kids=S.kinder.map((k,i)=>`<button class="kid" data-act="wahl" data-id="${esc(k.id)}"><i style="background:${FARBEN[i%8]}">${esc(k.name[0]||'?')}</i>${esc(k.name)}</button>`).join('');
-  return `<div class="hero"><div><h1>Mein Geschichten&shy;zauber</h1><p style="font-size:21px">Hier entstehen <b>deine eigenen Geschichten</b>. Du bestimmst, wer mitspielt und wo das Abenteuer passiert – der Text passt genau zu dir.</p><div class="sprites">${px('stern','#ffc93c')}${px('freundschaft','#ff5a5f')}${px('buch','#2f7fe0')}${px('zauber','#7a4bd6')}</div></div><div class="pic">${bild('start-wiese','natur',{X:'auf einer Blumenwiese',Y:'eine Eule',hg:'Mädchen',bg:'Junge'})}</div></div>
+  return `<div class="hero"><div><h1>Mein Geschichten&shy;zauber</h1><p style="font-size:21px">Hier entstehen <b>deine eigenen Geschichten</b>. Du bestimmst, wer mitspielt und wo das Abenteuer passiert – der Text passt genau zu dir.</p><div class="sprites">${px('stern','#ffc93c')}${px('freundschaft','#ff5a5f')}${px('buch','#2f7fe0')}${px('zauber','#7a4bd6')}</div></div><div class="pic">${pbild('start-wiese','natur',{X:'auf einer Blumenwiese',Y:'eine Eule',hg:'Mädchen',bg:'Junge'})}</div></div>
   <div class="card"><h2>Wer liest heute?</h2>${kids?`<div class="kids">${kids}</div>`:'<p class="mute">Noch keine Kinder angelegt. Schreib deinen Namen hier hinein oder bitte deine Lehrkraft.</p>'}
   <form class="row" data-form="neu" style="margin-top:10px"><div class="sp" style="min-width:200px"><input type="text" id="neuname" maxlength="20" placeholder="Ich bin neu: mein Vorname" autocomplete="off"></div><button class="btn sun">Los geht’s</button></form></div>
   <p class="center" style="margin-top:28px"><button class="btn ghost sm" data-act="lk">Bereich für Lehrkräfte</button></p>`;
@@ -489,7 +502,7 @@ home(){
     :`<div><h3>Starte deine Lese-Mission!</h3><p style="margin:0">Lies sieben kurze Texte. Danach wissen wir, welche Geschichten genau zu dir passen.</p></div><button class="btn sun" data-act="mission">Mission starten</button>`;
   const th=T.map((t,i)=>{const lock=i>=S.bis,gs=cnt(t.id);
     return `<section class="thema${lock?' locked':''}"><h3><span class="ic">${px(t.id,t.farbe)}</span>Thema ${i+1} – ${esc(t.titel)}${lock?' <span class="pill small">noch nicht freigeschaltet</span>':''}</h3>
-    <div class="shelf">${lock?'':`<button class="tile new" data-act="thema" data-t="${i}">${px('zauber','#7a4bd6')}<span>Eine neue Geschichte erstellen</span></button>`}${gs.slice().reverse().map(g=>`<button class="tile done" data-act="wieder" data-g="${esc(g.id)}"><span class="th">${bild(g.id,g.themaId,g.eingaben||{})}</span><span>${esc(g.titel)}</span></button>`).join('')}</div></section>`}).reverse().join('');
+    <div class="shelf">${lock?'':`<button class="tile new" data-act="thema" data-t="${i}">${px('zauber','#7a4bd6')}<span>Eine neue Geschichte erstellen</span></button>`}${gs.slice().reverse().map(g=>`<button class="tile done" data-act="wieder" data-g="${esc(g.id)}"><span class="th">${pbild(g.id,g.themaId,g.eingaben||{})}</span><span>${esc(g.titel)}</span></button>`).join('')}</div></section>`}).reverse().join('');
   return `<div class="top"><h2 style="margin:0">Hallo ${esc(k.name)}!</h2><span class="pill">${px('stern','#ffc93c')} ${k.sterne||0} Sterne</span><span class="pill">${k.geschichten.length} Geschichten gelesen</span><span class="sp"></span><button class="btn ghost sm" data-act="start">Kind wechseln</button></div>
   <div class="card mission">${px('mission')}${mis}</div><h2 style="margin-top:28px">Deine Themenreisen</h2>${th}`;
 },
@@ -524,7 +537,7 @@ lesen(){
   const mark=p=>{let h=esc(p);w.forEach((x,i)=>{const e=esc(x.wort).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(!e)return;try{h=h.replace(new RegExp('(^|[^\\p{L}])('+e+')(?![\\p{L}])','u'),`$1<button class="wort" data-act="wort" data-i="${i}">$2</button>`)}catch(err){}});return h};
   return `<div class="tools"><button class="btn ghost sm" data-act="home">Übersicht</button><span class="sp"></span><button class="btn ghost sm" data-act="fs" data-d="-2" aria-label="Schrift kleiner">A−</button><button class="btn ghost sm" data-act="fs" data-d="2" aria-label="Schrift größer">A+</button><button class="btn ghost sm" data-act="fokus">${V.fokus!=null?'Lesezeile aus':'Lesezeile'}</button><button class="btn sky sm" data-act="vorlesen">Vorlesen</button></div>
   ${g.hinweis?`<div class="note">${esc(g.hinweis)}</div>`:''}
-  <div class="pic">${bild(g.id,g.themaId,g.eingaben||{})}</div><article class="text${V.fokus!=null?' fokus':''}" style="--fs:${V.fs||24}px"><h1 style="margin-top:14px">${esc(g.titel)}</h1>${g.absaetze.map((p,i)=>`<p class="${V.fokus===i?'on':''}" data-act="pz" data-i="${i}">${mark(p)}</p>`).join('')}</article>
+  <div class="pic">${pbild(g.id,g.themaId,g.eingaben||{})}</div><article class="text${V.fokus!=null?' fokus':''}" style="--fs:${V.fs||24}px"><h1 style="margin-top:14px">${esc(g.titel)}</h1>${g.absaetze.map((p,i)=>`<p class="${V.fokus===i?'on':''}" data-act="pz" data-i="${i}">${mark(p)}</p>`).join('')}</article>
   ${V.fokus!=null?`<div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="fz" data-d="-1">Zeile zurück</button><button class="btn sun sm" data-act="fz" data-d="1">Nächster Absatz</button></div>`:''}
   ${w.length?`<p class="mute small center">Tipp: Tippe auf die blau unterstrichenen Wörter, wenn du sie nicht kennst.</p>`:''}
   <p class="center" style="margin-top:26px"><button class="btn" data-act="quiz">${V.back?'Zurück zur Frage':'Fertig gelesen – zu den Fragen'}</button></p>
@@ -539,7 +552,7 @@ quiz(){
 },
 fertig(){
   const g=V.g,r=g.ergebnis;
-  return `<div class="center" style="padding-top:2vh"><div class="pic" style="max-width:620px">${bild(g.id,g.themaId,g.eingaben||{})}</div><h1>Super! Geschichte zu Ende gelesen!</h1><p style="font-size:24px"><span class="stars">${Array.from({length:r.gesamt},(_,j)=>px('stern',j<r.richtig?'#ffc93c':'#cfc8e0')).join('')}</span><br>${r.richtig} von ${r.gesamt} Fragen richtig</p>
+  return `<div class="center" style="padding-top:2vh"><div class="pic" style="max-width:620px">${pbild(g.id,g.themaId,g.eingaben||{})}</div><h1>Super! Geschichte zu Ende gelesen!</h1><p style="font-size:24px"><span class="stars">${Array.from({length:r.gesamt},(_,j)=>px('stern',j<r.richtig?'#ffc93c':'#cfc8e0')).join('')}</span><br>${r.richtig} von ${r.gesamt} Fragen richtig</p>
   <div class="row" style="justify-content:center"><button class="btn sun" data-act="thema" data-t="${T.findIndex(t=>t.id===g.themaId)}">Noch eine Geschichte</button><button class="btn ghost" data-act="home">Zur Übersicht</button></div></div>`;
 },
 lk(){
