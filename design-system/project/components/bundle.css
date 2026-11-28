@@ -1,0 +1,102 @@
+/* Geschichtenzauber components: the app stylesheet from index.html, rewritten onto the system tokens.
+   Class names are unchanged so markup moves 1:1 between the app and this system. */
+[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 520px at 92% -8%,var(--glow),transparent 62%),radial-gradient(800px 480px at -10% 40%,var(--glow2),transparent 60%),var(--bg);color:var(--ink);font:18px/1.55 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:22px}
+.wrap{max-width:var(--page-max);margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 60px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* Button */
+.btn{min-height:var(--target-md);padding:10px 22px;border-radius:var(--radius-button);border:0;background:var(--coral);color:var(--on-color);font-family:var(--font-display);font-size:20px;cursor:pointer;box-shadow:var(--press-coral)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-press)}
+.btn.sun{background:var(--sun);color:var(--sun-ink);box-shadow:var(--press-sun)}.btn.sun:active{box-shadow:0 1px 0 var(--sun-press)}
+.btn.sky{background:var(--sky);box-shadow:var(--press-sky)}.btn.sky:active{box-shadow:0 1px 0 var(--sky-press)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--press-ghost);border:2px solid var(--line)}.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn.sm{min-height:var(--target-sm);font-size:17px;padding:6px 14px}
+.btn:disabled{opacity:.45}
+
+/* Layout helpers */
+.row{display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center}.sp{flex:1}
+.top{display:flex;align-items:center;gap:var(--space-12);flex-wrap:wrap;margin-bottom:var(--space-18)}
+.center{text-align:center}
+.mute{color:var(--mute)}.small{font-size:15px}
+
+/* Card, Pill */
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius-card);padding:clamp(16px,2.4vw,26px)}
+.pill{display:inline-flex;align-items:center;gap:var(--space-6);padding:6px 14px;border-radius:var(--radius-pill);background:var(--card);border:2px solid var(--line);font-size:16px}
+.star{color:var(--star)}
+
+/* Kid picker */
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-12);margin:14px 0}
+.kid{min-height:88px;border-radius:var(--radius-kid);border:2px solid var(--line);background:var(--card);font-family:var(--font-display);font-size:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.kid i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--on-color);font-size:20px}
+
+/* Fields */
+input[type=text],input[type=password],select,textarea{width:100%;min-height:var(--target-input);padding:10px 14px;border-radius:var(--radius-input);border:2px solid var(--line);background:var(--card);font-size:19px}
+textarea{min-height:120px;font-size:15px;font-family:var(--font-mono)}
+label.q{display:block;font-family:var(--font-display);font-size:21px;margin:18px 0 8px}
+.gender{display:flex;gap:var(--space-8);margin-top:8px}
+.gender label{flex:1;min-height:var(--target-tab);border:2px solid var(--line);border-radius:var(--radius-input);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:var(--card)}
+.gender input{width:22px;height:22px}
+
+/* Mission card */
+.mission{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:var(--space-18);align-items:center;background:linear-gradient(135deg,var(--sky),var(--mission-end));color:var(--on-color);border:0}
+.mission svg,.mission img{width:110px;height:110px}
+@media(max-width:600px){.mission{grid-template-columns:70px minmax(0,1fr)}.mission svg,.mission img{width:70px;height:70px}.mission .btn{grid-column:1/-1}}
+
+/* Theme journey + shelf of story tiles */
+.thema{margin-top:22px;padding-top:16px;border-top:2px solid var(--line)}
+.thema h3{display:flex;gap:var(--space-12);align-items:center}
+.thema h3 span.ic{width:46px;height:46px;flex:none;border-radius:var(--radius-input);display:grid;place-items:center}
+.thema h3 span.ic svg,.thema h3 span.ic img{width:34px;height:34px}
+.shelf{display:flex;gap:var(--space-12);overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity}
+.tile{flex:none;width:150px;height:150px;border-radius:var(--radius-tile);border:3px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 8px;scroll-snap-align:start;text-align:center;font-size:15px;line-height:1.2;transition:transform .15s,box-shadow .15s}
+.tile svg,.tile>img{width:74px;height:74px}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.tile.new{border-color:var(--sun)}.tile.done{border-color:var(--ok)}
+.tile .th{width:130px;height:73px;border-radius:var(--radius-thumb);overflow:hidden;flex:none}
+.tile.done{width:220px;height:auto;padding:0;overflow:hidden;justify-content:flex-start;gap:0;text-align:left;align-items:stretch}.tile.done .th{width:100%;height:124px;border-radius:0}.tile.done>span:last-child{padding:10px 12px 12px;font-family:var(--font-display);font-size:16px}
+.locked{opacity:.5}.locked .shelf{display:none}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+
+/* Story picture */
+.pic{border-radius:var(--radius-band);overflow:hidden;aspect-ratio:16/9;margin:6px auto 22px;max-width:min(var(--reading-measure),100%);border:7px solid var(--card);box-shadow:var(--frame)}
+.pic svg,.pic img,.th svg,.th img{width:100%;height:100%;display:block;object-fit:cover}
+
+/* Theme band */
+.band{border-radius:var(--radius-band);padding:clamp(18px,3vw,32px);color:var(--on-color);display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:var(--space-18);align-items:center;margin-bottom:var(--space-18)}
+.band svg,.band img{width:150px;height:150px}.band p{margin:0;font-size:19px}
+@media(max-width:600px){.band{grid-template-columns:1fr}.band svg,.band img{width:96px;height:96px;order:-1}}
+
+/* Reading view */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:var(--space-8);border-bottom:2px solid var(--line);margin-bottom:var(--space-18)}
+.text{max-width:var(--reading-measure);margin:0 auto}
+.text p{margin:0 0 1em;line-height:var(--lh,1.75);font-size:var(--fs,24px);transition:opacity .2s;padding:4px 10px;border-radius:var(--radius-para)}
+.text.fokus p{opacity:.22}.text.fokus p.on{opacity:1;background:var(--fokus-bg)}
+.wort{font:inherit;background:none;border:0;border-bottom:3px dotted var(--sky);padding:0;cursor:pointer;color:inherit}
+.sheet{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,92vw);z-index:20;box-shadow:var(--sheet)}
+.lesetext{font-size:23px;line-height:1.7;background:var(--lesetext-bg);border-left:6px solid var(--sun)}
+
+/* Quiz */
+.opts{display:grid;gap:var(--space-12);margin:16px 0}
+.opt{min-height:var(--target-lg);text-align:left;padding:12px 18px;border-radius:var(--radius-tile);border:3px solid var(--line);background:var(--card);font-size:21px;cursor:pointer}
+.opt.r{border-color:var(--ok);background:var(--ok-bg)}.opt.f{border-color:var(--bad);background:var(--bad-bg)}
+.dots{display:flex;gap:var(--space-6)}.dots b{width:16px;height:16px;border-radius:50%;background:var(--line)}.dots b.on{background:var(--sun)}
+
+/* Loading */
+.big svg,.big img{width:min(260px,70vw);height:auto}
+.load svg,.load img{width:160px;height:160px;animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-8deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.load svg,.load img{animation:none}}
+
+/* Teacher area */
+.tabs{display:flex;gap:var(--space-6);flex-wrap:wrap;border-bottom:2px solid var(--line);margin:14px 0 18px}
+.tabs button{border:0;background:none;padding:12px 16px;font-family:var(--font-display);font-size:19px;color:var(--sky);cursor:pointer;border-bottom:4px solid transparent;min-height:var(--target-tab)}
+.tabs button.on{color:var(--ink);border-color:var(--coral)}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{background:var(--note-bg);border-radius:var(--radius-input);padding:12px 16px;font-size:16px}
+.err{background:var(--err-bg);border-radius:var(--radius-input);padding:12px 16px;font-size:16px;margin-top:12px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}

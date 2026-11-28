@@ -1,0 +1,170 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-28T08:12:29Z"
+ },
+ "title": "Geschichtenzauber",
+ "namespace": "Geschichtenzauber",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Icons",
+  "Illustrations"
+ ],
+ "assetGroups": {
+  "Icons": {
+   "name": "Icons",
+   "tile": "s",
+   "order": [
+    "thema-detektiv.svg",
+    "thema-natur.svg",
+    "thema-freundschaft.svg",
+    "thema-haustier.svg",
+    "thema-helden.svg",
+    "thema-weltraum.svg",
+    "thema-zauber.svg",
+    "thema-zeitreise.svg",
+    "thema-dazugehoeren.svg",
+    "thema-mut.svg",
+    "thema-zirkus.svg",
+    "thema-zuhause.svg",
+    "thema-fabel.svg",
+    "thema-piraten.svg",
+    "buch.svg",
+    "zauberstab.svg",
+    "mission.svg"
+   ],
+   "files": {
+    "thema-detektiv.svg": {
+     "name": "thema-detektiv.svg",
+     "blob": "544ae729cb4bc3e214653818bcb7b156",
+     "size": 310,
+     "type": "image/svg+xml"
+    },
+    "thema-natur.svg": {
+     "name": "thema-natur.svg",
+     "blob": "243ec58018d3992fb3799c13b32872f0",
+     "size": 370,
+     "type": "image/svg+xml"
+    },
+    "thema-freundschaft.svg": {
+     "name": "thema-freundschaft.svg",
+     "blob": "a067ec3ad5ab839bc01e64373f6bf879",
+     "size": 295,
+     "type": "image/svg+xml"
+    },
+    "thema-haustier.svg": {
+     "name": "thema-haustier.svg",
+     "blob": "f772a545caf9d3e7e5c43fda14fa4029",
+     "size": 334,
+     "type": "image/svg+xml"
+    },
+    "thema-helden.svg": {
+     "name": "thema-helden.svg",
+     "blob": "7a26b1df5b30b37850ec3b63562c2991",
+     "size": 236,
+     "type": "image/svg+xml"
+    },
+    "thema-weltraum.svg": {
+     "name": "thema-weltraum.svg",
+     "blob": "6f11bad313c154e85af2810237bb13a1",
+     "size": 315,
+     "type": "image/svg+xml"
+    },
+    "thema-zauber.svg": {
+     "name": "thema-zauber.svg",
+     "blob": "407079ca5a69fdafa96332417abe9af9",
+     "size": 385,
+     "type": "image/svg+xml"
+    },
+    "thema-zeitreise.svg": {
+     "name": "thema-zeitreise.svg",
+     "blob": "9484485757d01f3b40c5ec238b98fd3d",
+     "size": 321,
+     "type": "image/svg+xml"
+    },
+    "thema-dazugehoeren.svg": {
+     "name": "thema-dazugehoeren.svg",
+     "blob": "33c28de47a0220a2d108771bb52a059e",
+     "size": 378,
+     "type": "image/svg+xml"
+    },
+    "thema-mut.svg": {
+     "name": "thema-mut.svg",
+     "blob": "9d77dff4c932cffa5ac163d2e482c975",
+     "size": 304,
+     "type": "image/svg+xml"
+    },
+    "thema-zirkus.svg": {
+     "name": "thema-zirkus.svg",
+     "blob": "3fe1953d62b12318344b73c1a1735c6b",
+     "size": 342,
+     "type": "image/svg+xml"
+    },
+    "thema-zuhause.svg": {
+     "name": "thema-zuhause.svg",
+     "blob": "3237c5bda38bb8b9e06fe5d60c9548bd",
+     "size": 352,
+     "type": "image/svg+xml"
+    },
+    "thema-fabel.svg": {
+     "name": "thema-fabel.svg",
+     "blob": "0b30eec4dc44fcb7b146c82924baa449",
+     "size": 307,
+     "type": "image/svg+xml"
+    },
+    "thema-piraten.svg": {
+     "name": "thema-piraten.svg",
+     "blob": "5985d8329bf4609e645b1c0bc0c92ed1",
+     "size": 391,
+     "type": "image/svg+xml"
+    },
+    "buch.svg": {
+     "name": "buch.svg",
+     "blob": "5f8bfa413cbd7f4fdebd626f2934a63f",
+     "size": 511,
+     "type": "image/svg+xml"
+    },
+    "zauberstab.svg": {
+     "name": "zauberstab.svg",
+     "blob": "887d11e58d2b87866381612d7cb3cf6b",
+     "size": 385,
+     "type": "image/svg+xml"
+    },
+    "mission.svg": {
+     "name": "mission.svg",
+     "blob": "f4020f4b5830a04e5f79a9d3eae3c46a",
+     "size": 402,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Illustrations": {
+   "name": "Illustrations",
+   "tile": "l",
+   "order": [
+    "hero-zauberbuch.svg"
+   ],
+   "files": {
+    "hero-zauberbuch.svg": {
+     "name": "hero-zauberbuch.svg",
+     "blob": "8613f0662da4831884a5132e2fa76af7",
+     "size": 1199,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-11-28T08:12:29Z",
+  "via": "Claude Code · GitHub · bhaertl/Lesezauber@e81d0ea",
+  "note": "Extracted from index.html: 40 colours in 2 themes, 15 text styles, spacing, radii, shadows, sizes, 14 components, 18 SVG assets."
+ }
+}

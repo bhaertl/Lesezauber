@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="Aufgeschlagenes Zauberbuch mit Sternen">
+<ellipse cx="210" cy="272" rx="170" ry="16" fill="#000" opacity=".08"/>
+<path d="M30 110q90-40 180 10v150q-90-44-180-10Z" fill="#fff" stroke="#2a2140" stroke-width="6" stroke-linejoin="round"/>
+<path d="M390 110q-90-40-180 10v150q90-44 180-10Z" fill="#fffaf0" stroke="#2a2140" stroke-width="6" stroke-linejoin="round"/>
+<path d="M60 150q55-14 120 6M60 178q55-14 120 6M60 206q55-14 120 6M240 156q65-20 120-6M240 184q65-20 120-6M240 212q65-20 120-6" stroke="#2f8fd8" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<g fill="#ffc43d" stroke="#2a2140" stroke-width="4" stroke-linejoin="round"><path d="m210 10 12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3Z"/><path d="m120 40 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z"/><path d="m306 50 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z"/></g>
+<circle cx="160" cy="96" r="6" fill="#ff6b4a"/><circle cx="262" cy="100" r="7" fill="#2e9e5b"/><circle cx="84" cy="80" r="5" fill="#8e44ad"/><circle cx="350" cy="96" r="5" fill="#2f8fd8"/></svg>
