@@ -1,4 +1,4 @@
-# Lesezauber
+# Mein Geschichtenzauber
 
 Eine Lese-App für Grundschulkinder, die auf dem iPad gut zu bedienen ist. Die Kinder stellen sich ihre eigenen Geschichten zusammen und beantworten danach Verständnisfragen.
 
