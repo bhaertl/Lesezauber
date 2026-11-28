@@ -12,10 +12,10 @@
    PICTURE: großes, aufgeschlagenes Buch mit aufsteigenden Sternen; je Thema eine eigene Illustration
    COLOUR and TYPE: Papiercreme, Tinte Aubergine, Korallrot als Aktion, Himmelblau und Sonnengelb; Andika (für Leseanfänger gestaltet) + Fredoka
    LAYOUT: iPad zuerst, große Kacheln, eine Spalte zum Lesen, Lehrkraftbereich mit Reitern */
-:root{color-scheme:light dark;--bg:light-dark(#fff7e8,#1b1530);--ink:light-dark(#2a2140,#f6efe2);--card:light-dark(#fff,#2a2246);--mute:light-dark(#6d6480,#b9b0cc);--line:light-dark(#eadfca,#3d3463);--coral:#ff6b4a;--sky:#2f8fd8;--sun:#ffc43d;--ok:#2e9e5b;--bad:#d64545}
+:root{color-scheme:light dark;--bg:light-dark(#fff7e8,#1b1530);--ink:light-dark(#2a2140,#f6efe2);--card:light-dark(#fff,#2a2246);--mute:light-dark(#6d6480,#b9b0cc);--line:light-dark(#eadfca,#3d3463);--coral:#ff6b4a;--sky:#2f8fd8;--sun:#ffc43d;--ok:#2e9e5b;--bad:#d64545;--glow:light-dark(#ffe1a8,#3b2b78);--glow2:light-dark(#d7ecff,#22305a);--shade:light-dark(#2a214055,#00000099)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(900px 520px at 92% -8%,var(--glow),transparent 62%),radial-gradient(800px 480px at -10% 40%,var(--glow2),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:18px/1.55 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Andika,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:22px}
 .wrap{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 60px}
@@ -53,7 +53,11 @@ label.q{display:block;font-family:Fredoka,sans-serif;font-size:21px;margin:18px 
 .tile{flex:none;width:150px;height:150px;border-radius:18px;border:3px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 8px;scroll-snap-align:start;text-align:center;font-size:15px;line-height:1.2}
 .tile svg{width:74px;height:74px}
 .tile.new{border-color:var(--sun)}.tile.done{border-color:var(--ok)}
-.pic{border-radius:24px;overflow:hidden;aspect-ratio:16/9;margin:6px auto 18px;max-width:46em;box-shadow:0 8px 0 var(--line)}.pic svg,.th svg{width:100%;height:100%;display:block}.tile .th{width:130px;height:73px;border-radius:10px;overflow:hidden;flex:none}.tile.done{width:170px}
+.pic{border-radius:26px;overflow:hidden;aspect-ratio:16/9;margin:6px auto 22px;max-width:min(46em,100%);border:7px solid var(--card);box-shadow:0 0 0 2px var(--line),0 18px 36px -14px var(--shade)}.pic svg,.th svg{width:100%;height:100%;display:block}.tile .th{width:130px;height:73px;border-radius:10px;overflow:hidden;flex:none}
+.tile{transition:transform .15s,box-shadow .15s}.tile:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px var(--shade)}
+.tile.done{width:220px;height:auto;padding:0;overflow:hidden;justify-content:flex-start;gap:0;text-align:left;align-items:stretch}.tile.done .th{width:100%;height:124px;border-radius:0}.tile.done>span:last-child{padding:10px 12px 12px;font-family:Fredoka,sans-serif;font-size:16px}
+.hero .pic{margin:0;transform:rotate(-1.6deg)}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .locked{opacity:.5}.locked .shelf{display:none}
 .band{border-radius:26px;padding:clamp(18px,3vw,32px);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center;margin-bottom:18px}
 .band svg{width:150px;height:150px}.band p{margin:0;font-size:19px}
@@ -235,16 +239,18 @@ function stopSpeak(){try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}
 /* ---------- Bildzeichner: malt zu jeder Geschichte eine eigene Szene ---------- */
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const mix=(a,b,p)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*p).toString(16).padStart(2,'0')).join('')};
+const dk=c=>mix(c,'#1b1530',.25),lt=c=>mix(c,'#ffffff',.32);
 const SKIN=['#f8d9bd','#eebd94','#d39a6a','#a8704a','#7a4d33'],HAIR=['#3b2a1e','#7a4a24','#e3b450','#1c1c1c','#b5532a','#d9c7a1'],SHIRT=['#ff6b4a','#2f8fd8','#2e9e5b','#8e44ad','#ffc43d','#e85d75','#0f9d9a','#f08c2e'],PANTS=['#2f3e66','#5a4636','#3c6e71','#6b4c8a'];
 function bild(id,themaId,d){
   const r=rng(hash(id)),u='b'+hash(id).toString(36),P=a=>a[Math.floor(r()*a.length)];
   const txt=[d.X,d.Y,d.W].join(' ').toLowerCase(),has=re=>re.test(txt);
   const W=800,GY=372;
-  const grad=(t,b)=>`<defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${u}g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#${u}s)"/>`;
-  const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="80" fill="url(#${u}g)" opacity=".7"/><circle cx="${x}" cy="${y}" r="38" fill="#ffd34d"/>`;
-  const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="46" ry="22"/><circle cx="-22" cy="-12" r="22"/><circle cx="14" cy="-20" r="28"/></g>`;
-  const hill=(c,y,a=60)=>`<path d="M0 ${y}Q200 ${y-a} 400 ${y}T800 ${y}V450H0Z" fill="${c}"/>`;
-  const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-60" width="16" height="60" rx="4" fill="#8a5a2b"/><circle cx="0" cy="-92" r="40" fill="${c}"/><circle cx="-28" cy="-66" r="26" fill="${c}"/><circle cx="28" cy="-66" r="26" fill="${c}"/><circle cx="-12" cy="-104" r="12" fill="#fff" opacity=".18"/></g>`;
+  const grad=(t,b)=>`<defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="450" fill="url(#${u}s)"/>`;
+  const sun=(x,y)=>`<g opacity=".16">${Array.from({length:12},(_,i)=>{const a=i*.5236,q=a+.13;return `<path d="M${x} ${y}L${(x+Math.cos(a)*520).toFixed(0)} ${(y+Math.sin(a)*520).toFixed(0)}L${(x+Math.cos(q)*520).toFixed(0)} ${(y+Math.sin(q)*520).toFixed(0)}Z" fill="#fff6c8"/>`}).join('')}</g><circle cx="${x}" cy="${y}" r="96" fill="url(#${u}g)" opacity=".85"/><circle cx="${x}" cy="${y}" r="40" fill="#ffc43d"/><circle cx="${x-4}" cy="${y-4}" r="31" fill="#ffe27a"/>`;
+  const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g fill="#fff"><ellipse cx="0" cy="0" rx="48" ry="22"/><circle cx="-22" cy="-12" r="22"/><circle cx="14" cy="-20" r="28"/><circle cx="36" cy="-4" r="16"/></g><path d="M-46 6q46 22 98 0" stroke="#bcd3ea" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="6" cy="-32" r="9" fill="#ffffff" opacity=".9"/></g>`;
+  const hill=(c,y,a=60)=>`<path d="M0 ${y}Q200 ${y-a} 400 ${y}T800 ${y}V450H0Z" fill="${c}"/><path d="M0 ${y}Q200 ${y-a} 400 ${y}T800 ${y}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><path d="M0 ${y+16}Q200 ${y-a+16} 400 ${y+16}T800 ${y+16}V450H0Z" fill="${dk(c)}" opacity=".35"/>`;
+  const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="42" ry="8" fill="#1b1530" opacity=".14"/><path d="M-10 0-6-64h12L10 0Z" fill="#8a5a2b"/><path d="M2 0 3-64h3L10 0Z" fill="#6b4220"/><circle cx="-30" cy="-64" r="26" fill="${dk(c)}"/><circle cx="30" cy="-64" r="26" fill="${dk(c)}"/><circle cx="0" cy="-92" r="40" fill="${c}"/><circle cx="-24" cy="-72" r="22" fill="${c}"/><circle cx="24" cy="-70" r="22" fill="${c}"/><circle cx="-14" cy="-104" r="17" fill="${lt(c)}" opacity=".75"/><circle cx="-24" cy="-114" r="6" fill="#fff" opacity=".3"/><circle cx="16" cy="-80" r="5" fill="${dk(c)}" opacity=".6"/></g>`;
   const flowers=n=>Array.from({length:n},()=>{const x=r()*800,y=GY+10+r()*60,c=P(['#ff6b4a','#ffc43d','#fff','#e85d75','#8e44ad']);return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path d="M0 0v-14" stroke="#3f8f3a" stroke-width="3"/><circle cx="0" cy="-16" r="6" fill="${c}"/><circle cx="0" cy="-16" r="2.4" fill="#ffd34d"/></g>`}).join('');
   const stars=(n,y=300)=>Array.from({length:n},()=>`<circle cx="${(r()*800).toFixed(0)}" cy="${(r()*y).toFixed(0)}" r="${(1+r()*2.4).toFixed(1)}" fill="#fff" opacity="${(.5+r()*.5).toFixed(2)}"/>`).join('');
   const sparkle=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-14 4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="#ffe27a"/>`;
@@ -287,15 +293,22 @@ function bild(id,themaId,d){
    return'wiese'})();
   const nacht=themaId==='mut'&&/dunkel/.test(txt),sturm=/gewitter/.test(txt);
   /* Figuren */
-  const kid=(g,acc)=>{const skin=P(SKIN),hair=P(HAIR),sh=P(SHIRT),pa=P(PANTS),cy=-148,girl=g==='Mädchen',style=Math.floor(r()*3);
-   let s=`<ellipse cx="0" cy="2" rx="40" ry="9" fill="#000" opacity=".15"/><rect x="-19" y="-52" width="15" height="50" rx="7" fill="${pa}"/><rect x="4" y="-52" width="15" height="50" rx="7" fill="${pa}"/><ellipse cx="-12" cy="-2" rx="13" ry="7" fill="#33283f"/><ellipse cx="12" cy="-2" rx="13" ry="7" fill="#33283f"/>`;
-   s+=`<path d="M-27-100-42-60M27-100 42-60" stroke="${sh}" stroke-width="15" stroke-linecap="round"/><circle cx="-43" cy="-56" r="8" fill="${skin}"/><circle cx="43" cy="-56" r="8" fill="${skin}"/><rect x="-31" y="-118" width="62" height="74" rx="24" fill="${sh}"/><path d="M-20-112q20 12 40 0" stroke="#fff" stroke-width="4" fill="none" opacity=".5"/>`;
-   if(girl&&style===0)s+=`<ellipse cx="-30" cy="${cy+18}" rx="13" ry="34" fill="${hair}"/><ellipse cx="30" cy="${cy+18}" rx="13" ry="34" fill="${hair}"/>`;
-   if(girl&&style===1)s+=`<circle cx="-40" cy="${cy-4}" r="13" fill="${hair}"/><circle cx="40" cy="${cy-4}" r="13" fill="${hair}"/>`;
-   if(girl&&style===2)s+=`<ellipse cx="34" cy="${cy-18}" rx="12" ry="22" fill="${hair}" transform="rotate(30 34 ${cy-18})"/>`;
-   s+=`<rect x="-7" y="${cy+26}" width="14" height="12" fill="${skin}"/><circle cx="0" cy="${cy}" r="33" fill="${skin}"/>`;
-   s+=girl?`<path d="M-35 ${cy+4}q-2-40 35-40 37 0 35 40q-8-22-35-24-27 2-35 24Z" fill="${hair}"/>`:style===2?`<path d="M-34 ${cy-2}q0-38 34-38 34 0 34 38l-8-14-8 8-10-12-8 10-10-10-8 12-8-8Z" fill="${hair}"/>`:`<path d="M-34 ${cy+2}q0-40 34-40 34 0 34 40q-10-20-34-18-24-2-34 18Z" fill="${hair}"/>`;
-   s+=`<circle cx="-11" cy="${cy+3}" r="4.5" fill="#2a2140"/><circle cx="11" cy="${cy+3}" r="4.5" fill="#2a2140"/><circle cx="-9.5" cy="${cy+1.5}" r="1.5" fill="#fff"/><circle cx="12.5" cy="${cy+1.5}" r="1.5" fill="#fff"/><circle cx="-19" cy="${cy+13}" r="5" fill="#ff8fa3" opacity=".55"/><circle cx="19" cy="${cy+13}" r="5" fill="#ff8fa3" opacity=".55"/><path d="M-9 ${cy+14}q9 9 18 0" stroke="#2a2140" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const kid=(g,acc)=>{const skin=P(SKIN),hair=P(HAIR),sh=P(SHIRT),pa=P(PANTS),shoe=P(['#3a2f55','#ff6b4a','#2f8fd8','#f4f1ec']),cy=-148,girl=g==='Mädchen',style=Math.floor(r()*3),wave=r()<.45,pat=Math.floor(r()*3),dress=girl&&r()<.5,ink='#2a2140',O=`stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"`;
+   const arm=(sd,up)=>{const x=sd*27,ex=up?sd*50:sd*42,ey=up?-152:-62,mx=up?sd*50:sd*40,my=up?-118:-86,d=`M${x} -104Q${mx} ${my} ${ex} ${ey}`;return `<path d="${d}" stroke="${ink}" stroke-width="19" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${sh}" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="${ex}" cy="${ey+(up?-5:6)}" r="9" fill="${skin}" ${O}/>`};
+   let s=`<rect x="-19" y="-58" width="15" height="52" rx="7" fill="${pa}" ${O}/><rect x="4" y="-58" width="15" height="52" rx="7" fill="${pa}" ${O}/><path d="M-26 0q0-14 14-14t14 14Z" fill="${shoe}" ${O}/><path d="M-2 0q0-14 14-14t14 14Z" fill="${shoe}" ${O}/>`;
+   s+=arm(-1,false)+arm(1,wave);
+   s+=dress?`<path d="M-30-118h60l14 70h-88Z" fill="${sh}" ${O}/>`:`<rect x="-31" y="-120" width="62" height="72" rx="22" fill="${sh}" ${O}/>`;
+   s+=`<path d="M12-116q16 4 17 30v24q0 10-8 12h-9Z" fill="${dk(sh)}" opacity=".45"/>`;
+   if(pat===0)s+=`<path d="M-28-96h56M-28-78h56" stroke="#fff" stroke-opacity=".55" stroke-width="6"/>`;
+   if(pat===1)s+=`<path d="M0-96c-8-8-16 2-8 9l8 7 8-7c8-7 0-17-8-9Z" fill="#fff" opacity=".85"/>`;
+   if(pat===2)s+=`<path d="M-12-119 0-104 12-119" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linejoin="round"/>`;
+   if(girl&&style===0)s+=`<ellipse cx="-30" cy="${cy+18}" rx="13" ry="34" fill="${hair}" ${O}/><ellipse cx="30" cy="${cy+18}" rx="13" ry="34" fill="${hair}" ${O}/>`;
+   if(girl&&style===1)s+=`<circle cx="-40" cy="${cy-6}" r="14" fill="${hair}" ${O}/><circle cx="40" cy="${cy-6}" r="14" fill="${hair}" ${O}/><circle cx="-29" cy="${cy-12}" r="5" fill="${P(['#ff6b4a','#ffc43d','#2f8fd8'])}"/>`;
+   if(girl&&style===2)s+=`<ellipse cx="36" cy="${cy-16}" rx="12" ry="24" fill="${hair}" ${O} transform="rotate(32 36 ${cy-16})"/>`;
+   s+=`<rect x="-7" y="${cy+26}" width="14" height="14" fill="${dk(skin)}"/><circle cx="-32" cy="${cy+4}" r="7" fill="${skin}" ${O}/><circle cx="32" cy="${cy+4}" r="7" fill="${skin}" ${O}/>`;
+   s+=`<circle cx="0" cy="${cy}" r="33" fill="${skin}" ${O}/><path d="M14 ${cy-30}a33 33 0 0 1 0 60a44 44 0 0 0 0-60Z" fill="${dk(skin)}" opacity=".3"/>`;
+   s+=(girl?`<path d="M-35 ${cy+4}q-2-40 35-40 37 0 35 40q-8-22-35-24-27 2-35 24Z"`:style===2?`<path d="M-34 ${cy-2}q0-38 34-38 34 0 34 38l-8-14-8 8-10-12-8 10-10-10-8 12-8-8Z"`:`<path d="M-34 ${cy+2}q0-40 34-40 34 0 34 40q-10-20-34-18-24-2-34 18Z"`)+` fill="${hair}" ${O}/><path d="M-20 ${cy-27}q10-8 22-8" stroke="${lt(hair)}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/>`;
+   s+=`<ellipse cx="-11" cy="${cy+3}" rx="6.5" ry="8" fill="#fff"/><ellipse cx="11" cy="${cy+3}" rx="6.5" ry="8" fill="#fff"/><circle cx="-10" cy="${cy+4.5}" r="4.6" fill="${ink}"/><circle cx="12" cy="${cy+4.5}" r="4.6" fill="${ink}"/><circle cx="-8.4" cy="${cy+2.4}" r="1.8" fill="#fff"/><circle cx="13.6" cy="${cy+2.4}" r="1.8" fill="#fff"/><path d="M-17 ${cy-9}q6-4 11 0M6 ${cy-9}q6-4 11 0" stroke="${ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-21" cy="${cy+15}" r="5.5" fill="#ff8fa3" opacity=".6"/><circle cx="21" cy="${cy+15}" r="5.5" fill="#ff8fa3" opacity=".6"/><path d="M-1 ${cy+10}q2 2 4 0" stroke="${dk(skin)}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-9 ${cy+16}q9 11 18 0Z" fill="#c94a5a" ${O}/>`;
    if(acc==='hut')s+=`<path d="M-40 ${cy-22}h80l-40-78Z" fill="#5b4bc4"/><path d="M-44 ${cy-22}h88" stroke="#3a2f8f" stroke-width="7" stroke-linecap="round"/>`+sparkle(4,cy-60,.7);
    if(acc==='helm')s+=`<circle cx="0" cy="${cy}" r="46" fill="#cfe9ff" opacity=".35" stroke="#fff" stroke-width="5"/><path d="M-26 ${cy-26}q10-10 22-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
    if(acc==='tuch')s+=`<path d="M-35 ${cy-6}q2-34 35-34 33 0 35 34Z" fill="#e2483d"/><circle cx="-16" cy="${cy-20}" r="3" fill="#fff"/><circle cx="10" cy="${cy-26}" r="3" fill="#fff"/><path d="M33 ${cy-8}l16 12-4-18Z" fill="#e2483d"/>`;
@@ -303,7 +316,7 @@ function bild(id,themaId,d){
    return s};
   const TIER={hund:{c:'#b7834f',e:'schlapp',t:'kurz'},pudel:{c:'#f4f1ec',e:'schlapp',t:'puschel'},katze:{c:'#f0a04b',e:'spitz',t:'lang'},fuchs:{c:'#e8742c',e:'spitz',t:'buschig',b:'#fff'},kaninchen:{c:'#c9b8a6',e:'lang',t:'puschel'},hase:{c:'#b99b7a',e:'lang',t:'puschel'},meerschweinchen:{c:'#d9a066',e:'rund',t:'keiner',k:1},hamster:{c:'#e7b980',e:'rund',t:'keiner',k:1},maus:{c:'#a3a3a8',e:'gross',t:'duenn',k:1},reh:{c:'#b8794a',e:'spitz',t:'kurz',l:1},pony:{c:'#8a6a4f',e:'spitz',t:'lang',l:1,m:'#4a3728'},esel:{c:'#9a9a9a',e:'lang',t:'duenn',l:1},biber:{c:'#7a5233',e:'rund',t:'platt'},bär:{c:'#7a5233',e:'rund',t:'keiner'},löwe:{c:'#e0a43a',e:'rund',t:'duenn',m:'#b06a1f'}};
   const tier=(name)=>{const n=(name||'').toLowerCase();
-   const shadow=`<ellipse cx="0" cy="2" rx="52" ry="9" fill="#000" opacity=".15"/>`;
+   const shadow='';
    const eye=(x,y,rr=5)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="#2a2140"/><circle cx="${x+1.5}" cy="${y-1.5}" r="${rr/3}" fill="#fff"/>`;
    if(/igel/.test(n))return shadow+`<path d="M-50 0q0-60 50-60 30 0 44 30l-4 30Z" fill="#6b4a2f"/>`+Array.from({length:9},(_,i)=>{const a=Math.PI*(1-i/8);return `<path d="M${(Math.cos(a)*46).toFixed(0)} ${(-30-Math.sin(a)*40).toFixed(0)}l${(Math.cos(a)*22).toFixed(0)} ${(-Math.sin(a)*22).toFixed(0)}" stroke="#4a3220" stroke-width="7" stroke-linecap="round"/>`}).join('')+`<path d="M30 -32 66 -14 30 0Z" fill="#e8c9a0"/><circle cx="66" cy="-14" r="5" fill="#2a2140"/>`+eye(40,-20,4);
    if(/schildkröte/.test(n))return shadow+`<ellipse cx="-30" cy="-6" rx="12" ry="8" fill="#9bc46a"/><ellipse cx="30" cy="-6" rx="12" ry="8" fill="#9bc46a"/><circle cx="60" cy="-26" r="17" fill="#9bc46a"/>`+eye(66,-30,4)+`<path d="M-50-10q0-56 50-56 50 0 50 56Z" fill="#3f8f3a"/><path d="M-24-12-14-44H14L24-12M-14-44 0-62 14-44" stroke="#a8db78" stroke-width="4" fill="none"/>`;
@@ -328,7 +341,7 @@ function bild(id,themaId,d){
    if(p.e==='gross')s+=`<circle cx="${hx-18}" cy="${hy-22}" r="15" fill="${c}"/><circle cx="${hx+18}" cy="${hy-22}" r="15" fill="${c}"/><circle cx="${hx-18}" cy="${hy-22}" r="8" fill="#ffb3c1"/><circle cx="${hx+18}" cy="${hy-22}" r="8" fill="#ffb3c1"/>`;
    s+=`<circle cx="${hx}" cy="${hy}" r="${p.k?22:25}" fill="${c}"/>`;
    if(p.e==='schlapp')s+=`<ellipse cx="${hx-24}" cy="${hy+4}" rx="9" ry="20" fill="#7a5233" opacity=".8"/><ellipse cx="${hx+24}" cy="${hy+4}" rx="9" ry="20" fill="#7a5233" opacity=".8"/>`;
-   s+=eye(hx-9,hy-4)+eye(hx+9,hy-4)+`<ellipse cx="${hx}" cy="${hy+8}" rx="6" ry="4" fill="#2a2140"/><path d="M${hx-6} ${hy+14}q6 5 12 0" stroke="#2a2140" stroke-width="2.5" fill="none"/>`;
+   s+=`<ellipse cx="${hx-6}" cy="${hy-12}" rx="9" ry="6" fill="#fff" opacity=".22"/><circle cx="${hx-17}" cy="${hy+7}" r="4.5" fill="#ff8fa3" opacity=".6"/><circle cx="${hx+17}" cy="${hy+7}" r="4.5" fill="#ff8fa3" opacity=".6"/>`+eye(hx-9,hy-4)+eye(hx+9,hy-4)+`<ellipse cx="${hx}" cy="${hy+8}" rx="6" ry="4" fill="#2a2140"/><path d="M${hx-6} ${hy+14}q6 5 12 0" stroke="#2a2140" stroke-width="2.5" fill="none"/>`;
    if(k==='biber')s+=`<rect x="${hx-5}" y="${hy+14}" width="10" height="8" fill="#fff"/>`;
    return s};
   /* Gegenstände */
@@ -349,7 +362,7 @@ function bild(id,themaId,d){
    if(/fußball|ball/.test(txt))return`<circle cx="0" cy="-22" r="22" fill="#fff" stroke="#2a2140" stroke-width="3"/><path d="M0-32l9 7-3 10h-12l-3-10Z" fill="#2a2140"/>`;
    return'';})();
   /* Komposition */
-  const g=(x,s,inner,flip)=>{s*=1.22;return `<g transform="translate(${x} ${GY+8}) scale(${flip?-s:s} ${s})">${inner}</g>`};
+  const g=(x,s,inner,flip)=>{s*=1.22;inner=inner.replace(/<ellipse cx="0" cy="2"[^>]*opacity="\.15"\/>/g,'');return `<ellipse cx="${x}" cy="${GY+10}" rx="${(44*s).toFixed(0)}" ry="${(9*s).toFixed(0)}" fill="#1b1530" opacity=".22"/><g transform="translate(${x} ${GY+8}) scale(${flip?-s:s} ${s})" filter="url(#${u}o)">${inner}</g>`};
   const hut=themaId==='zauber'?'hut':themaId==='weltraum'?'helm':themaId==='piraten'?'tuch':(themaId==='helden'&&/feuerwehr/.test(txt))?'helmrot':'';
   let fig='';
   if(themaId==='fabel')fig=g(270,1.15,tier(d.X))+g(530,1.15,tier(d.Y),true);
@@ -363,7 +376,11 @@ function bild(id,themaId,d){
   const spark=(themaId==='zauber'||themaId==='zeitreise'?Array.from({length:10},()=>sparkle((r()*800)|0,(40+r()*240)|0,.5+r()*.8)).join(''):'');
   const over=(nacht?`<rect width="800" height="450" fill="#0b1033" opacity=".55"/><circle cx="660" cy="90" r="34" fill="#fff6c8"/><circle cx="676" cy="80" r="30" fill="#0b1033" opacity=".55"/>`+stars(30,220):'')
    +(sturm&&ort==='innen'?`<rect x="90" y="60" width="200" height="160" fill="#30384a" opacity=".6"/><path d="M200 80 180 130h18l-14 50 40-66h-20l14-34Z" fill="#ffe27a"/>`:'')+(sturm&&ort!=='innen'?`<rect width="800" height="450" fill="#30384a" opacity=".35"/>`+cloud(200,70,1.4).replace('#fff','#7b8396')+cloud(560,60,1.6).replace('#fff','#6b7386')+`<path d="M540 100 510 170h26l-20 64 56-90h-28l20-44Z" fill="#ffe27a"/>`:'');
-  return `<svg viewBox="0 0 800 450" role="img" aria-label="Bild zur Geschichte" preserveAspectRatio="xMidYMid slice">${(BG[ort]||BG.wiese)()}${over}${fig}${spark}</svg>`;
+  const defs=`<defs><radialGradient id="${u}g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="${u}v" cx=".5" cy=".45" r=".78"><stop offset=".62" stop-color="#1b1530" stop-opacity="0"/><stop offset="1" stop-color="#1b1530" stop-opacity=".36"/></radialGradient><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".4"/><stop offset=".55" stop-color="#fff3c4" stop-opacity="0"/></linearGradient><filter id="${u}o" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#2a2140"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="4" dy="6" result="b"/><feFlood flood-color="#1b1530" flood-opacity=".25"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="${u}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .2 .3 0 0 0 -.06"/></filter></defs>`;
+  const draussen=/wiese|wald|see|hof|fluss|burg|dino/.test(ort),tag=!nacht&&!sturm&&!/all|hoehle|innen|zirkus/.test(ort);
+  const bfly=(x,y,c)=>`<g transform="translate(${x} ${y}) rotate(${(r()*40-20)|0}) scale(${(.8+r()*.5).toFixed(2)})"><ellipse cx="-9" cy="-6" rx="10" ry="8" fill="${c}"/><ellipse cx="9" cy="-6" rx="10" ry="8" fill="${c}"/><ellipse cx="-7" cy="6" rx="7" ry="6" fill="${lt(c)}"/><ellipse cx="7" cy="6" rx="7" ry="6" fill="${lt(c)}"/><circle cx="-10" cy="-7" r="3" fill="#fff" opacity=".7"/><circle cx="10" cy="-7" r="3" fill="#fff" opacity=".7"/><rect x="-2" y="-11" width="4" height="22" rx="2" fill="#2a2140"/></g>`;
+  const vorne=draussen?Array.from({length:28},(_,i)=>{const x=(i*29+r()*18)|0,h=(12+r()*16)|0,c=P(['#3f8f3a','#4fa14a','#2f7a3a','#5fb34a']);return `<path d="M${x} 454q-4-${h} -11-${h+6}M${x} 454q2-${h+4} 9-${h+10}M${x} 454q-1-${h} 1-${h+14}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')+(nacht||sturm?'':bfly((90+r()*160)|0,(150+r()*80)|0,P(['#ff6b4a','#ffc43d','#e85d75']))+bfly((560+r()*160)|0,(140+r()*90)|0,P(['#2f8fd8','#8e44ad','#ffc43d']))):'';
+  return `<svg viewBox="0 0 800 450" role="img" aria-label="Bild zur Geschichte" preserveAspectRatio="xMidYMid slice">${defs}${(BG[ort]||BG.wiese)()}${tag?`<rect width="800" height="450" fill="url(#${u}w)"/>`:''}${over}${fig}${spark}${vorne}<rect width="800" height="450" fill="url(#${u}v)"/><rect width="800" height="450" filter="url(#${u}n)" opacity=".4"/></svg>`;
 }
 
 /* ---------- Ansicht ---------- */
@@ -419,7 +436,7 @@ function mischen(story){story.fragen=story.fragen.map(q=>{const r=q.optionen[q.r
 const VIEWS={
 start(){
   const kids=S.kinder.map((k,i)=>`<button class="kid" data-act="wahl" data-id="${esc(k.id)}"><i style="background:${FARBEN[i%8]}">${esc(k.name[0]||'?')}</i>${esc(k.name)}</button>`).join('');
-  return `<div class="hero"><div><h1>Mein Geschichtenzauber</h1><p style="font-size:21px">Hier entstehen <b>deine eigenen Geschichten</b>. Du bestimmst, wer mitspielt und wo das Abenteuer passiert – der Text passt genau zu dir.</p></div>${HERO}</div>
+  return `<div class="hero"><div><h1>Mein Geschichtenzauber</h1><p style="font-size:21px">Hier entstehen <b>deine eigenen Geschichten</b>. Du bestimmst, wer mitspielt und wo das Abenteuer passiert – der Text passt genau zu dir.</p></div><div class="pic">${bild('start-wiese','natur',{X:'auf einer Blumenwiese',Y:'eine Eule',hg:'Mädchen',bg:'Junge'})}</div></div>
   <div class="card"><h2>Wer liest heute?</h2>${kids?`<div class="kids">${kids}</div>`:'<p class="mute">Noch keine Kinder angelegt. Schreib deinen Namen hier hinein oder bitte deine Lehrkraft.</p>'}
   <form class="row" data-form="neu" style="margin-top:10px"><div class="sp" style="min-width:200px"><input type="text" id="neuname" maxlength="20" placeholder="Ich bin neu: mein Vorname" autocomplete="off"></div><button class="btn sun">Los geht’s</button></form></div>
   <p class="center" style="margin-top:28px"><button class="btn ghost sm" data-act="lk">Bereich für Lehrkräfte</button></p>`;
