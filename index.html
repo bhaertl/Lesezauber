@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesezauber</title>
+<title>Mein Geschichtenzauber</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -419,7 +419,7 @@ function mischen(story){story.fragen=story.fragen.map(q=>{const r=q.optionen[q.r
 const VIEWS={
 start(){
   const kids=S.kinder.map((k,i)=>`<button class="kid" data-act="wahl" data-id="${esc(k.id)}"><i style="background:${FARBEN[i%8]}">${esc(k.name[0]||'?')}</i>${esc(k.name)}</button>`).join('');
-  return `<div class="hero"><div><h1>Lesezauber</h1><p style="font-size:21px">Hier entstehen <b>deine eigenen Geschichten</b>. Du bestimmst, wer mitspielt und wo das Abenteuer passiert – der Text passt genau zu dir.</p></div>${HERO}</div>
+  return `<div class="hero"><div><h1>Mein Geschichtenzauber</h1><p style="font-size:21px">Hier entstehen <b>deine eigenen Geschichten</b>. Du bestimmst, wer mitspielt und wo das Abenteuer passiert – der Text passt genau zu dir.</p></div>${HERO}</div>
   <div class="card"><h2>Wer liest heute?</h2>${kids?`<div class="kids">${kids}</div>`:'<p class="mute">Noch keine Kinder angelegt. Schreib deinen Namen hier hinein oder bitte deine Lehrkraft.</p>'}
   <form class="row" data-form="neu" style="margin-top:10px"><div class="sp" style="min-width:200px"><input type="text" id="neuname" maxlength="20" placeholder="Ich bin neu: mein Vorname" autocomplete="off"></div><button class="btn sun">Los geht’s</button></form></div>
   <p class="center" style="margin-top:28px"><button class="btn ghost sm" data-act="lk">Bereich für Lehrkräfte</button></p>`;
