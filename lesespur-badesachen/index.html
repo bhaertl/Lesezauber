@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die verschwundenen Badesachen</title>
+<meta name="claude:search" content="Interaktives Lesespurspiel für die 3. Klasse: Kinder lesen kurze Detektivtexte und suchen in einem gezeichneten Schwimmbad-Suchbild den nächsten Ort. Jede richtige Station liefert einen Buchstaben für das Lösungswort. Kinderbuch-Illustration mit Umkleide, Duschen, Föhnbereich, Fundbüro und Schwimmhalle, mit Tipps, Vorlesen und Lupe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spannend, warm, kindgerecht – ein Detektivabenteuer im Schwimmbad
+   IDEA: ein aufgeschlagenes Rätselbuch: links die Seite zum Lesen, rechts das große Wimmelbild
+   PICTURE: ein gezeichneter Grundriss des Hallenbads mit Figuren, 28 nummerierten Orten
+   COLOUR and TYPE: Beckenblau als Grundfläche, weiße Lesekarte, Signalorange für Aktionen; Andika zum Lesen, Fredoka für Titel
+   LAYOUT: Querformat Text 1/3 neben Bild 2/3, Hochformat Text über Bild; Kopfzeile mit Fortschritt und Buchstaben */
+:root{color-scheme:light;--pool:#1677b8;--pool2:#0f5d93;--paper:#fffdf7;--ink:#1d2b36;--muted:#4c5d6b;--acc:#ff7a1a;--acc2:#d85a00;--ok:#1e9a4c;--okbg:#e3f6ea;--warn:#fff3d6;--line:#d8e2ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--pool);color:var(--ink);font:19px/1.6 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{min-height:48px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:6px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;touch-action:manipulation}
+button:hover{background:#fff4e8}
+button:focus-visible,input:focus-visible,.spot:focus-visible{outline:4px solid #ffd400;outline-offset:3px}
+button.main{background:var(--acc);border-color:var(--acc2);color:#fff}
+button.main:hover{background:var(--acc2)}
+button[aria-pressed=true]{background:#ffe1c6}
+button svg{width:22px;height:22px;flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--pool2);color:#fff;padding:8px max(2vw,12px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+header h1{font:600 clamp(20px,2.2vw,26px)/1.1 Fredoka,Andika,sans-serif;margin:0;flex:1 1 220px}
+.prog{font-weight:700;font-size:18px;white-space:nowrap}
+.letters{display:flex;gap:5px}
+.letters span{width:34px;height:42px;border-radius:8px;background:rgba(255,255,255,.18);border:2px dashed rgba(255,255,255,.6);display:grid;place-items:center;font:600 24px Fredoka,sans-serif}
+.letters span.got{background:#fff;color:var(--ok);border:2px solid #fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{background:rgba(255,255,255,.95)}
+main{display:grid;gap:12px;padding:12px max(2vw,12px)}
+#textpanel{background:var(--paper);border-radius:20px;padding:18px 22px 22px;box-shadow:0 6px 0 rgba(0,0,0,.18);scroll-margin-top:80px}
+.stlabel{font-weight:700;color:var(--acc2);font-size:16px;margin:0}
+#sttitle{font:600 clamp(24px,2.6vw,32px)/1.15 Fredoka,Andika,sans-serif;margin:2px 0 10px;text-wrap:balance}
+#sttext p{margin:0 0 .7em;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#feedback{margin-top:12px;border-radius:14px;padding:12px 14px;display:none;font-weight:700}
+#feedback.show{display:block}
+#feedback.good{background:var(--okbg);border:3px solid var(--ok)}
+#feedback.soft{background:var(--warn);border:3px solid #e2a400}
+#tipbox{display:none;margin-top:12px;background:#e8f3ff;border:3px solid #6aa8e8;border-radius:14px;padding:10px 14px}
+#tipbox.show{display:block}
+#finalbox{display:none;margin-top:14px;background:#fff6e5;border:3px solid var(--acc);border-radius:16px;padding:14px}
+#finalbox.show{display:block}
+#finalbox label{font-weight:700;display:block;margin-bottom:8px}
+#wordin{min-height:52px;font-size:26px;letter-spacing:.12em;text-transform:uppercase;border:3px solid var(--ink);border-radius:12px;padding:4px 12px;width:min(100%,300px)}
+.gap{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--ink);text-align:center;font-weight:700;color:var(--ok)}
+#bildpanel{background:#fff;border-radius:20px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.18);position:relative}
+#bildwrap{overflow:auto;border-radius:14px;-webkit-overflow-scrolling:touch}
+#bild{display:block;width:100%;height:auto}
+#bildwrap.zoom #bild{width:210%;max-width:none;height:auto}
+.spot{cursor:pointer}
+.spot .hit{fill:transparent}
+.spot:hover .hit{fill:rgba(255,212,0,.18);stroke:#ffb800;stroke-width:4;stroke-dasharray:10 6}
+.spot .badge circle{fill:#fff;stroke:#1d2b36;stroke-width:4}
+.spot .badge text{font:700 30px Fredoka,Andika,sans-serif;fill:#1d2b36;text-anchor:middle;dominant-baseline:central}
+.spot.found .badge circle{fill:#1e9a4c;stroke:#0d5e2c}
+.spot.found .badge text{fill:#fff}
+.spot.found .hit{fill:rgba(30,154,76,.16);stroke:#1e9a4c;stroke-width:7}
+.spot.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.water{animation:fall .7s linear infinite}
+@keyframes fall{to{stroke-dashoffset:-24}}
+.overlay{position:fixed;inset:0;background:rgba(10,30,45,.6);display:none;place-items:center;z-index:20;padding:16px}
+.overlay.show{display:grid}
+.dlg{background:var(--paper);border-radius:22px;max-width:620px;width:100%;padding:22px 24px;max-height:90vh;overflow:auto;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.dlg h2{font:600 28px/1.15 Fredoka,Andika,sans-serif;margin:0 0 10px}
+.dlg ol{padding-left:1.3em;margin:0 0 10px}
+.dlg li{margin-bottom:6px}
+#party .dlg{text-align:center}
+#party .big{font:600 clamp(34px,6vw,56px)/1.1 Fredoka,sans-serif;color:var(--ok);margin:6px 0}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:30;pointer-events:none;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(720deg)}}
+.hint{font-size:15px;color:var(--muted);margin:6px 4px 0}
+@media (orientation:landscape) and (min-width:820px){
+  main{grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:calc(100vh - var(--hh,72px));align-items:stretch}
+  #textpanel{overflow:auto}
+  #bildpanel{display:flex;flex-direction:column;overflow:hidden}
+  #bildwrap{flex:1;min-height:0}
+  #bildwrap:not(.zoom) #bild{width:100%;height:100%}
+}
+@media (prefers-reduced-motion:reduce){.water,.spot.shake,.conf{animation:none}}
+@media (max-width:600px){body{font-size:18px}.letters span{width:28px;height:36px;font-size:20px}header h1{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header id="top">
+  <h1>Die verschwundenen Badesachen</h1>
+  <div class="prog" id="prog" aria-live="polite">Station 1 von 8</div>
+  <div class="letters" id="letters" aria-label="Gesammelte Buchstaben"></div>
+  <div class="tools">
+    <button id="bHelp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17h.01"/></svg>Anleitung</button>
+    <button id="bZoom" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>Lupe</button>
+    <button id="bReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>Neustart</button>
+  </div>
+</header>
+<main>
+  <section id="textpanel" aria-live="polite">
+    <p class="stlabel" id="stlabel">Station 1</p>
+    <div class="row">
+      <button id="bRead" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Vorlesen</span></button>
+      <button id="bTip" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Tipp</button>
+    </div>
+    <div id="tipbox" role="note"></div>
+    <div id="feedback" role="status"></div>
+    <h2 id="sttitle">…</h2>
+    <div id="sttext"></div>
+    <div id="finalbox">
+      <label for="wordin">Tippt das Lösungswort ein:</label>
+      <div class="row" style="margin-top:0">
+        <input id="wordin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
+        <button class="main" id="bCheck" type="button">Prüfen</button>
+      </div>
+    </div>
+
+  </section>
+  <section id="bildpanel" aria-label="Suchbild Schwimmbad">
+    <div id="bildwrap"></div>
+    <p class="hint">Tippt auf die Nummer oder den Ort im Bild. Mit der Tab-Taste und Enter geht es auch.</p>
+  </section>
+</main>
+
+<div class="overlay" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="dlg">
+    <h2 id="helpT">So spielt ihr</h2>
+    <ol>
+      <li>Lest den Text genau. Am Ende steht ein Hinweis, wo es weitergeht.</li>
+      <li>Sucht den passenden Ort im Bild und tippt ihn an. Jeder Ort hat eine Nummer.</li>
+      <li>Ist er richtig, bekommt ihr einen Buchstaben und der nächste Text öffnet sich.</li>
+      <li>Ist er falsch, lest den Hinweis noch einmal. Mit „Tipp“ bekommt ihr Hilfe.</li>
+      <li>Mit der Lupe wird das Bild größer. „Vorlesen“ liest den Text vor.</li>
+      <li>Am Ende tippt ihr das Lösungswort aus euren Buchstaben ein.</li>
+    </ol>
+    <p>Euer Fortschritt bleibt auf diesem Gerät gespeichert. Es gibt keine Zeit und keine Punkte. Viel Spaß, Detektive!</p>
+    <div class="row"><button class="main" id="bHelpOk" type="button">Los geht’s!</button></div>
+  </div>
+</div>
+<div class="overlay" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confT">
+  <div class="dlg">
+    <h2 id="confT">Wirklich neu starten?</h2>
+    <p>Alle gefundenen Orte und Buchstaben werden gelöscht. Dann beginnt die Spur wieder bei Station 1.</p>
+    <div class="row"><button class="main" id="bYes" type="button">Ja, neu starten</button><button id="bNo" type="button">Nein, weiterspielen</button></div>
+  </div>
+</div>
+<div class="overlay" id="party" role="dialog" aria-modal="true" aria-labelledby="partyT">
+  <div class="dlg">
+    <h2 id="partyT">Fall gelöst!</h2>
+    <p class="big">DETEKTIV</p>
+    <p>Toni hat alle Badesachen zurück und Mila ihr Haarband. Ihr habt jede Spur richtig gelesen. Super gemacht!</p>
+    <div class="row" style="justify-content:center"><button class="main" id="bPartyOk" type="button">Juhu!</button></div>
+  </div>
+</div>
+
+<script>
+{
+/* ================= DATEN: eine Quelle für Bild und Texte ================= */
+const COL={green:'#2fa152',blue:'#2f6fd8',red:'#e23b33',yellow:'#ffd23a',white:'#ffffff'};
+const DK={green:'#17663a',blue:'#1b4699',red:'#97211b',yellow:'#a87d00',white:'#5d6b75'};
+const NAME={green:'grün',blue:'blau',red:'rot',yellow:'gelb',white:'weiß'};
+// Startblöcke: Leinen zwischen den Bahnen (von links): rot-weiß, blau-weiß, blau-weiß
+const ROPES=[{x:282,c:'red'},{x:525,c:'blue'},{x:767,c:'blue'}];
+const PLACES=[
+ // Gruppe 1: Taschen an Haken (Umkleide)
+ {g:1,kind:'hookbag',area:'Umkleide',x:47,color:'green',tag:'star',open:false},
+ {g:1,kind:'hookbag',area:'Umkleide',x:162,color:'blue',tag:'turtle',open:false},
+ {g:1,kind:'hookbag',area:'Umkleide',x:277,color:'green',tag:'turtle',open:false,ok:true},
+ // Gruppe 2: Spinde
+ {g:2,kind:'locker',area:'Umkleide',x:398,color:'blue',open:false},
+ {g:2,kind:'locker',area:'Umkleide',x:464,color:'blue',open:true,ok:true},
+ {g:2,kind:'locker',area:'Umkleide',x:530,color:'red',open:true},
+ {g:2,kind:'locker',area:'Umkleide',x:596,color:'yellow',open:false},
+ // Gruppe 3: Spiegel mit Föhn
+ {g:3,kind:'mirror',area:'Föhnbereich',cx:752,shape:'square',dryer:'red',ok:true},
+ {g:3,kind:'mirror',area:'Föhnbereich',cx:877,shape:'round',dryer:'white'},
+ {g:3,kind:'mirror',area:'Föhnbereich',cx:1002,shape:'square',dryer:'white'},
+ {g:3,kind:'mirror',area:'Föhnbereich',cx:1120,shape:'round',dryer:'red'},
+ // Gruppe 4: Duschen
+ {g:4,kind:'shower',area:'Duschen',cx:105,on:true,bottles:3},
+ {g:4,kind:'shower',area:'Duschen',cx:268,on:false,bottles:2},
+ {g:4,kind:'shower',area:'Duschen',cx:431,on:true,bottles:2,ok:true},
+ // Gruppe 8 (im Bild 15–18): Fundbüro-Regal
+ {g:8,kind:'fundbag',area:'Fundbüro',x:572,color:'green',tag:'fish',open:false},
+ {g:8,kind:'fundbag',area:'Fundbüro',x:684,color:'blue',tag:'fish',open:true},
+ {g:8,kind:'fundbag',area:'Fundbüro',x:796,color:'green',tag:'star',open:true},
+ {g:8,kind:'fundbag',area:'Fundbüro',x:908,color:'green',tag:'fish',open:true,ok:true},
+ // Gruppe 5: Bänke
+ {g:5,kind:'bench',area:'Schwimmhalle',x:40,towels:['dots','stripesG','plain']},
+ {g:5,kind:'bench',area:'Schwimmhalle',x:200,towels:['stripesB','dots'],ok:true},
+ {g:5,kind:'bench',area:'Schwimmhalle',x:360,towels:['stripesR','stripesR']},
+ // Gruppe 6: Körbe mit Schwimmnudeln
+ {g:6,kind:'basket',area:'Schwimmhalle',cx:600,noodles:['yellow','green','yellow','green'],ok:true},
+ {g:6,kind:'basket',area:'Schwimmhalle',cx:722,noodles:['green','yellow','green','green']},
+ {g:6,kind:'basket',area:'Schwimmhalle',cx:844,noodles:['yellow','green','yellow']},
+ // Gruppe 7: Startblöcke (Bahnmitte), Leinen links/rechts
+ {g:7,kind:'block',area:'Schwimmhalle',cx:161,item:'bottle',ropes:[null,'red']},
+ {g:7,kind:'block',area:'Schwimmhalle',cx:404,item:'cap',cap:'#2f6fd8',ropes:['red','blue'],ok:true},
+ {g:7,kind:'block',area:'Schwimmhalle',cx:646,item:'cap',cap:'#ff8a1f',ropes:['blue','blue']},
+ {g:7,kind:'block',area:'Schwimmhalle',cx:889,item:'cap',cap:'#8e52d9',ropes:['blue',null]},
+];
+PLACES.forEach((p,i)=>{p.n=i+1;p.id='o'+(i+1)});
+
+const STATIONS=[
+ {letter:'D',title:'Großer Schreck in der Umkleide',
+  text:['Die Klasse 3a geht mit Frau Härtl schwimmen. In der Umkleide packen alle ihre Badesachen aus.',
+   'Nur Toni steht ratlos da. „Meine Badetasche ist weg!“, ruft er.',
+   '„Keine Panik“, sagt Frau Härtl. „Wir suchen zusammen.“ David, Korbi, Henry, Paul, Leopold und Niklas sind sofort dabei.',
+   '„Wie sieht deine Tasche denn aus?“, fragt Paul. „Grün, mit einem Fisch-Anhänger“, antwortet Toni.',
+   'Korbi zeigt auf Tonis Haken. „Da hängt doch eine grüne Tasche! Aber an ihrem Anhänger ist kein Fisch, sondern eine Schildkröte.“'],
+  tip:'Schaut in der Umkleide auf die Taschen an den Haken. Zwei Dinge müssen passen: die Farbe der Tasche und das Tier auf dem Anhänger.'},
+ {letter:'E',title:'Eine Tasche mit Schildkröte',
+  text:['Vorsichtig öffnet Toni die fremde Tasche. Obenauf liegt ein rosa Haarband.',
+   '„Das ist nicht meins“, sagt Toni. „Ich habe gar kein Haarband.“',
+   '„Dann hat jemand eure Taschen verwechselt“, meint Frau Härtl. „Beide sind ja grün.“ Sie nimmt die Schildkröten-Tasche mit.',
+   'Da hört David ein leises Quietschen. „Bei den Spinden schwingt eine Tür hin und her“, flüstert er. „Es ist eine blaue Tür, und sie steht offen. Vielleicht hat dort jemand gewühlt.“'],
+  tip:'Die Spinde stehen auch in der Umkleide. Achtet auf die Farbe und darauf, ob die Tür offen oder geschlossen ist.'},
+ {letter:'T',title:'Badeschuhe im Spind',
+  text:['Im offenen Spind stehen zwei Badeschuhe. „Das sind meine!“, jubelt Toni. „Da steht mein Name drin.“',
+   '„Wer deine Tasche hat, wühlt darin herum“, überlegt Henry. „Dabei fallen deine Sachen heraus.“',
+   '„Dann folgen wir der Spur“, sagt Frau Härtl. „Aber wir bleiben alle zusammen.“',
+   'Nebenan im Föhnbereich brummt es. Korbi späht durch die Tür. „Unter einem eckigen Spiegel hängt ein roter Föhn. Der schaukelt noch, als hätte ihn gerade jemand benutzt!“'],
+  tip:'Im Föhnbereich gibt es eckige und runde Spiegel. Schaut zuerst auf die Form des Spiegels und dann auf die Farbe des Föhns darunter.'},
+ {letter:'E',title:'Eine Schwimmbrille am Spiegel',
+  text:['Unter dem Spiegel liegt eine Schwimmbrille mit gelbem Band. „Meine Brille!“, ruft Toni erleichtert.',
+   'Korbi grinst. „Ich habe eben eine echte Spürnase.“',
+   'Plötzlich plätschert es aus den Duschen. Frau Härtl geht mit allen langsam durch die Umkleide hinüber.',
+   'Henry erinnert sich: „Vorhin stand dort ein Mädchen mit einer grünen Tasche. Bei ihr lief das Wasser. Und auf ihrer Ablage standen genau zwei Flaschen.“'],
+  tip:'Bei den Duschen müssen zwei Dinge stimmen: Läuft das Wasser? Und wie viele Flaschen stehen auf der Ablage? Zählt genau.'},
+ {letter:'K',title:'Duschgel in der Dusche',
+  text:['Frau Härtl dreht das Wasser ab. Neben den zwei Flaschen liegt Tonis Duschgel mit Apfelduft.',
+   '„Schon drei Sachen!“, staunt Toni.',
+   'Durch die offene Tür sehen alle in die Schwimmhalle. Die Bademeisterin sitzt auf ihrem Hochstuhl und passt auf.',
+   '„Gehen, nicht rennen!“, erinnert Frau Härtl.',
+   'Paul zeigt zu den Bänken. „Dort war eben das Mädchen mit der grünen Tasche. Sie stand bei der Bank mit genau zwei Handtüchern. Eins ist gestreift, das andere gepunktet.“'],
+  tip:'Die Bänke stehen in der Schwimmhalle. Zählt die Handtücher auf jeder Bank. Dann schaut auf die Muster.'},
+ {letter:'T',title:'Ein gestreiftes Handtuch',
+  text:['Das gestreifte Handtuch gehört Toni. Er erkennt es an den blauen Streifen. Das gepunktete gehört einem fremden Kind.',
+   '„Vier Sachen gefunden!“, zählt Paul stolz.',
+   '„Wer ist bloß dieses Mädchen?“, fragt Leopold.',
+   'Er schaut sich um und entdeckt die Körbe mit den Schwimmnudeln. „Ich habe gesehen, wie sie in einem Korb gekramt hat“, sagt er. „In diesem Korb stecken gleich viele gelbe wie grüne Nudeln.“'],
+  tip:'Zählt in jedem Korb die gelben Nudeln und die grünen Nudeln. In welchem Korb sind beide Zahlen gleich?'},
+ {letter:'I',title:'Ein Zeuge bei den Nudeln',
+  text:['Neben dem Korb wartet ein Junge aus der 4b auf seinen Schwimmkurs.',
+   '„Sucht ihr das Mädchen mit der grünen Tasche?“, fragt er. „Sie hat hier gewühlt und gemurmelt: Wo ist nur mein rosa Haarband?“',
+   '„Das Haarband liegt doch in der Tasche an meinem Haken!“, ruft Toni.',
+   'Niklas blickt zum Becken. „Seht ihr die Leinen? Nur eine ist rot-weiß. Direkt an dieser Leine steht ein Startblock, auf dem eine Badekappe liegt. Dort ist das Mädchen eben vorbeigegangen.“'],
+  tip:'Sucht zuerst die Leine mit den roten Kugeln. Nur zwei Startblöcke stehen direkt daneben. Schaut dann, was auf diesen beiden Blöcken liegt.'},
+ {letter:'V',title:'Eine Badekappe auf dem Startblock',
+  text:['Frau Härtl nimmt die Badekappe vom Startblock. Innen steht Tonis Name.',
+   'Da winkt die Bademeisterin von ihrem Hochstuhl. „Sucht ihr eine grüne Tasche? Ein Mädchen hat gemerkt, dass es die falsche hatte. Ich habe sie zu Herrn Kraus ins Fundbüro gebracht.“',
+   'Im Fundbüro stehen vier Taschen im Regal.',
+   '„Meine ist grün und hat einen Fisch-Anhänger“, sagt Toni. Niklas nickt. „Und der Reißverschluss steht bestimmt offen. Sonst wären deine Sachen nicht herausgefallen.“'],
+  tip:'Jede Tasche im Fundbüro hat drei Merkmale: Farbe, Anhänger und Reißverschluss. Nur eine Tasche passt bei allen drei Merkmalen.'},
+];
+const FINAL={title:'Die Tasche mit dem Fisch',
+ text:['Herr Kraus reicht Toni die grüne Tasche mit dem Fisch-Anhänger. Der Reißverschluss steht noch offen.',
+  'Da kommt ein Mädchen aus der 4b herein. „Ich bin Mila“, sagt sie verlegen. „Unsere Taschen sehen fast gleich aus. Entschuldigung!“',
+  'Frau Härtl gibt ihr die Tasche mit der Schildkröte. Mila findet sofort ihr rosa Haarband und lacht.',
+  'Toni packt Badeschuhe, Brille, Duschgel, Handtuch und Kappe ein. Dann schließt er den Reißverschluss.',
+  '„Danke!“, sagt er zu seinen Freunden. „Jeder von euch ist ein echter …“'],
+ word:'DETEKTIV'};
+STATIONS.forEach((s,i)=>{s.target=PLACES.find(p=>p.g===i+1&&p.ok).id});
+
+/* ================= ZEICHNEN ================= */
+const W=1200,H=1220;
+const ESC=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function icon(t,cx,cy){
+ if(t==='fish')return `<path d="M${cx+8} ${cy}l12 -10v20z" fill="#ff7a1a" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="${cx-3}" cy="${cy}" rx="14" ry="9.5" fill="#ff7a1a" stroke="#222" stroke-width="2.5"/><circle cx="${cx-9}" cy="${cy-2}" r="2.4" fill="#222"/><path d="M${cx-1} ${cy-6}q4 6 0 12" fill="none" stroke="#b84f00" stroke-width="2"/>`;
+ if(t==='turtle')return `<g stroke="#222" stroke-width="2"><circle cx="${cx-17}" cy="${cy}" r="5.5" fill="#6cc04a"/><circle cx="${cx-9}" cy="${cy-10}" r="4" fill="#6cc04a"/><circle cx="${cx+9}" cy="${cy-10}" r="4" fill="#6cc04a"/><circle cx="${cx-9}" cy="${cy+10}" r="4" fill="#6cc04a"/><circle cx="${cx+9}" cy="${cy+10}" r="4" fill="#6cc04a"/><ellipse cx="${cx}" cy="${cy}" rx="13" ry="10.5" fill="#9a6230"/></g><path d="M${cx-6} ${cy-6}l6 3 6 -3M${cx-6} ${cy+6}l6 -3 6 3M${cx} ${cy-3}v6" stroke="#f1c27a" stroke-width="2" fill="none"/><circle cx="${cx-18.5}" cy="${cy-1.5}" r="1.3" fill="#222"/>`;
+ // star
+ let d='';for(let i=0;i<10;i++){const r=i%2?7:16,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}
+ return `<path d="${d}Z" fill="#ffc21a" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>`;
+}
+function bag(x,y,c,tag,open){
+ const col=COL[c],dk=DK[c];
+ let s=`<path d="M${x+24} ${y+8}Q${x+48} ${y-46} ${x+72} ${y+8}" fill="none" stroke="${dk}" stroke-width="8" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="${x+48}" cy="${y+96}" rx="46" ry="6" fill="rgba(0,0,0,.15)"/>`;
+ s+=`<rect x="${x}" y="${y}" width="96" height="92" rx="16" fill="${col}" stroke="${dk}" stroke-width="4"/>`;
+ s+=`<path d="M${x+4} ${y+70}h88v6a12 12 0 0 1 -12 12h-64a12 12 0 0 1 -12 -12z" fill="${dk}" opacity=".35"/>`;
+ s+=`<path d="M${x+10} ${y+30}v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>`;
+ if(open){
+  s+=`<path d="M${x+8} ${y+15}Q${x+48} ${y+46} ${x+88} ${y+15}Q${x+48} ${y+2} ${x+8} ${y+15}Z" fill="#14202a" stroke="#e8edf1" stroke-width="3" stroke-dasharray="4 3"/>`;
+  s+=`<rect x="${x+82}" y="${y+12}" width="9" height="14" rx="3" fill="#cfd6dc" stroke="#333" stroke-width="2"/>`;
+ }else{
+  s+=`<line x1="${x+8}" y1="${y+15}" x2="${x+88}" y2="${y+15}" stroke="#e8edf1" stroke-width="6" stroke-dasharray="4 3"/>`;
+  s+=`<rect x="${x+70}" y="${y+9}" width="9" height="14" rx="3" fill="#cfd6dc" stroke="#333" stroke-width="2"/>`;
+ }
+ const tx=x+62,ty=y+60;
+ s+=`<path d="M${open?x+86:x+74} ${y+24}L${tx+6} ${ty-22}" stroke="#333" stroke-width="2.5"/>`;
+ s+=`<circle cx="${tx}" cy="${ty}" r="24" fill="#fff" stroke="#222" stroke-width="3"/>`+icon(tag,tx,ty);
+ return s;
+}
+function locker(x,y,c,open){
+ const w=50,h=210,col=COL[c],dk=DK[c];let s='';
+ if(!open){
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${col}" stroke="${dk}" stroke-width="4"/>`;
+  for(let i=0;i<4;i++)s+=`<rect x="${x+12}" y="${y+16+i*9}" width="26" height="4" rx="2" fill="${dk}" opacity=".6"/>`;
+  s+=`<rect x="${x+36}" y="${y+96}" width="7" height="26" rx="3" fill="${dk}"/>`;
+ }else{
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${col}" stroke="${dk}" stroke-width="4"/>`;
+  s+=`<rect x="${x+7}" y="${y+7}" width="${w-14}" height="${h-14}" fill="#1f2b35"/>`;
+  s+=`<line x1="${x+7}" y1="${y+56}" x2="${x+w-7}" y2="${y+56}" stroke="#6b7b88" stroke-width="4"/>`;
+  s+=`<path d="M${x+25} ${y+62}v8l-12 10h24l-12 -10" fill="none" stroke="#9fb0bd" stroke-width="3"/>`;
+  s+=`<polygon points="${x+w},${y+2} ${x+w+15},${y+14} ${x+w+15},${y+h-14} ${x+w},${y+h-2}" fill="${col}" stroke="${dk}" stroke-width="3"/>`;
+  s+=`<rect x="${x+w+5}" y="${y+100}" width="5" height="22" rx="2" fill="${dk}"/>`;
+ }
+ return s;
+}
+function dryer(cx,y,c){
+ const f=COL[c],st='#262626';
+ return `<path d="M${cx} ${y-28}c0 14 -26 10 -24 30c1 14 8 22 10 34" fill="none" stroke="#3a3a3a" stroke-width="3"/>`+
+ `<rect x="${cx-20}" y="${y+12}" width="18" height="44" rx="7" fill="${f}" stroke="${st}" stroke-width="3" transform="rotate(-12 ${cx-11} ${y+30})"/>`+
+ `<rect x="${cx+4}" y="${y-12}" width="38" height="24" rx="6" fill="${f}" stroke="${st}" stroke-width="3"/>`+
+ `<circle cx="${cx-6}" cy="${y}" r="22" fill="${f}" stroke="${st}" stroke-width="3"/>`+
+ `<circle cx="${cx-6}" cy="${y}" r="9" fill="none" stroke="${st}" stroke-width="2.5"/>`+
+ `<rect x="${cx+40}" y="${y-14}" width="6" height="28" rx="2" fill="#555"/>`;
+}
+function mirror(cx,shape,c){
+ let s=`<rect x="${cx-58}" y="186" width="116" height="10" rx="4" fill="#d9c3a5" stroke="#8a7458" stroke-width="2"/>`;
+ if(shape==='square'){
+  s+=`<rect x="${cx-44}" y="74" width="88" height="104" rx="6" fill="#c7d3db" stroke="#5f707c" stroke-width="4"/><rect x="${cx-36}" y="82" width="72" height="88" rx="3" fill="url(#glass)"/>`;
+  s+=`<path d="M${cx-24} ${150}l34 -50M${cx-10} ${160}l30 -44" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`;
+ }else{
+  s+=`<circle cx="${cx}" cy="126" r="52" fill="#c7d3db" stroke="#5f707c" stroke-width="4"/><circle cx="${cx}" cy="126" r="43" fill="url(#glass)"/>`;
+  s+=`<path d="M${cx-22} ${144}l30 -40M${cx-8} ${154}l26 -34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`;
+ }
+ s+=`<path d="M${cx} 196v10" stroke="#555" stroke-width="4"/><path d="M${cx} 206q0 6 -6 6" fill="none" stroke="#555" stroke-width="3"/>`;
+ s+=dryer(cx,244,c);
+ return s;
+}
+function shower(cx,on,n){
+ let s=`<path d="M${cx} 444v28h-14" fill="none" stroke="#8796a1" stroke-width="7" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="${cx-18}" cy="${on?476:476}" rx="24" ry="9" fill="#a9b7c1" stroke="#5d6b75" stroke-width="3"/>`;
+ // Wasserhahn
+ s+=`<circle cx="${cx-62}" cy="560" r="10" fill="#d3dbe0" stroke="#5d6b75" stroke-width="3"/><rect x="${on?cx-70:cx-64}" y="${on?556:548}" width="${on?16:4}" height="${on?8:24}" rx="2" fill="${on?'#2a86e0':'#5d6b75'}"/>`;
+ if(on){
+  for(let i=0;i<6;i++){const x=cx-36+i*7.5;s+=`<line class="water" x1="${x}" y1="488" x2="${x-4+i*1.6}" y2="628" stroke="#1f7fe0" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10"/>`}
+  s+=`<ellipse cx="${cx-18}" cy="640" rx="40" ry="9" fill="#8fd0ff" stroke="#1f7fe0" stroke-width="3"/>`;
+  s+=`<path d="M${cx-52} 634q-6 -10 -2 -18M${cx+16} 634q6 -10 2 -18" stroke="#1f7fe0" stroke-width="3" fill="none"/>`;
+ }else{
+  s+=`<ellipse cx="${cx-18}" cy="640" rx="16" ry="5" fill="#9aa8b2"/>`;
+ }
+ s+=`<rect x="${cx+20}" y="566" width="58" height="9" rx="3" fill="#d9c3a5" stroke="#8a7458" stroke-width="2"/>`;
+ const bc=['#ff5fa2','#21b5a8','#ff9f1a'];
+ for(let i=0;i<n;i++){const bx=cx+24+i*18;s+=`<rect x="${bx}" y="528" width="14" height="38" rx="5" fill="${bc[i]}" stroke="#222" stroke-width="2.5"/><rect x="${bx+3}" y="520" width="8" height="9" rx="2" fill="#fff" stroke="#222" stroke-width="2"/>`}
+ return s;
+}
+const TOW={dots:'url(#dots)',stripesB:'url(#stB)',stripesG:'url(#stG)',stripesR:'url(#stR)',plain:'#ff9a3c'};
+function bench(x,towels){
+ let s=`<rect x="${x+10}" y="834" width="10" height="30" fill="#8a5a2b"/><rect x="${x+120}" y="834" width="10" height="30" fill="#8a5a2b"/>`;
+ s+=`<rect x="${x}" y="820" width="140" height="18" rx="6" fill="#c8844a" stroke="#7a4a22" stroke-width="3"/>`;
+ const n=towels.length,tw=42,gap=4,start=x+70-(n*tw+(n-1)*gap)/2;
+ towels.forEach((t,i)=>{const tx=start+i*(tw+gap);s+=`<rect x="${tx}" y="782" width="${tw}" height="38" rx="5" fill="${TOW[t]}" stroke="#222" stroke-width="3"/><line x1="${tx+3}" y1="794" x2="${tx+tw-3}" y2="794" stroke="#222" stroke-width="2" opacity=".5"/>`});
+ return s;
+}
+function basket(cx,nood){
+ let s='';const n=nood.length,sp=19,st=cx-(n-1)*sp/2;
+ nood.forEach((c,i)=>{s+=`<rect x="${st+i*sp-8}" y="744" width="16" height="90" rx="8" fill="${COL[c]}" stroke="#222" stroke-width="3"/><ellipse cx="${st+i*sp}" cy="752" rx="4" ry="3" fill="#fff" opacity=".7"/>`});
+ s+=`<path d="M${cx-46} 798h92l-10 66h-72z" fill="#c98b4a" stroke="#6e4520" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=`<path d="M${cx-44} 814h88M${cx-42} 830h84M${cx-40} 846h80" stroke="#8a5a2b" stroke-width="3"/>`;
+ return s;
+}
+function block(cx,item,cap){
+ let s=`<path d="M${cx-34} 960h68l-6 40h-56z" fill="#b9c6cf" stroke="#3e4e5a" stroke-width="3"/><rect x="${cx-38}" y="950" width="76" height="14" rx="4" fill="#eef3f6" stroke="#3e4e5a" stroke-width="3"/>`;
+ s+=`<rect x="${cx-26}" y="972" width="52" height="8" rx="3" fill="#8b9ba6"/>`;
+ if(item==='cap'){s+=`<path d="M${cx-26} 950a26 28 0 0 1 52 0z" fill="${cap}" stroke="#222" stroke-width="3"/><path d="M${cx-14} 936q8 -10 18 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`}
+ else{s+=`<rect x="${cx-11}" y="906" width="22" height="44" rx="7" fill="#9fe0ff" stroke="#222" stroke-width="3"/><rect x="${cx-7}" y="898" width="14" height="10" rx="3" fill="#2a3b47"/><rect x="${cx-11}" y="922" width="22" height="10" fill="#ff5f5f" stroke="#222" stroke-width="2"/>`}
+ return s;
+}
+function person(x,base,o){
+ const k=o.k||1,sk=o.skin||'#f5c9a0',h=v=>v*k;
+ let s=`<g transform="translate(${x} ${base}) scale(${k})">`;
+ s+=`<rect x="-9" y="-30" width="7" height="30" rx="3" fill="${o.pants||'#33475b'}"/><rect x="2" y="-30" width="7" height="30" rx="3" fill="${o.pants||'#33475b'}"/>`;
+ s+=`<ellipse cx="-6" cy="0" rx="6" ry="3" fill="#333"/><ellipse cx="6" cy="0" rx="6" ry="3" fill="#333"/>`;
+ s+=`<rect x="-14" y="-62" width="28" height="36" rx="11" fill="${o.shirt}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`;
+ s+=`<path d="M-13 -56q-9 12 -6 26M13 -56q9 12 6 26" stroke="${sk}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+ s+=`<circle cx="0" cy="-76" r="15" fill="${sk}"/>`;
+ s+=`<path d="${o.long?'M-16 -74q-2 -20 16 -19q18 -1 16 19v18h-6v-20q-10 4 -20 0v20h-6z':'M-15 -76q0 -17 15 -16q15 -1 15 16q-6 -8 -15 -8q-9 0 -15 8z'}" fill="${o.hair}"/>`;
+ s+=`<circle cx="-5" cy="-76" r="2" fill="#222"/><circle cx="5" cy="-76" r="2" fill="#222"/><path d="M-5 -69q5 4 10 0" stroke="#222" stroke-width="2" fill="none"/>`;
+ if(o.glasses)s+=`<circle cx="-5" cy="-76" r="5" fill="none" stroke="#222" stroke-width="2"/><circle cx="5" cy="-76" r="5" fill="none" stroke="#222" stroke-width="2"/>`;
+ if(o.cheeks)s+=`<circle cx="-9" cy="-70" r="3" fill="#ff9c9c" opacity=".6"/><circle cx="9" cy="-70" r="3" fill="#ff9c9c" opacity=".6"/>`;
+ return s+'</g>';
+}
+function label(x,y,t){const w=t.length*15+30;return `<g><rect x="${x}" y="${y}" width="${w}" height="40" rx="12" fill="#fff" stroke="#1d2b36" stroke-width="3"/><text x="${x+w/2}" y="${y+21}" text-anchor="middle" dominant-baseline="central" font-family="Fredoka,Andika,sans-serif" font-weight="600" font-size="26" fill="#1d2b36">${ESC(t)}</text></g>`}
+function door(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fbf3de" stroke="#b49a6a" stroke-width="2" stroke-dasharray="6 4"/>`}
+
+function placeGeom(p){
+ switch(p.kind){
+  case 'hookbag':return {art:bag(p.x,122,p.color,p.tag,p.open),box:[p.x-6,96,108,130],b:[p.x+48,242]};
+  case 'locker':return {art:locker(p.x,78,p.color,p.open),box:[p.x-6,72,74,222],b:[p.x+25,322]};
+  case 'mirror':return {art:mirror(p.cx,p.shape,p.dryer),box:[p.cx-60,68,120,234],b:[p.cx+38,330]};
+  case 'shower':return {art:shower(p.cx,p.on,p.bottles),box:[p.cx-78,440,160,212],b:[p.cx+48,620]};
+  case 'fundbag':return {art:bag(p.x,540,p.color,p.tag,p.open),box:[p.x-6,512,108,130],b:[p.x+48,670]};
+  case 'bench':return {art:bench(p.x,p.towels),box:[p.x-4,774,148,92],b:[p.x+70,880]};
+  case 'basket':return {art:basket(p.cx,p.noodles),box:[p.cx-52,738,104,130],b:[p.cx,896]};
+  case 'block':return {art:block(p.cx,p.item,p.cap),box:[p.cx-46,908,92,96],b:[p.cx,1040]};
+ }
+}
+function scene(){
+ let s=`<svg id="bild" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Schwimmbad mit 28 nummerierten Orten" preserveAspectRatio="xMidYMid meet"><defs>
+ <pattern id="tileA" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f4e6c9"/><path d="M40 0H0V40" fill="none" stroke="#e3cfa6" stroke-width="2"/></pattern>
+ <pattern id="tileB" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#fde7ee"/><path d="M36 0H0V36" fill="none" stroke="#f3c9d6" stroke-width="2"/></pattern>
+ <pattern id="tileC" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#e2f3fb"/><path d="M30 0H0V30" fill="none" stroke="#b9dcee" stroke-width="2"/></pattern>
+ <pattern id="tileD" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#efe3cf"/><path d="M40 0H0V40" fill="none" stroke="#dccaa9" stroke-width="2"/></pattern>
+ <pattern id="tileE" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#dcf1f2"/><path d="M44 0H0V44" fill="none" stroke="#b7dfe1" stroke-width="2"/></pattern>
+ <pattern id="stB" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#2f6fd8"/></pattern>
+ <pattern id="stG" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#2fa152"/></pattern>
+ <pattern id="stR" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#e23b33"/></pattern>
+ <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ffe27a"/><circle cx="7" cy="7" r="3.6" fill="#8e2fb8"/></pattern>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf8ff"/><stop offset="1" stop-color="#9fd2ec"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#53c3f0"/><stop offset="1" stop-color="#1b86c9"/></linearGradient>
+ </defs>`;
+ s+=`<rect width="${W}" height="${H}" fill="#4f6b82"/>`;
+ // Räume
+ s+=`<rect x="20" y="20" width="640" height="360" rx="10" fill="url(#tileA)"/>`;
+ s+=`<rect x="680" y="20" width="500" height="360" rx="10" fill="url(#tileB)"/>`;
+ s+=`<rect x="20" y="400" width="500" height="300" rx="10" fill="url(#tileC)"/>`;
+ s+=`<rect x="540" y="400" width="640" height="300" rx="10" fill="url(#tileD)"/>`;
+ s+=`<rect x="20" y="720" width="1160" height="480" rx="10" fill="url(#tileE)"/>`;
+ // Türen
+ s+=door(658,282,24,90)+door(300,378,90,24)+door(330,698,90,24)+door(980,698,90,24);
+ // Umkleide: Hakenleiste, Bank, Figuren
+ s+=`<rect x="36" y="86" width="350" height="10" rx="4" fill="#b98a55" stroke="#7a5630" stroke-width="2"/>`;
+ [95,210,325].forEach(h=>{s+=`<path d="M${h} 92v14q0 8 -8 8" fill="none" stroke="#555" stroke-width="5" stroke-linecap="round"/>`});
+ s+=`<rect x="40" y="330" width="330" height="10" rx="5" fill="#c8844a" stroke="#7a4a22" stroke-width="2"/>`;
+ const kids=[{shirt:'#7a4fd6',hair:'#4a2b18',long:true,k:1.32,pants:'#2d3e50',glasses:true},
+  {shirt:'#ff8a1f',hair:'#2a1a0e'},{shirt:'#2fa152',hair:'#d9a441'},{shirt:'#e23b33',hair:'#5a3416'},{shirt:'#21b5a8',hair:'#1b1b1b'},
+  {shirt:'#f0c419',hair:'#7b4a26'},{shirt:'#2f6fd8',hair:'#c27a3a'},{shirt:'#ff5fa2',hair:'#3a2414'}];
+ const kx=[152,48,262,296,330,366,26,82];kids.forEach((o,i)=>{s+=person(kx[i],374,Object.assign({cheeks:true},o))});
+ // Föhnbereich: Ablage-Leiste
+ // Duschen: Trennwände
+ [187,350].forEach(x=>{s+=`<rect x="${x-4}" y="440" width="8" height="240" rx="3" fill="#c3d3dc" stroke="#8ea3b0" stroke-width="2"/>`});
+ // Fundbüro: Regal, Herr Kraus, Theke, Fundkiste
+ s+=`<rect x="556" y="636" width="456" height="12" rx="3" fill="#b98a55" stroke="#7a5630" stroke-width="2"/><rect x="560" y="648" width="10" height="44" fill="#7a5630"/><rect x="998" y="648" width="10" height="44" fill="#7a5630"/>`;
+ s+=`<rect x="556" y="470" width="456" height="10" rx="3" fill="#b98a55" stroke="#7a5630" stroke-width="2"/>`;
+ s+=`<circle cx="620" cy="446" r="20" fill="#ff5f5f" stroke="#222" stroke-width="3"/><path d="M600 446h40M620 426v40" stroke="#fff" stroke-width="4"/>`;
+ s+=`<g transform="translate(700 470)"><ellipse cx="0" cy="-16" rx="22" ry="15" fill="#ffd23a" stroke="#222" stroke-width="3"/><circle cx="14" cy="-34" r="11" fill="#ffd23a" stroke="#222" stroke-width="3"/><path d="M24 -34l10 3 -10 4z" fill="#ff8a1f" stroke="#222" stroke-width="2"/><circle cx="17" cy="-37" r="2" fill="#222"/></g>`;
+ s+=`<path d="M770 470v-34h20v-12h16v46" fill="#7fc8ff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=person(1100,670,{k:1.45,shirt:'#6b8e3a',hair:'#9a9a9a',pants:'#3b3b3b',glasses:true});
+ s+=`<rect x="1040" y="600" width="124" height="80" rx="8" fill="#a8693a" stroke="#6e4520" stroke-width="3"/><rect x="1040" y="596" width="124" height="12" rx="4" fill="#d9a46a" stroke="#6e4520" stroke-width="2"/>`;
+ s+=`<text x="1102" y="645" text-anchor="middle" font-family="Fredoka,Andika,sans-serif" font-size="20" font-weight="600" fill="#fff">Herr Kraus</text>`;
+ s+=`<path d="M1062 596a10 8 0 0 1 20 0z" fill="#ffd23a" stroke="#222" stroke-width="2"/>`;
+ // Schwimmhalle: Becken
+ s+=`<rect x="34" y="998" width="1000" height="190" rx="8" fill="#f3f8fa" stroke="#8fb3c4" stroke-width="3"/>`;
+ s+=`<rect x="40" y="1004" width="988" height="178" rx="6" fill="url(#water)"/>`;
+ for(let i=0;i<7;i++)s+=`<path d="M${80+i*140} ${1090+(i%2)*40}q15 -8 30 0t30 0" stroke="#bfe9ff" stroke-width="3" fill="none" opacity=".7"/>`;
+ ROPES.forEach(r=>{for(let y=1012,j=0;y<1180;y+=17,j++){s+=`<circle cx="${r.x}" cy="${y}" r="7.5" fill="${j%2?'#fff':COL[r.c]}" stroke="#1d2b36" stroke-width="1.5"/>`}
+  s+=`<rect x="${r.x-6}" y="1000" width="12" height="8" fill="#5d6b75"/>`});
+ // Schwimmende (ohne Kappe)
+ [[520+120,1120,'#7a4a26'],[889,1090,'#1b1b1b'],[161,1130,'#d9a441']].forEach(([x,y,h])=>{
+  s+=`<ellipse cx="${x}" cy="${y+8}" rx="34" ry="10" fill="#bfe9ff" opacity=".7"/><path d="M${x-30} ${y}q-10 -22 6 -26M${x+30} ${y}q10 -22 -6 -26" stroke="#f5c9a0" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="${x}" cy="${y-4}" r="15" fill="#f5c9a0"/><path d="M${x-15} ${y-6}q0 -17 15 -16q15 -1 15 16q-6 -8 -15 -8q-9 0 -15 8z" fill="${h}"/><circle cx="${x-5}" cy="${y-4}" r="2" fill="#222"/><circle cx="${x+5}" cy="${y-4}" r="2" fill="#222"/><path d="M${x-4} ${y+3}q4 3 8 0" stroke="#222" stroke-width="2" fill="none"/>`});
+ // Hochstuhl mit Bademeisterin
+ s+=`<path d="M1070 1188L1092 860M1160 1188L1138 860M1076 1110h78M1082 1030h66M1088 950h54" stroke="#e8eef2" stroke-width="9" stroke-linecap="round"/><path d="M1070 1188L1092 860M1160 1188L1138 860" stroke="#7d8f9b" stroke-width="3"/>`;
+ s+=`<rect x="1080" y="850" width="72" height="14" rx="4" fill="#ff5f5f" stroke="#7a1d1d" stroke-width="3"/>`;
+ s+=`<rect x="1102" y="862" width="9" height="40" rx="4" fill="#2d3e50"/><rect x="1120" y="862" width="9" height="40" rx="4" fill="#2d3e50"/>`;
+ s+=`<rect x="1094" y="802" width="44" height="52" rx="14" fill="#e23b33" stroke="#7a1d1d" stroke-width="3"/><path d="M1108 816h16M1116 808v16" stroke="#fff" stroke-width="5"/>`;
+ s+=`<path d="M1094 812q-14 10 -6 28M1138 812q14 -6 12 -24" stroke="#f0b98a" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+ s+=`<circle cx="1116" cy="782" r="17" fill="#f0b98a"/><path d="M1099 780q-1 -20 17 -19q18 -1 17 19q-4 -10 -17 -10q-13 0 -17 10zM1131 772q14 4 10 24" fill="#3a2414"/><rect x="1096" y="764" width="40" height="7" rx="3" fill="#ffd23a" stroke="#222" stroke-width="2"/>`;
+ s+=`<circle cx="1110" cy="782" r="2" fill="#222"/><circle cx="1122" cy="782" r="2" fill="#222"/><path d="M1111 790q5 3 10 0" stroke="#222" stroke-width="2" fill="none"/><path d="M1104 800l8 14l8 -14" stroke="#333" stroke-width="1.5" fill="none"/><rect x="1108" y="812" width="9" height="6" rx="2" fill="#bbb" stroke="#333" stroke-width="1.5"/>`;
+ // Orte
+ const art=[],spots=[];
+ PLACES.forEach(p=>{const gm=placeGeom(p);p.box=gm.box;p.b=gm.b;art.push(gm.art);
+  spots.push(`<g class="spot" id="${p.id}" tabindex="0" role="button" aria-label="Ort ${p.n}, ${ESC(p.area)}"><rect class="hit" x="${gm.box[0]}" y="${gm.box[1]}" width="${gm.box[2]}" height="${gm.box[3]}" rx="12"/><g class="badge"><circle cx="${gm.b[0]}" cy="${gm.b[1]}" r="26"/><text x="${gm.b[0]}" y="${gm.b[1]+1}">${p.n}</text></g></g>`)});
+ s+=art.join('');
+ // Raumschilder (über allem außer den Orten)
+ s+=label(32,30,'Umkleide')+label(692,30,'Föhnbereich')+label(32,410,'Duschen')+label(1028,410,'Fundbüro')+label(32,730,'Schwimmhalle');
+ s+=spots.join('');
+ return s+'</svg>';
+}
+
+/* ================= SPIEL ================= */
+const KEY='lesespur-badesachen-v1';
+const $=id=>document.getElementById(id);
+let st={station:0,found:[],solved:false,seenHelp:false};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.found))st=Object.assign(st,o)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+$('bildwrap').innerHTML=scene();
+const lettersEl=$('letters');
+function renderTop(){
+ const n=Math.min(st.station+1,8);
+ $('prog').textContent=st.station>=8?'Alle 8 Stationen geschafft':`Station ${n} von 8`;
+ lettersEl.innerHTML=STATIONS.map((s,i)=>`<span class="${i<st.station?'got':''}" aria-label="${i<st.station?'Buchstabe '+s.letter:'noch leer'}">${i<st.station?s.letter:''}</span>`).join('');
+ PLACES.forEach(p=>$(p.id).classList.toggle('found',st.found.includes(p.id)));
+}
+function renderText(){
+ const fin=st.station>=8,s=fin?FINAL:STATIONS[st.station];
+ $('stlabel').textContent=fin?'Schluss':`Station ${st.station+1} von 8`;
+ $('sttitle').textContent=s.title;
+ const paras=s.text.map(ESC);
+ if(fin){paras[paras.length-1]=paras[paras.length-1].replace('…',`<span class="gap" id="gapword">${st.solved?FINAL.word:'&nbsp;'}</span>`)}
+ $('sttext').innerHTML=paras.map(t=>`<p>${t}</p>`).join('');
+ $('finalbox').classList.toggle('show',fin&&!st.solved);
+ $('bTip').style.display=fin?'none':'';
+ $('tipbox').classList.remove('show');
+ stopRead();
+}
+function feedback(msg,kind){const f=$('feedback');f.textContent=msg;f.className='show '+kind}
+function clearFb(){$('feedback').className=''}
+const MSG={
+ similar:['Fast! Das ist ein ähnlicher Ort, aber ein Merkmal stimmt nicht. Lest den Hinweis noch einmal genau.','Gute Richtung! Ein Merkmal passt hier aber nicht. Vergleicht noch einmal mit dem Text.'],
+ other:['Hier seid ihr in einem ganz anderen Bereich. Lest noch einmal, wohin die Spur führt.','Das ist ein ganz anderer Bereich. Welcher Ort wird im Text beschrieben?'],
+ already:['Hier wart ihr schon! Die Spur führt weiter.','Diesen Ort habt ihr schon gefunden. Lest den neuen Hinweis.']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function choose(id){
+ const p=PLACES.find(q=>q.id===id);if(!p)return;
+ if(st.found.includes(id)){feedback(pick(MSG.already),'soft');return shake(id)}
+ if(st.station>=8){feedback('Ihr habt alle Orte gefunden. Tippt jetzt oben im Text das Lösungswort ein.','soft');return}
+ const s=STATIONS[st.station];
+ if(id===s.target){
+  st.found.push(id);st.station++;save();
+  renderTop();renderText();
+  feedback(`Richtig! Ihr bekommt den Buchstaben ${s.letter}.`,'good');
+  if(matchMedia('(orientation: portrait), (max-width: 819px)').matches)$('textpanel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  else $('textpanel').scrollTop=0;
+  return;
+ }
+ feedback(pick(p.g===st.station+1?MSG.similar:MSG.other),'soft');shake(id);
+}
+function shake(id){const e=$(id);e.classList.remove('shake');void e.getBoundingClientRect();e.classList.add('shake')}
+document.querySelectorAll('.spot').forEach(e=>{
+ e.addEventListener('click',()=>choose(e.id));
+ e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();choose(e.id)}});
+});
+$('bTip').addEventListener('click',()=>{const t=$('tipbox');t.textContent='Tipp: '+STATIONS[st.station].tip;t.classList.toggle('show')});
+$('bCheck').addEventListener('click',checkWord);
+$('wordin').addEventListener('keydown',e=>{if(e.key==='Enter')checkWord()});
+function checkWord(){
+ const v=$('wordin').value.trim().toUpperCase().replace(/\s+/g,'');
+ if(!v){feedback('Tippt zuerst das Wort aus euren Buchstaben ein.','soft');return}
+ if(v===FINAL.word){st.solved=true;save();renderText();feedback('Richtig! Das Lösungswort ist DETEKTIV.','good');party()}
+ else feedback('Noch nicht ganz. Schaut auf eure Buchstaben oben und versucht es noch einmal.','soft');
+}
+function party(){
+ openDlg('party');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cs=['#ff7a1a','#2fa152','#2f6fd8','#ffd23a','#ff5fa2','#21b5a8'];
+ for(let i=0;i<90;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(2+Math.random()*2.5)+'s';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5200)}
+}
+// Dialoge
+let lastFocus=null;
+function openDlg(id){lastFocus=document.activeElement;$(id).classList.add('show');const b=$(id).querySelector('button');b&&b.focus()}
+function closeDlg(id){$(id).classList.remove('show');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('bHelp').addEventListener('click',()=>openDlg('help'));
+$('bHelpOk').addEventListener('click',()=>{st.seenHelp=true;save();closeDlg('help')});
+$('bReset').addEventListener('click',()=>openDlg('confirm'));
+$('bNo').addEventListener('click',()=>closeDlg('confirm'));
+$('bYes').addEventListener('click',()=>{st={station:0,found:[],solved:false,seenHelp:true};save();$('wordin').value='';clearFb();renderTop();renderText();closeDlg('confirm');$('textpanel').scrollIntoView({block:'start'})});
+$('bPartyOk').addEventListener('click',()=>closeDlg('party'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['help','confirm','party'].forEach(id=>{if($(id).classList.contains('show'))closeDlg(id)})});
+// Lupe
+$('bZoom').addEventListener('click',()=>{const w=$('bildwrap'),on=!w.classList.contains('zoom');w.classList.toggle('zoom',on);$('bZoom').setAttribute('aria-pressed',on)});
+// Vorlesen
+const synth=window.speechSynthesis;
+function stopRead(){try{synth&&synth.cancel()}catch(e){}$('bRead').setAttribute('aria-pressed','false');$('bRead').querySelector('span').textContent='Vorlesen'}
+$('bRead').addEventListener('click',()=>{
+ if(!synth||typeof SpeechSynthesisUtterance==='undefined'){feedback('Vorlesen geht auf diesem Gerät leider nicht.','soft');return}
+ if($('bRead').getAttribute('aria-pressed')==='true'){stopRead();return}
+ const fin=st.station>=8,s=fin?FINAL:STATIONS[st.station];
+ const u=new SpeechSynthesisUtterance(s.title+'. '+s.text.join(' ').replace('…','…, Lücke.'));u.lang='de-DE';u.rate=.9;
+ const v=synth.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;
+ u.onend=stopRead;try{synth.cancel();synth.speak(u);$('bRead').setAttribute('aria-pressed','true');$('bRead').querySelector('span').textContent='Stopp'}catch(e){}
+});
+// Kopfzeilenhöhe für das Querformat
+const setH=()=>document.documentElement.style.setProperty('--hh',$('top').offsetHeight+'px');
+const ro=new ResizeObserver(setH);ro.observe($('top'));setH();
+
+renderTop();renderText();
+if(!st.seenHelp)openDlg('help');
+window.__spur={PLACES,STATIONS,FINAL,ROPES};
+}
+</script>
+</body>
+</html>
