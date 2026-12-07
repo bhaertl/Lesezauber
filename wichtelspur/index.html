@@ -34,7 +34,7 @@ header .wi{width:46px;height:52px;flex:none}
 header h1{font:600 clamp(20px,2.2vw,27px)/1.1 Fredoka,Andika,sans-serif;margin:0;flex:1 1 240px}
 .prog{font-weight:700;font-size:18px;white-space:nowrap}
 .letters{display:flex;gap:6px}
-.letters span{width:38px;height:44px;border-radius:9px;background:rgba(255,255,255,.15);border:2px dashed rgba(255,255,255,.6);display:grid;place-items:center;font:600 26px Fredoka,sans-serif}
+.letters span{width:34px;height:42px;border-radius:9px;background:rgba(255,255,255,.15);border:2px dashed rgba(255,255,255,.6);display:grid;place-items:center;font:600 26px Fredoka,sans-serif}
 .letters span.got{background:var(--gold);color:var(--red);border:2px solid #fff3c4}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 main{display:grid;gap:12px;padding:12px max(2vw,12px)}
@@ -107,7 +107,7 @@ main{display:grid;gap:12px;padding:12px max(2vw,12px)}
 <header id="top">
   <svg class="wi" viewBox="0 0 100 115" aria-hidden="true"><use href="#wichtel"/></svg>
   <h1>Die Wichtelstreiche von Hirschau</h1>
-  <div class="prog" id="prog" aria-live="polite">Station 1 von 5</div>
+  <div class="prog" id="prog" aria-live="polite">Station 1 von 7</div>
   <div class="letters" id="letters" aria-label="Gesammelte Buchstaben"></div>
   <div class="tools">
     <button id="bHelp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17h.01"/></svg>Anleitung</button>
@@ -117,7 +117,7 @@ main{display:grid;gap:12px;padding:12px max(2vw,12px)}
 </header>
 <main>
   <section id="textpanel" aria-live="polite">
-    <p class="stlabel" id="stlabel">Station 1 von 5</p>
+    <p class="stlabel" id="stlabel">Station 1 von 7</p>
     <div class="row">
       <button id="bRead" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Vorlesen</span></button>
       <button id="bTip" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Tipp</button>
@@ -129,7 +129,7 @@ main{display:grid;gap:12px;padding:12px max(2vw,12px)}
     <div id="finalbox">
       <label for="wordin">Tippt das Lösungswort ein:</label>
       <div class="row" style="margin-top:0">
-        <input id="wordin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10">
+        <input id="wordin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
         <button class="main" id="bCheck" type="button">Prüfen</button>
       </div>
     </div>
@@ -167,7 +167,7 @@ main{display:grid;gap:12px;padding:12px max(2vw,12px)}
   <div class="dlg">
     <svg class="wi" viewBox="0 0 100 115" aria-hidden="true"><use href="#wichtel"/></svg>
     <h2 id="partyT">Alle Streiche gefunden!</h2>
-    <p class="big">STERN</p>
+    <p class="big">WICHTEL</p>
     <p>Wichtel Wurzel ist stolz auf euch. Ihr seid echte Spürnasen! Frohe Weihnachten!</p>
     <div class="row" style="justify-content:center"><button class="main" id="bPartyOk" type="button">Juhu!</button></div>
   </div>
@@ -192,7 +192,7 @@ main{display:grid;gap:12px;padding:12px max(2vw,12px)}
 /* ================= DATEN: Orte, Stellen im Foto und Texte aus einer Quelle ================= */
 const PLACES=[
  {key:'schulhof',name:'Schulhof',img:'img/schulhof.jpg',w:1600,h:1200,spots:[
-  {name:'Sonnen­blume aus Solar­platten',box:[500,195,600,450],b:[520,232],ok:1},
+  {name:'Sonnen­blume aus Solar­platten',box:[500,195,600,450],b:[520,232]},
   {name:'Solarplatten auf dem Dach',box:[1090,130,510,150],b:[1556,250]},
   {name:'grüner Blumentopf am Eingang',box:[462,570,60,55],b:[452,522]},
   {name:'Holzzaun',box:[100,690,1120,120],b:[140,764]},
@@ -201,13 +201,13 @@ const PLACES=[
   {name:'hängende Papierblumen',box:[60,0,600,340],b:[700,60]},
   {name:'runde Wandlampe',box:[695,355,90,100],b:[835,372]},
   {name:'Feuerlöscher',box:[0,415,75,175],b:[115,500]},
-  {name:'grüne Gießkanne',box:[350,620,75,65],b:[560,640]},
+  {name:'grüne Gießkanne',box:[350,618,80,70],b:[392,570]},
   {name:'grüner Blumentopf',box:[1095,690,100,120],b:[1245,790]},
-  {name:'roter Hydrant mit Tischplatte',box:[290,720,190,280],b:[525,960],ok:1},
+  {name:'roter Hydrant mit Tischplatte',box:[290,720,190,280],b:[525,960]},
   {name:'blauer Wackelhocker',box:[755,715,95,195],b:[885,960]}]},
  {key:'ganztag',name:'Ganztags­bereich',img:'img/ganztag.jpg',w:1600,h:1200,spots:[
   {name:'Glastür mit Sonnenblumen',box:[1105,410,200,200],b:[1345,378]},
-  {name:'grüner Vorhang',box:[870,420,110,200],b:[825,452],ok:1},
+  {name:'grüner Vorhang',box:[870,420,110,200],b:[825,452]},
   {name:'Flipchart',box:[1405,445,115,330],b:[1558,500]},
   {name:'schwarze Sessel',box:[0,680,420,240],b:[462,724]},
   {name:'hellgrüner Tisch',box:[680,640,290,60],b:[640,616]},
@@ -218,7 +218,7 @@ const PLACES=[
   {name:'dunkelblaue Matte ganz links',box:[0,608,110,95],b:[55,752]},
   {name:'hellblaue Matte',box:[158,608,128,95],b:[222,752]},
   {name:'Tor',box:[285,603,160,105],b:[365,752]},
-  {name:'gelbe Matte',box:[446,608,142,98],b:[517,752],ok:1},
+  {name:'gelbe Matte',box:[446,608,142,98],b:[517,752]},
   {name:'dunkelblaue Matte in der Mitte',box:[648,610,148,100],b:[722,756]},
   {name:'dunkelblaue Matte rechts',box:[936,610,166,105],b:[1019,762]},
   {name:'Tasche auf dem Boden',box:[1312,772,74,40],b:[1350,862]}]},
@@ -228,58 +228,70 @@ const PLACES=[
   {name:'Türklinke',box:[870,775,110,120],b:[1022,722]},
   {name:'grüner Roboter',box:[400,960,145,165],b:[360,1176]},
   {name:'Platine',box:[585,1003,155,55],b:[662,1112]},
-  {name:'blauer Roboter mit orangefarbenen Händen',box:[775,952,115,135],b:[832,1150],ok:1},
+  {name:'blauer Roboter mit orangefarbenen Händen',box:[775,952,115,135],b:[832,1150]},
   {name:'blauer Schrank',box:[965,1005,235,340],b:[1100,1392]}]},
 ];
 let n=0;PLACES.forEach((p,pi)=>p.spots.forEach((s,si)=>{s.n=++n;s.id='s'+n;s.place=pi}));
 const ALL=PLACES.flatMap(p=>p.spots);
 
 const STATIONS=[
- {letter:'S',title:'Ein Brief voller Glitzer',
+ {letter:'W',place:0,spot:'Sonnen­blume aus Solar­platten',title:'Ein Brief voller Glitzer',
   text:['Es ist Dezember an der Schule Hirschau. Als die Klasse 3a am Morgen ins Klassenzimmer kommt, staunen alle.',
    'Die Stühle stehen verkehrt herum auf den Tischen. Überall glitzert es.',
    '„Das war bestimmt ein Wichtel!“, ruft Toni.',
    'Auf Frau Härtls Pult liegt ein winziger Brief. Sie liest vor: „Hallo 3a! Ich bin Wichtel Wurzel. Heute habe ich in der ganzen Schule Streiche gespielt. Findet sie! Mein erster Streich wartet draußen bei einer Blume, die nie gegossen wird. Ihre Blütenblätter fangen Sonnenlicht.“'],
   tip:'Geht auf den Schulhof. Die Blume ist keine echte Pflanze. Ihre Blätter sind aus dem gleichen Material wie die Platten auf dem Dach.'},
- {letter:'T',title:'Kugeln an der Sonnenblume',
+ {letter:'I',place:1,spot:'roter Hydrant mit Tischplatte',title:'Kugeln an der Sonnenblume',
   text:['An der großen Sonnenblume aus Solarplatten baumeln bunte Christbaumkugeln. Sie funkeln in der Wintersonne.',
    '„Wie hat der kleine Wichtel das nur geschafft?“, wundert sich David.',
-   'Am Zaun davor flattert ein Zettel. Darauf steht ein großes S.',
+   'Am Zaun davor flattert ein Zettel. Darauf steht ein großes W.',
    '„Ein Buchstabe!“, sagt Korbi. „Den sammeln wir.“',
    'Auf der Rückseite steht: „Geht hinein in den gelben Flur. Dort steht etwas Rotes, das sonst der Feuerwehr Wasser gibt. Hier trägt es eine Tischplatte.“'],
   tip:'Im gelben Flur gibt es zwei rote Dinge, die mit Feuer zu tun haben. Nur eines steht auf dem Boden und trägt eine Tischplatte.'},
- {letter:'E',title:'Eine Mütze auf dem Hydranten',
+ {letter:'C',place:2,spot:'grüner Vorhang',title:'Eine Mütze auf dem Hydranten',
   text:['Auf dem roten Hydranten sitzt eine winzige Wichtelmütze. Die Tischplatte ist mit Watteschnee bedeckt.',
    '„Der Wichtel hat sogar Schneeflocken gebastelt!“, lacht Henry.',
-   'Unter der Mütze steckt ein Zettel mit einem T.',
+   'Unter der Mütze steckt ein Zettel mit einem I.',
    'Paul liest die nächste Nachricht vor: „Kommt in den Ganztagsbereich mit den bunten Hockern. Dort stecke ich hinter etwas Grünem. Es ist kein Tisch und kein Hocker. Es ist aus weichem Stoff und größer als ihr.“'],
   tip:'Im Ganztagsbereich ist ein Tisch hellgrün, und es gibt grüne Hocker. Gesucht ist aber etwas Großes aus Stoff, das wie eine Wand herunterhängt.'},
- {letter:'R',title:'Fußspuren hinter dem Vorhang',
+ {letter:'H',place:3,spot:'gelbe Matte',title:'Fußspuren hinter dem Vorhang',
   text:['Hinter dem grünen Vorhang finden die Kinder winzige Fußspuren aus Mehl. Sie führen im Kreis um alle Hocker herum.',
    '„Der Wichtel ist ganz schön flink“, meint Leopold.',
-   'Am Vorhang klebt ein Papierstern mit einem E.',
+   'Am Vorhang klebt ein Papierstern mit einem C.',
    'Daneben liegt ein neuer Brief: „Jetzt geht es in die Turnhalle. Dort hängen viele Matten an der Wand. Meine Nachricht steckt hinter einer Matte, die direkt neben dem Tor hängt. Aber Achtung: Sie ist nicht blau!“'],
   tip:'Sucht in der Turnhalle zuerst das Tor. Direkt links und rechts davon hängen zwei Matten. Welche davon ist nicht blau?'},
- {letter:'N',title:'Bälle mit Schleifen',
+ {letter:'T',place:2,spot:'Flipchart',title:'Bälle mit Schleifen',
   text:['Hinter der gelben Matte liegen alle Bälle der Turnhalle. Jeder trägt eine rote Schleife wie ein Geschenk.',
    '„So ein frecher Wichtel!“, kichert Niklas.',
-   'An einem Ball hängt ein Kärtchen mit einem R.',
-   'Auf der Rückseite steht: „Mein letzter Streich wartet am Maker Space. Klopft an die Tür mit dem runden Fenster. Klopft bei dem Roboter, der blau ist, mit einer Hand winkt und orangefarbene Hände und Füße hat.“'],
+   'An einem Ball hängt ein Kärtchen mit einem H.',
+   'Auf der Rückseite steht: „Geht zurück in den Ganztagsbereich. Dort steht etwas auf dünnen Beinen. Es ist kein Tisch und kein Hocker. Man kann darauf schreiben und die großen Blätter umblättern.“'],
+  tip:'Im Ganztagsbereich gibt es Tische, Hocker und Sessel. Gesucht ist etwas zum Schreiben. Es steht rechts an der Wand auf einem Gestell.'},
+ {letter:'E',place:1,spot:'grüne Gießkanne',title:'Ein Schneemann mit Brille',
+  text:['Auf das Flipchart hat der Wichtel einen Schneemann gemalt. Er trägt eine Brille und lacht.',
+   '„Der sieht ja aus wie Frau Härtl!“, prustet Toni. Frau Härtl muss selbst lachen.',
+   'Unten in der Ecke steht ein großes T.',
+   'Korbi liest den Brief daneben: „Mein nächster Streich wartet im gelben Flur. Auf der Fensterbank zwischen den Pflanzen steht etwas Grünes. Es ist keine Pflanze und kein Blumentopf. Damit trägt man Wasser zu den Blumen.“'],
+  tip:'Schaut im gelben Flur auf die linke Fensterbank. Zwischen den Topfpflanzen steht etwas Grünes mit einem langen Ausguss.'},
+ {letter:'L',place:4,spot:'blauer Roboter mit orangefarbenen Händen',title:'Zuckerstangen in der Gießkanne',
+  text:['In der grünen Gießkanne ist kein Wasser. Sie steckt voller rot-weißer Zuckerstangen!',
+   '„Für jeden eine!“, jubelt Henry. Er zählt nach: Es sind genau so viele, wie Kinder in der 3a sind.',
+   'An einer Zuckerstange hängt ein Schild mit einem E.',
+   'Darauf steht: „Mein letzter Streich wartet am Maker Space. Klopft an die Tür mit dem runden Fenster. Klopft bei dem Roboter, der blau ist, mit einer Hand winkt und orangefarbene Hände und Füße hat.“'],
   tip:'An der Maker-Space-Tür kleben zwei Roboter. Beide winken. Achtet auf die Farbe des Körpers und auf die Hände und Füße.'},
 ];
 const FINAL={title:'Ein Roboter mit Wichtelbart',
- text:['Der blaue Roboter trägt einen Bart aus Watte. Darunter steckt der letzte Buchstabe: N.',
+ text:['Der blaue Roboter trägt einen Bart aus Watte. Darunter steckt der letzte Buchstabe: L.',
   'Frau Härtl öffnet leise die Tür. Im Maker Space steht ein Korb voller Plätzchen. Daneben liegt ein Brief:',
-  '„Liebe 3a! Ihr habt alle meine Streiche gefunden. Ihr seid echte Spürnasen! Frohe Weihnachten wünscht euch Wichtel Wurzel.“',
-  'Toni legt die Buchstaben nebeneinander. „Jetzt kennen wir das Lösungswort!“',
-  'Über dem Plätzchenkorb leuchtet ein goldener …'],
- word:'STERN'};
-STATIONS.forEach((s,i)=>{s.place=i;s.target=PLACES[i].spots.find(x=>x.ok).id});
+  '„Liebe 3a! Ihr habt alle meine Streiche gefunden. Ihr seid echte Spürnasen! Frohe Weihnachten!“',
+  'Auf dem Korb sitzt eine kleine Figur mit roter Mütze und weißem Bart. Toni grinst: „Jetzt wissen wir, wer das alles war. Es war ein frecher …“'],
+ word:'WICHTEL'};
+const NST=STATIONS.length;
+STATIONS.forEach(s=>{const sp=PLACES[s.place].spots.find(x=>x.name===s.spot);s.target=sp.id;sp.ok=1});
 
 /* ================= ANZEIGE ================= */
 const $=id=>document.getElementById(id);
 const ESC=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='wichtelspur-hirschau-v1';
+const KEY='wichtelspur-hirschau-v2';
 let st={station:0,found:[],solved:false,seenHelp:false,view:0};
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.found))st=Object.assign(st,o)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -300,16 +312,16 @@ function showPlace(i){
  });
 }
 function renderTop(){
- $('prog').textContent=st.station>=5?'Alle 5 Stationen geschafft':`Station ${st.station+1} von 5`;
+ $('prog').textContent=st.station>=NST?`Alle ${NST} Stationen geschafft`:`Station ${st.station+1} von ${NST}`;
  $('letters').innerHTML=STATIONS.map((s,i)=>`<span class="${i<st.station?'got':''}" aria-label="${i<st.station?'Buchstabe '+s.letter:'noch leer'}">${i<st.station?s.letter:''}</span>`).join('');
  document.querySelectorAll('.spot').forEach(e=>e.classList.toggle('found',st.found.includes(e.id)));
 }
 function renderText(){
- const fin=st.station>=5,s=fin?FINAL:STATIONS[st.station];
- $('stlabel').textContent=fin?'Schluss':`Station ${st.station+1} von 5`;
+ const fin=st.station>=NST,s=fin?FINAL:STATIONS[st.station];
+ $('stlabel').textContent=fin?'Schluss':`Station ${st.station+1} von ${NST}`;
  $('sttitle').textContent=s.title;
  const paras=s.text.map(ESC);
- if(fin)paras[paras.length-1]=paras[paras.length-1].replace('…',`<span class="gap" id="gapword">${st.solved?FINAL.word:'&nbsp;'}</span>.`);
+ if(fin)paras[paras.length-1]=paras[paras.length-1].replace('…',`<span class="gap" id="gapword">${st.solved?FINAL.word:'&nbsp;'}</span>!`);
  $('sttext').innerHTML=paras.map(t=>`<p>${t}</p>`).join('');
  $('finalbox').classList.toggle('show',fin&&!st.solved);
  $('bTip').style.display=fin?'none':'';
@@ -325,7 +337,7 @@ const MSG={
 function choose(id){
  const s=ALL.find(x=>x.id===id);if(!s)return;
  if(st.found.includes(id)){feedback(pick(MSG.already),'soft');return shake(id)}
- if(st.station>=5){feedback('Ihr habt alle Streiche gefunden. Tippt jetzt im Text das Lösungswort ein.','soft');return}
+ if(st.station>=NST){feedback('Ihr habt alle Streiche gefunden. Tippt jetzt im Text das Lösungswort ein.','soft');return}
  const cur=STATIONS[st.station];
  if(id===cur.target){
   st.found.push(id);st.station++;save();renderTop();renderText();
@@ -341,7 +353,7 @@ $('bTip').addEventListener('click',()=>{const t=$('tipbox');t.textContent='Tipp:
 function checkWord(){
  const v=$('wordin').value.trim().toUpperCase().replace(/\s+/g,'');
  if(!v){feedback('Tippt zuerst das Wort aus euren Buchstaben ein.','soft');return}
- if(v===FINAL.word){st.solved=true;save();renderText();feedback('Richtig! Das Lösungswort ist STERN.','good');party()}
+ if(v===FINAL.word){st.solved=true;save();renderText();feedback('Richtig! Das Lösungswort ist WICHTEL.','good');party()}
  else feedback('Noch nicht ganz. Schaut auf eure Buchstaben oben und versucht es noch einmal.','soft');
 }
 $('bCheck').addEventListener('click',checkWord);
@@ -368,7 +380,7 @@ function stopRead(){try{synth&&synth.cancel()}catch(e){}$('bRead').setAttribute(
 $('bRead').addEventListener('click',()=>{
  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){feedback('Vorlesen geht auf diesem Gerät leider nicht.','soft');return}
  if($('bRead').getAttribute('aria-pressed')==='true'){stopRead();return}
- const s=st.station>=5?FINAL:STATIONS[st.station];
+ const s=st.station>=NST?FINAL:STATIONS[st.station];
  const u=new SpeechSynthesisUtterance(s.title+'. '+s.text.join(' ').replace('…','…, Lücke.'));u.lang='de-DE';u.rate=.9;
  const v=synth.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;
  u.onend=stopRead;try{synth.cancel();synth.speak(u);$('bRead').setAttribute('aria-pressed','true');$('bRead').querySelector('span').textContent='Stopp'}catch(e){}
